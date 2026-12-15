@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200" role="img">
+<title>Jason Poteet, with a lead line and a build line merging into one</title>
+<style>
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes fade{from{opacity:0}}
+.n{animation:rise 400ms cubic-bezier(0.2,0,0,1) 0ms backwards}
+.r{stroke-dasharray:1;animation:draw 800ms cubic-bezier(0.2,0,0,1) 300ms backwards}
+.d{transform-box:fill-box;transform-origin:center;animation:pop 250ms cubic-bezier(0.2,0,0,1) 1050ms backwards}
+.f{animation:fade 250ms cubic-bezier(0.2,0,0,1) 1100ms backwards}
+.b{stroke-dasharray:1;animation:draw 750ms cubic-bezier(0.2,0,0,1) 600ms backwards}
+.k{transform-box:fill-box;transform-origin:center;animation:pop 250ms cubic-bezier(0.2,0,0,1) 1350ms backwards}
+.s{stroke-dasharray:1;animation:draw 150ms cubic-bezier(0.2,0,0,1) 1450ms backwards}
+.l{animation:fade 300ms cubic-bezier(0.2,0,0,1) 600ms backwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#161616" stroke-opacity="0.06"/></pattern>
+<radialGradient id="rg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="fm"><rect width="800" height="200" fill="url(#rg)"/></mask>
+</defs>
+<rect width="800" height="200" fill="url(#g)" mask="url(#fm)"/>
+<text class="n" x="8" y="84" font-size="64" font-weight="700" letter-spacing="-0.02em" fill="#161616">Jason Poteet</text>
+<path class="r" pathLength="1" d="M8 116H168" stroke="#006b00" stroke-width="3" fill="none"/>
+<circle class="d" cx="174" cy="116" r="5" fill="#006b00"/>
+<text class="m f" x="8" y="172" font-size="22" letter-spacing="-0.02em" fill="#484848">Government · Enterprise · Startups · U.S. Air Force veteran</text>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path class="b" pathLength="1" stroke="#006b00" d="M600 44H684C710 44 710 66 736 66"/>
+<path class="b" pathLength="1" stroke="#161616" d="M600 88H684C710 88 710 66 736 66"/>
+<path class="s" pathLength="1" stroke="#161616" d="M752 66H792"/>
+</g>
+<circle class="k" cx="744" cy="66" r="7" fill="#006b00"/>
+<g class="m l" font-size="16" fill="#484848" text-anchor="end">
+<text class="m" x="588" y="49">lead</text>
+<text class="m" x="588" y="93">build</text>
+</g>
+</svg>

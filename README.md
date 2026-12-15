@@ -1,3 +1,10 @@
+<picture>
+<source media="(max-width: 543px) and (prefers-color-scheme: dark)" srcset="assets/header-dark-narrow.svg">
+<source media="(max-width: 543px)" srcset="assets/header-light-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+<img alt="Jason Poteet, with a lead line and a build line merging into one" src="assets/header-light.svg" width="100%">
+</picture>
+
 ## Engineering Leader · Staff Software Engineer
 
 I lead teams and still ship code, for government, enterprise, and startup work. U.S. Air Force
@@ -11,6 +18,13 @@ work they are proud of.
 > To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). Based in
 > Austin, TX. Open to remote, or hybrid and on-site in Austin. My career history is at
 > [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
+
+<picture>
+<source media="(max-width: 543px) and (prefers-color-scheme: dark)" srcset="assets/stats-dark-narrow.svg">
+<source media="(max-width: 543px)" srcset="assets/stats-light-narrow.svg">
+<source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+<img alt="A score of 100 for accessibility on every page, 89 decisions written down with their costs, and an ad platform in more than 70 countries" src="assets/stats-light.svg" width="100%">
+</picture>
 
 ## How I can help your team
 
@@ -45,30 +59,10 @@ holds it checks the shelf, and everyone else waits at the door.
 **The result.** The first buyer gets the unit. The second then reads the real count, 0 available,
 and is refused.
 
-```mermaid
----
-config:
-  sequence:
-    mirrorActors: false
----
-sequenceDiagram
-    accTitle: Two buyers order the last unit
-    accDescr: The database locks the item for buyer A, so buyer B waits, then sees 0 available and is refused.
-    participant A as Buyer A
-    participant D as Database
-    participant B as Buyer B
-    A->>D: Order last unit
-    B->>D: Order last unit, same moment
-    Note over D: Locked for A
-    rect rgba(128, 128, 128, 0.15)
-        Note over D,B: B waits for the lock
-        Note over D: 1 available becomes 0, saved
-        D-->>A: Order placed
-        Note over D: Lock released
-    end
-    Note over D: B's turn, 0 available
-    D-->>B: Refused, 0 available
-```
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
+<img alt="Buyer A and buyer B order the last unit. The database locks it for A, B waits, then B is refused at 0 available." src="assets/race-light.svg" width="400">
+</picture>
 
 1. Buyer A and buyer B order the last unit at the same moment.
 2. The database locks the item for A, and B waits.
