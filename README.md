@@ -5,15 +5,16 @@
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-<img alt="Three figures: a Lighthouse accessibility score of 100, 89 decisions written down, and more than 70 countries" src="assets/stats-light.svg" width="100%">
+<img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and 89 decisions written down" src="assets/stats-light.svg" width="100%">
 </picture>
 
 ## How I can help your team
 
-My teams bring engineers, QA and UX together, and I hire and grow the people on them. I build with
-AI coding tools every day, and I brought my teams onto an AI-assisted planning and review workflow.
-Leading or coding, I work to reduce complexity, make the next change safe, and help the team ship
-work they are proud of.
+I have built software for more than 20 years, more than 10 of them as a tech lead still shipping
+production code. My teams bring engineers, QA and UX together, and I hire and grow the people on
+them. I build with AI coding tools every day, and I brought my teams onto an AI-assisted planning
+and review workflow. Leading or coding, I work to reduce complexity, make the next change safe, and
+help the team ship work they are proud of.
 
 **Leading a team.** Cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and
 delivery. I led the UI and analytics for an ad platform that ran in more than 70 countries.\
