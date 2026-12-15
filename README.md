@@ -1,32 +1,56 @@
-**Engineering Leader · Staff Software Engineer**
+## Engineering Leader · Staff Software Engineer
 
-I lead teams and still ship code, for government, enterprise, and startup work. U.S. Air Force veteran.
+I lead teams and still ship code, for government, enterprise, and startup work. U.S. Air Force
+veteran.
 
-My teams bring engineers, QA and UX together, and I hire and grow the people on them. I build with AI coding tools every day, and I brought my teams onto an AI-assisted planning and review workflow. Leading or coding, I work to reduce complexity, make the next change safe, and help the team ship work they are proud of.
+My teams bring engineers, QA and UX together, and I hire and grow the people on them. I build with
+AI coding tools every day, and I brought my teams onto an AI-assisted planning and review workflow.
+Leading or coding, I work to reduce complexity, make the next change safe, and help the team ship
+work they are proud of.
 
-> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). Based in Austin, TX. Open to remote, hybrid or on-site. My career history is at [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
+> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). Based in
+> Austin, TX. Open to remote, hybrid or on-site. My career history is at
+> [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
 
 ## How I can help your team
 
-**Leading a team.** Cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. [How I lead](https://jasonsdevspace.com/how-i-work/)
+**Leading a team.** Cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and
+delivery.\
+[How I lead](https://jasonsdevspace.com/how-i-work/)
 
-**Building it myself.** Full stack, front end to database to cloud, in whatever the team runs. Most recently TypeScript, PostgreSQL and AWS. Decisions written down, with what each one cost. [Projects and decisions](https://jasonsdevspace.com/projects/)
+**Building it myself.** Full stack, front end to database to cloud, in whatever the team runs. Most
+recently TypeScript, PostgreSQL and AWS. Decisions written down, with what each one cost.\
+[Projects and decisions](https://jasonsdevspace.com/projects/)
 
 ## Projects
 
 Each project runs live in your browser, with its code linked beside it.
 
+For ShelfLens, inventory-reservations and design-kit, the problem each one solves and the decisions
+behind it, with what each turned down or cost, are on
+[Projects](https://jasonsdevspace.com/projects/).
+
 ### inventory-reservations
 
-Keeps two customers from buying the last unit. [inventory-reservations demo](https://jasonsdevspace.com/inventory-reservations/) · [inventory-reservations code](https://github.com/jasonsdevspace/inventory-reservations)
+Keeps two customers from buying the last unit.\
+[inventory-reservations demo](https://jasonsdevspace.com/inventory-reservations/) ·
+[inventory-reservations code](https://github.com/jasonsdevspace/inventory-reservations)
 
-**The problem.** Two buyers order the last unit at the same moment. With no protection, both see "1 available" and both orders go through.
+**The problem.** Two buyers order the last unit at the same moment. With no protection, both see
+"1 available" and both orders go through.
 
-**The fix.** The database gives out one lock per item, like a single key to the stockroom. Whoever holds it checks the shelf, and everyone else waits at the door.
+**The fix.** The database gives out one lock per item, like a single key to the stockroom. Whoever
+holds it checks the shelf, and everyone else waits at the door.
 
-**The result.** The first buyer gets the unit. The second then reads the real count, 0 available, and is refused.
+**The result.** The first buyer gets the unit. The second then reads the real count, 0 available,
+and is refused.
 
 ```mermaid
+---
+config:
+  sequence:
+    mirrorActors: false
+---
 sequenceDiagram
     accTitle: Two buyers order the last unit
     accDescr: The database locks the item for buyer A, so buyer B waits, then sees 0 available and is refused.
@@ -51,45 +75,65 @@ sequenceDiagram
 3. A's order saves, 1 available becomes 0, and the lock is released.
 4. B then reads 0 available, and the order is refused.
 
-The demo runs the service's own code against PostgreSQL in your browser. To step through this race, press "Row lock" under "Two buyers, one unit".
+The demo runs the service's own code against PostgreSQL in your browser. To step through this race,
+press "Row lock" under "Two buyers, one unit".
 
 ### ShelfLens
 
-A product search engine and its store. It forgives typos, knows synonyms and explains why each result ranks where it does. [ShelfLens demo](https://jasonsdevspace.com/shelflens/) · [ShelfLens code](https://github.com/jasonsdevspace/shelflens)
+A product search engine and its store. It forgives typos, knows synonyms and explains why each
+result ranks where it does.\
+[ShelfLens demo](https://jasonsdevspace.com/shelflens/) ·
+[ShelfLens code](https://github.com/jasonsdevspace/shelflens)
 
 ### design-kit
 
-A design system published on npm and used by my site, the ShelfLens store, Game Table Tally and the inventory-reservations demo. A test holds its intended color pairings to WCAG AA contrast. [design-kit site](https://design-kit.dev) · [design-kit code](https://github.com/jasonsdevspace/design-kit)
+A design system published on npm and used by my site, the ShelfLens store, Game Table Tally and the
+inventory-reservations demo. A test holds its intended color pairings to WCAG AA contrast.\
+[design-kit site](https://design-kit.dev) ·
+[design-kit code](https://github.com/jasonsdevspace/design-kit)
 
 ### Game Table Tally
 
-A card game scorekeeper that runs on one phone passed around the table. Each round of Flip 7, Skyjo or Wizard takes a few taps, the app applies the game's scoring rules, and once installed it works with no connection. [Game Table Tally app](https://gametabletally.com) · [Game Table Tally code and decision records](https://github.com/jasonsdevspace/gametabletally)
-
-For ShelfLens, inventory-reservations and design-kit, the problem each one solves and the decisions behind it, with what each turned down or cost, are on [Projects](https://jasonsdevspace.com/projects/).
+A card game scorekeeper that runs on one phone passed around the table. Each round of Flip 7, Skyjo
+or Wizard takes a few taps, the app applies the game's scoring rules, and once installed it works
+with no connection.\
+[Game Table Tally app](https://gametabletally.com) ·
+[Game Table Tally code and decision records](https://github.com/jasonsdevspace/gametabletally)
 
 ## What I work with
 
 `TypeScript` `React` `Node.js` `PostgreSQL` `AWS` `Docker` `Playwright`
 
 - **Languages:** TypeScript, JavaScript, SQL, Python
-- **Front end:** React, React Native, Next.js, Vite, Tailwind CSS, progressive web apps (PWAs), design systems, accessibility
+- **Front end:** React, React Native, Next.js, Vite, Tailwind CSS, progressive web apps (PWAs),
+  design systems, accessibility
 - **Back end and data:** Node.js, Fastify, Express, GraphQL, REST APIs, PostgreSQL
-- **Cloud and delivery:** AWS, Lambda, Docker, CI/CD, GitHub Actions, feature flags, LaunchDarkly, blue/green deploys, preview environments
+- **Cloud and delivery:** AWS, Lambda, Docker, CI/CD, GitHub Actions, feature flags, LaunchDarkly,
+  blue/green deploys, preview environments
 - **Observability:** Datadog, CloudWatch, New Relic
 - **Testing:** Vitest, Jest, Playwright, Testing Library, axe, Lighthouse
-- **AI coding tools:** Claude Code, Cursor, Codex, GitHub Copilot, MCP connections, sub-agents and agent skills
-- **LLM development:** prompt design, tool calling, structured outputs, evals, handling model failures and hallucinations, engineering agents with human approval, semantic search and embedding-based retrieval, product matching, helping build an MCP server, GitHub Actions AI review of PRs, including Dependabot and Renovate updates
+- **AI coding tools:** Claude Code, Cursor, Codex, GitHub Copilot, MCP connections, sub-agents and
+  agent skills
+- **LLM development:** prompt design, tool calling, structured outputs, evals, handling model
+  failures and hallucinations, engineering agents with human approval, semantic search and
+  embedding-based retrieval, product matching, helping build an MCP server, GitHub Actions AI review
+  of PRs, including Dependabot and Renovate updates
 
 ## How I work
 
 - **Clarity over cleverness**, in code and in conversation.
 - **Decisions written down** as decision records, so they can be revisited rather than argued again.
-- **Reviews that ask two questions**, what problem this solves and whether this is a good way to solve it.
-- **Automated tests and lint rules** the team builds against, and accessibility from the start, keyboard first and audited in CI.
+- **Reviews that ask two questions**, what problem this solves and whether this is a good way to
+  solve it.
+- **Automated tests and lint rules** the team builds against, and accessibility from the start,
+  keyboard first and audited in CI.
 - **1:1s for the engineer**, not for the status report.
 
+The leadership habits, each with the moment that taught it, are on
+[How I lead](https://jasonsdevspace.com/how-i-work/).
+
 <details>
-<summary>How I run delivery</summary>
+<summary><strong>How I run delivery</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -102,11 +146,10 @@ flowchart TD
     B --> R[Review with QA and UX]
     R --> L[Release]
     L --> T[Retro]
-    T -. improves the next plan .-> P
+    T -.-> P
 ```
 
-Work starts from an agreed scope and a written decision. QA and UX review it before it ships, and each retro improves the next plan.
+Work starts from an agreed scope and a written decision. QA and UX review it before it ships, and
+each retro improves the next plan.
 
 </details>
-
-The leadership habits, each with the moment that taught it, are on [How I lead](https://jasonsdevspace.com/how-i-work/).
