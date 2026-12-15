@@ -41,9 +41,9 @@ behind it, with what each decision turned down or cost, are on
 ### inventory-reservations
 
 Keeps two customers from buying the last unit.\
-[inventory-reservations demo](https://jasonsdevspace.com/inventory-reservations/) ·
-[inventory-reservations code](https://github.com/jasonsdevspace/inventory-reservations) ·
-[inventory-reservations decisions](https://github.com/jasonsdevspace/inventory-reservations/tree/main/docs/decisions)
+[Demo](https://jasonsdevspace.com/inventory-reservations/) ·
+[Code](https://github.com/jasonsdevspace/inventory-reservations) ·
+[Decisions](https://github.com/jasonsdevspace/inventory-reservations/tree/main/docs/decisions)
 
 **The problem.** Two buyers order the last unit at the same moment. With no protection, both see
 "1 available" and both orders go through.
@@ -73,26 +73,26 @@ choose "Row lock" under "Two buyers, one unit", then press "Next step" until it 
 
 A product search engine and its store. It forgives typos, knows synonyms and explains why each
 result ranks where it does.\
-[ShelfLens demo](https://jasonsdevspace.com/shelflens/) ·
-[ShelfLens code](https://github.com/jasonsdevspace/shelflens) ·
-[ShelfLens decisions](https://github.com/jasonsdevspace/shelflens/tree/main/docs/decisions)
+[Demo](https://jasonsdevspace.com/shelflens/) ·
+[Code](https://github.com/jasonsdevspace/shelflens) ·
+[Decisions](https://github.com/jasonsdevspace/shelflens/tree/main/docs/decisions)
 
 ### design-kit
 
 A design system published on npm and used by my site, the ShelfLens store, Game Table Tally and the
 inventory-reservations demo. A test holds its intended color pairings to WCAG AA contrast.\
-[design-kit site](https://design-kit.dev) ·
-[design-kit code](https://github.com/jasonsdevspace/design-kit) ·
-[design-kit decisions](https://github.com/jasonsdevspace/design-kit/tree/main/docs/decisions)
+[Site](https://design-kit.dev) ·
+[Code](https://github.com/jasonsdevspace/design-kit) ·
+[Decisions](https://github.com/jasonsdevspace/design-kit/tree/main/docs/decisions)
 
 ### Game Table Tally
 
 A card game scorekeeper that runs on one phone passed around the table. Each round of Flip 7, Skyjo
 or Wizard takes a few taps, the app applies the game's scoring rules, and once installed it works
 with no connection.\
-[Game Table Tally app](https://gametabletally.com) ·
-[Game Table Tally code](https://github.com/jasonsdevspace/gametabletally) ·
-[Game Table Tally decisions](https://github.com/jasonsdevspace/gametabletally/tree/main/docs/decisions)
+[App](https://gametabletally.com) ·
+[Code](https://github.com/jasonsdevspace/gametabletally) ·
+[Decisions](https://github.com/jasonsdevspace/gametabletally/tree/main/docs/decisions)
 
 ## What I work with
 
