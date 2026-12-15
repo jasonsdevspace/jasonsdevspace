@@ -1,26 +1,35 @@
-## Engineering Leader · Staff Software Engineer
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+<img alt="Jason Poteet, Engineering Leader · Staff Software Engineer. I lead teams and still ship code. Enterprise eCommerce, data platforms, startups, U.S. Air Force veteran." src="assets/header-light.svg" width="100%">
+</picture>
 
-I lead teams and still ship code, for government, enterprise, and startup work. U.S. Air Force
-veteran.
-
-My teams bring engineers, QA and UX together, and I hire and grow the people on them. I build with
-AI coding tools every day, and I brought my teams onto an AI-assisted planning and review workflow.
-Leading or coding, I work to reduce complexity, make the next change safe, and help the team ship
-work they are proud of.
-
-> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). Based in
-> Austin, TX. Open to remote, or hybrid and on-site in Austin. My career history is at
-> [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+<img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and 89 decisions written down" src="assets/stats-light.svg" width="100%">
+</picture>
 
 ## How I can help your team
 
+I have built software for more than 20 years, more than 10 of them as a tech lead still shipping
+production code. My teams bring engineers, QA and UX together, and I hire and grow the people on
+them. I build with AI coding tools every day, and I brought my teams onto an AI-assisted planning
+and review workflow. Leading or coding, I work to reduce complexity, make the next change safe, and
+help the team ship work they are proud of.
+
 **Leading a team.** Cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and
-delivery.\
+delivery. I led the UI and analytics for an ad platform that ran in more than 70 countries.\
 [How I lead](https://jasonsdevspace.com/how-i-work/)
 
 **Building it myself.** Full stack, front end to database to cloud, in whatever the team runs. Most
-recently TypeScript, PostgreSQL and AWS. Decisions written down, with what each one cost.\
+recently TypeScript, PostgreSQL and AWS. [89 decisions written
+down](https://jasonsdevspace.com/projects/), each with what it cost, counting those behind my
+[shared build tools](https://github.com/jasonsdevspace/tooling/tree/main/docs/decisions). Every
+page I ship needs a Lighthouse accessibility score of 100.\
 [Projects and decisions](https://jasonsdevspace.com/projects/)
+
+> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
+> Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin. My career
+> history is at [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
 
 ## Projects
 
@@ -33,8 +42,9 @@ behind it, with what each decision turned down or cost, are on
 ### inventory-reservations
 
 Keeps two customers from buying the last unit.\
-[inventory-reservations demo](https://jasonsdevspace.com/inventory-reservations/) ·
-[inventory-reservations code](https://github.com/jasonsdevspace/inventory-reservations)
+[Demo](https://jasonsdevspace.com/inventory-reservations/) ·
+[Code](https://github.com/jasonsdevspace/inventory-reservations) ·
+[Decisions](https://github.com/jasonsdevspace/inventory-reservations/tree/main/docs/decisions)
 
 **The problem.** Two buyers order the last unit at the same moment. With no protection, both see
 "1 available" and both orders go through.
@@ -45,30 +55,12 @@ holds it checks the shelf, and everyone else waits at the door.
 **The result.** The first buyer gets the unit. The second then reads the real count, 0 available,
 and is refused.
 
-```mermaid
----
-config:
-  sequence:
-    mirrorActors: false
----
-sequenceDiagram
-    accTitle: Two buyers order the last unit
-    accDescr: The database locks the item for buyer A, so buyer B waits, then sees 0 available and is refused.
-    participant A as Buyer A
-    participant D as Database
-    participant B as Buyer B
-    A->>D: Order last unit
-    B->>D: Order last unit, same moment
-    Note over D: Locked for A
-    rect rgba(128, 128, 128, 0.15)
-        Note over D,B: B waits for the lock
-        Note over D: 1 available becomes 0, saved
-        D-->>A: Order placed
-        Note over D: Lock released
-    end
-    Note over D: B's turn, 0 available
-    D-->>B: Refused, 0 available
-```
+<a href="https://jasonsdevspace.com/inventory-reservations/">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
+<img alt="The race between buyer A and buyer B in four numbered steps, opening the inventory-reservations demo" src="assets/race-light.svg" width="400">
+</picture>
+</a>
 
 1. Buyer A and buyer B order the last unit at the same moment.
 2. The database locks the item for A, and B waits.
@@ -82,23 +74,26 @@ choose "Row lock" under "Two buyers, one unit", then press "Next step" until it 
 
 A product search engine and its store. It forgives typos, knows synonyms and explains why each
 result ranks where it does.\
-[ShelfLens demo](https://jasonsdevspace.com/shelflens/) ·
-[ShelfLens code](https://github.com/jasonsdevspace/shelflens)
+[Demo](https://jasonsdevspace.com/shelflens/) ·
+[Code](https://github.com/jasonsdevspace/shelflens) ·
+[Decisions](https://github.com/jasonsdevspace/shelflens/tree/main/docs/decisions)
 
 ### design-kit
 
 A design system published on npm and used by my site, the ShelfLens store, Game Table Tally and the
 inventory-reservations demo. A test holds its intended color pairings to WCAG AA contrast.\
-[design-kit site](https://design-kit.dev) ·
-[design-kit code](https://github.com/jasonsdevspace/design-kit)
+[Site](https://design-kit.dev) ·
+[Code](https://github.com/jasonsdevspace/design-kit) ·
+[Decisions](https://github.com/jasonsdevspace/design-kit/tree/main/docs/decisions)
 
 ### Game Table Tally
 
 A card game scorekeeper that runs on one phone passed around the table. Each round of Flip 7, Skyjo
 or Wizard takes a few taps, the app applies the game's scoring rules, and once installed it works
 with no connection.\
-[Game Table Tally app](https://gametabletally.com) ·
-[Game Table Tally code and decision records](https://github.com/jasonsdevspace/gametabletally)
+[App](https://gametabletally.com) ·
+[Code](https://github.com/jasonsdevspace/gametabletally) ·
+[Decisions](https://github.com/jasonsdevspace/gametabletally/tree/main/docs/decisions)
 
 ## What I work with
 
