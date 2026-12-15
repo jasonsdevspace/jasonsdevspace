@@ -22,8 +22,9 @@ delivery. I led the UI and analytics for an ad platform that ran in more than 70
 
 **Building it myself.** Full stack, front end to database to cloud, in whatever the team runs. Most
 recently TypeScript, PostgreSQL and AWS. [89 decisions written
-down](https://jasonsdevspace.com/projects/), each with what it cost. Every page I ship needs a
-Lighthouse accessibility score of 100.\
+down](https://jasonsdevspace.com/projects/), each with what it cost, counting those behind my
+[shared build tools](https://github.com/jasonsdevspace/tooling/tree/main/docs/decisions). Every
+page I ship needs a Lighthouse accessibility score of 100.\
 [Projects and decisions](https://jasonsdevspace.com/projects/)
 
 > To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
