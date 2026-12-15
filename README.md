@@ -1,39 +1,35 @@
 <picture>
-<source media="(max-width: 543px) and (prefers-color-scheme: dark)" srcset="assets/header-dark-narrow.svg">
-<source media="(max-width: 543px)" srcset="assets/header-light-narrow.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-<img alt="Jason Poteet, with a lead line and a build line merging into one" src="assets/header-light.svg" width="100%">
+<img alt="Jason Poteet. Government, enterprise and startups. U.S. Air Force veteran. A lead line and a build line merge into one." src="assets/header-light.svg" width="560">
 </picture>
 
 ## Engineering Leader · Staff Software Engineer
 
-I lead teams and still ship code, for government, enterprise, and startup work. U.S. Air Force
-veteran.
+I lead teams and still ship code.
 
 My teams bring engineers, QA and UX together, and I hire and grow the people on them. I build with
 AI coding tools every day, and I brought my teams onto an AI-assisted planning and review workflow.
 Leading or coding, I work to reduce complexity, make the next change safe, and help the team ship
 work they are proud of.
 
-> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). Based in
-> Austin, TX. Open to remote, or hybrid and on-site in Austin. My career history is at
-> [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
+> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
+> Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin. My career
+> history is at [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
 
 <picture>
-<source media="(max-width: 543px) and (prefers-color-scheme: dark)" srcset="assets/stats-dark-narrow.svg">
-<source media="(max-width: 543px)" srcset="assets/stats-light-narrow.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-<img alt="A score of 100 for accessibility on every page, 89 decisions written down with their costs, and an ad platform in more than 70 countries" src="assets/stats-light.svg" width="100%">
+<img alt="Three figures: a Lighthouse accessibility score of 100, 89 decisions written down, and more than 70 countries" src="assets/stats-light.svg" width="560">
 </picture>
 
 ## How I can help your team
 
 **Leading a team.** Cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and
-delivery.\
+delivery. I led the UI and analytics for an ad platform that ran in more than 70 countries.\
 [How I lead](https://jasonsdevspace.com/how-i-work/)
 
 **Building it myself.** Full stack, front end to database to cloud, in whatever the team runs. Most
-recently TypeScript, PostgreSQL and AWS. Decisions written down, with what each one cost.\
+recently TypeScript, PostgreSQL and AWS. 89 decisions written down, each with what it cost. Every
+page I ship needs a Lighthouse accessibility score of 100.\
 [Projects and decisions](https://jasonsdevspace.com/projects/)
 
 ## Projects
@@ -61,7 +57,7 @@ and is refused.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
-<img alt="Buyer A and buyer B order the last unit. The database locks it for A, B waits, then B is refused at 0 available." src="assets/race-light.svg" width="400">
+<img alt="Sequence diagram of the race between buyer A and buyer B, told step by step in the list below" src="assets/race-light.svg" width="400">
 </picture>
 
 1. Buyer A and buyer B order the last unit at the same moment.
