@@ -9,7 +9,7 @@ Leading or coding, I work to reduce complexity, make the next change safe, and h
 work they are proud of.
 
 > To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). Based in
-> Austin, TX. Open to remote, hybrid or on-site. My career history is at
+> Austin, TX. Open to remote, or hybrid and on-site in Austin. My career history is at
 > [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
 
 ## How I can help your team
@@ -27,7 +27,7 @@ recently TypeScript, PostgreSQL and AWS. Decisions written down, with what each 
 Each project runs live in your browser, with its code linked beside it.
 
 For ShelfLens, inventory-reservations and design-kit, the problem each one solves and the decisions
-behind it, with what each turned down or cost, are on
+behind it, with what each decision turned down or cost, are on
 [Projects](https://jasonsdevspace.com/projects/).
 
 ### inventory-reservations
@@ -76,7 +76,7 @@ sequenceDiagram
 4. B then reads 0 available, and the order is refused.
 
 The demo runs the service's own code against PostgreSQL in your browser. To step through this race,
-press "Row lock" under "Two buyers, one unit".
+choose "Row lock" under "Two buyers, one unit", then press "Next step" until it ends.
 
 ### ShelfLens
 
