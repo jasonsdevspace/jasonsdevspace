@@ -3,21 +3,17 @@
 <img alt="Jason Poteet, Engineering Leader · Staff Software Engineer. I lead teams and still ship code. Enterprise eCommerce, data platforms, startups, U.S. Air Force veteran." src="assets/header-light.svg" width="100%">
 </picture>
 
-My teams bring engineers, QA and UX together, and I hire and grow the people on them. I build with
-AI coding tools every day, and I brought my teams onto an AI-assisted planning and review workflow.
-Leading or coding, I work to reduce complexity, make the next change safe, and help the team ship
-work they are proud of.
-
-> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
-> Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin. My career
-> history is at [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
-
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
 <img alt="Three figures: a Lighthouse accessibility score of 100, 89 decisions written down, and more than 70 countries" src="assets/stats-light.svg" width="100%">
 </picture>
 
 ## How I can help your team
+
+My teams bring engineers, QA and UX together, and I hire and grow the people on them. I build with
+AI coding tools every day, and I brought my teams onto an AI-assisted planning and review workflow.
+Leading or coding, I work to reduce complexity, make the next change safe, and help the team ship
+work they are proud of.
 
 **Leading a team.** Cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and
 delivery. I led the UI and analytics for an ad platform that ran in more than 70 countries.\
@@ -27,6 +23,10 @@ delivery. I led the UI and analytics for an ad platform that ran in more than 70
 recently TypeScript, PostgreSQL and AWS. 89 decisions written down, each with what it cost. Every
 page I ship needs a Lighthouse accessibility score of 100.\
 [Projects and decisions](https://jasonsdevspace.com/projects/)
+
+> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
+> Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin. My career
+> history is at [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
 
 ## Projects
 
