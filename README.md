@@ -55,10 +55,12 @@ holds it checks the shelf, and everyone else waits at the door.
 **The result.** The first buyer gets the unit. The second then reads the real count, 0 available,
 and is refused.
 
+<a href="https://jasonsdevspace.com/inventory-reservations/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
-<img alt="Sequence diagram of the race between buyer A and buyer B, told step by step in the list below" src="assets/race-light.svg" width="400">
+<img alt="The race between buyer A and buyer B in four numbered steps, opening the inventory-reservations demo" src="assets/race-light.svg" width="400">
 </picture>
+</a>
 
 1. Buyer A and buyer B order the last unit at the same moment.
 2. The database locks the item for A, and B waits.
