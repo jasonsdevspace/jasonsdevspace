@@ -1,11 +1,7 @@
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-<img alt="Jason Poteet. Government, enterprise and startups. U.S. Air Force veteran. A lead line and a build line merge into one." src="assets/header-light.svg" width="560">
+<img alt="Jason Poteet, Engineering Leader · Staff Software Engineer. I lead teams and still ship code. Enterprise eCommerce, data platforms, startups, U.S. Air Force veteran." src="assets/header-light.svg" width="100%">
 </picture>
-
-## Engineering Leader · Staff Software Engineer
-
-I lead teams and still ship code.
 
 My teams bring engineers, QA and UX together, and I hire and grow the people on them. I build with
 AI coding tools every day, and I brought my teams onto an AI-assisted planning and review workflow.
@@ -18,7 +14,7 @@ work they are proud of.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-<img alt="Three figures: a Lighthouse accessibility score of 100, 89 decisions written down, and more than 70 countries" src="assets/stats-light.svg" width="560">
+<img alt="Three figures: a Lighthouse accessibility score of 100, 89 decisions written down, and more than 70 countries" src="assets/stats-light.svg" width="100%">
 </picture>
 
 ## How I can help your team
