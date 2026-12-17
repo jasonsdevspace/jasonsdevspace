@@ -23,19 +23,33 @@ const tagsOf = (html: string, name: string): string[] =>
 
 /**
  * The text GitHub draws, without the code a reader sees as code: fenced blocks, inline code and
- * HTML comments, so an example of a tag is not taken for an image.
+ * HTML comments, so an example of a tag is not taken for an image. Code spans and comments are
+ * taken in one pass from the left, so whichever opens first wins, as in Markdown: a comment opener
+ * shown as code opens no comment, and a backtick inside a comment opens no code. A code span ends
+ * at a run of backticks as long as the one that opened it, within its paragraph, so a stray
+ * backtick hides nothing past a blank line.
  */
 export const drawnText = (markdown: string): string =>
     markdown
         .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^ {0,3}\1[`~]*[ \t]*$|(?![\s\S]))/gm, '')
-        .replace(/<!--[\s\S]*?-->/g, '')
-        .replace(/(`+)[\s\S]*?\1/g, '');
+        .replace(/<!--[\s\S]*?-->|(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\1(?!`)/g, '');
 
 /** A Markdown image, `![alt](source "title")`, as its alt text and its source. */
 interface MarkdownImage {
     readonly alt: string;
     readonly source: string;
 }
+
+/**
+ * Every reference-style image, `![alt][ref]`, `![][ref]` or `![alt]`, which the checks do not
+ * resolve. The README writes its images inline and in pictures, so one written by reference fails
+ * here rather than passing every other check unread.
+ */
+export const referenceImages = (markdown: string): string[] =>
+    [...drawnText(markdown).matchAll(/!\[[^\]]*\](?:\[[^\]]*\])?(?!\()/g)].map(
+        (match) =>
+            `a reference-style image, which the checks cannot read, so write it inline: ${match[0]}`
+    );
 
 /** Every Markdown image in the text. */
 const markdownImagesOf = (text: string): MarkdownImage[] =>
@@ -125,9 +139,12 @@ export const imagesFromOutside = (markdown: string): string[] =>
 export const localFilesNamed = (markdown: string): string[] => {
     const text = drawnText(markdown);
     const links = [
-        ...[...text.matchAll(/(?<!!)\[[^\]]*\]\(\s*<?([^\s)>]*)>?[^)]*\)/g)].map(
-            (match) => match[1] ?? ''
-        ),
+        // A link's text may hold one image, as a linked image's does, `[![alt](image)](target)`.
+        ...[
+            ...text.matchAll(
+                /(?<!!)\[(?:[^[\]]|!\[[^\]]*\]\([^)]*\))*\]\(\s*<?([^\s)>]*)>?[^)]*\)/g
+            ),
+        ].map((match) => match[1] ?? ''),
         ...tagsOf(text, 'a').map((tag) => attributesOf(tag).get('href') ?? ''),
     ];
     return [...imageSources(text), ...links]

@@ -10,6 +10,7 @@ import {
     missingFiles,
     picturesOf,
     picturesWithoutThemes,
+    referenceImages,
 } from './readme.js';
 
 /*
@@ -48,6 +49,10 @@ describe('README.md', () => {
     it('draws no image from outside the repository', () => {
         expect(imagesFromOutside(readme)).toEqual([]);
     });
+
+    it('writes every image inline, where the checks read it', () => {
+        expect(referenceImages(readme)).toEqual([]);
+    });
 });
 
 describe('the alt text check', () => {
@@ -77,6 +82,36 @@ describe('the alt text check', () => {
         expect(imagesWithoutAlt('```html\n<img src="a.svg">\n```\n\n`<img src="b.svg">`')).toEqual(
             []
         );
+    });
+
+    it('reads past a stray backtick into the next paragraph', () => {
+        expect(
+            imagesWithoutAlt('A stray ` backtick.\n\n<img src="a.svg">\n\nThen `code`.')
+        ).toEqual(['no alt text: <img src="a.svg">']);
+    });
+
+    it('reads past a comment opener shown as code', () => {
+        expect(
+            imagesWithoutAlt('Open one with `<!--`.\n\n<img src="a.svg">\n\n<!-- a note -->')
+        ).toEqual(['no alt text: <img src="a.svg">']);
+    });
+});
+
+describe('the reference image check', () => {
+    it('passes inline images and pictures', () => {
+        expect(
+            referenceImages(`![A](assets/header-light.svg)\n\n${picture(`${dark}\n${light}`)}`)
+        ).toEqual([]);
+    });
+
+    it.each([
+        ['with no alt text', '![][logo]\n\n[logo]: assets/header-light.svg', '![][logo]'],
+        ['with alt text', '![A][logo]\n\n[logo]: assets/header-light.svg', '![A][logo]'],
+        ['in the shortcut form', '![logo]\n\n[logo]: assets/header-light.svg', '![logo]'],
+    ])('fails a reference-style image %s', (_, text, image) => {
+        expect(referenceImages(text)).toEqual([
+            `a reference-style image, which the checks cannot read, so write it inline: ${image}`,
+        ]);
     });
 });
 
@@ -132,6 +167,12 @@ describe('the file check', () => {
             'no such file: docs/gone.md',
             'no such file: gone.html',
         ]);
+    });
+
+    it('checks both the image and the link of a linked image', () => {
+        const text = '[![A](assets/header-light.svg)](docs/gone.md)';
+        expect(localFilesNamed(text)).toEqual(['assets/header-light.svg', 'docs/gone.md']);
+        expect(missingFiles(text, root)).toEqual(['no such file: docs/gone.md']);
     });
 
     it('passes over addresses outside the repository and links within the page', () => {
