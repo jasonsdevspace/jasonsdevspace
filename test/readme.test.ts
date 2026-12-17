@@ -15,6 +15,7 @@ import {
     picturesWithoutThemes,
     referenceImages,
     SCREENSHOT_BUDGET,
+    shadedRows,
 } from './readme.js';
 
 /*
@@ -31,6 +32,11 @@ const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const picture = (inner: string): string => `<picture>\n${inner}\n</picture>`;
 const dark = '<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">';
 const light = '<img alt="The header" src="assets/header-light.svg" width="100%">';
+
+/** A card grid as the README writes one, a row in its head and a row in its body. */
+const grid = (head: string, body: string): string =>
+    `<table>\n<thead>\n${head}\n</thead>\n<tbody>\n${body}\n</tbody>\n</table>`;
+const row = (cell: string): string => `<tr>\n<td width="50%">\n${cell}\n</td>\n</tr>`;
 
 describe('README.md', () => {
     it('has the pictures the checks read', () => {
@@ -72,6 +78,16 @@ describe('README.md', () => {
     it('keeps every screenshot within its byte budget', () => {
         expect(imagesOverBudget(readme, root, SCREENSHOT_BUDGET)).toEqual([]);
     });
+
+    it('sets the project cards in a table, with pictures in its cells the checks read', () => {
+        const tables = [...readme.matchAll(/<table>[\s\S]*?<\/table>/g)].map((match) => match[0]);
+        expect(tables).toHaveLength(1);
+        expect(picturesOf(tables[0] ?? '')).toHaveLength(3);
+    });
+
+    it('leaves every table row unshaded', () => {
+        expect(shadedRows(readme)).toEqual([]);
+    });
 });
 
 describe('the alt text check', () => {
@@ -89,6 +105,14 @@ describe('the alt text check', () => {
         ['a Markdown image with none', '![](assets/header-light.svg)'],
     ])('fails an image with %s', (_, image) => {
         expect(imagesWithoutAlt(image)).toHaveLength(1);
+    });
+
+    it('fails an image with none inside a table cell or a details block', () => {
+        const bare = '<img src="assets/header-light.svg">';
+        expect(imagesWithoutAlt(grid(row(bare), row('Text')))).toEqual([`no alt text: ${bare}`]);
+        expect(
+            imagesWithoutAlt(`<details>\n<summary>More</summary>\n\n${bare}\n\n</details>`)
+        ).toEqual([`no alt text: ${bare}`]);
     });
 
     it('fails an image with none inside a picture', () => {
@@ -158,6 +182,18 @@ describe('the picture check', () => {
         expect(picturesWithoutThemes(picture(dark))).toEqual([`no light fallback: ${dark}`]);
     });
 
+    it('reads a linked picture in a table cell or a details block', () => {
+        const linked = `<a href="https://example.com/">${picture(dark)}</a>`;
+        const problem = [`no light fallback: ${dark}`];
+        expect(picturesWithoutThemes(grid(row('Text'), row(linked)))).toEqual(problem);
+        expect(
+            picturesWithoutThemes(`<details>\n<summary>More</summary>\n\n${linked}\n\n</details>`)
+        ).toEqual(problem);
+        expect(picturesWithoutThemes(grid(row(picture(`${dark}\n${light}`)), row('Text')))).toEqual(
+            []
+        );
+    });
+
     it('fails a picture whose fallback is the dark image', () => {
         const darkFallback = '<img alt="The header" src="assets/header-dark.svg">';
         expect(picturesWithoutThemes(picture(`${dark}\n${darkFallback}`))).toHaveLength(1);
@@ -199,6 +235,33 @@ describe('the file check', () => {
             localFilesNamed(
                 '[Site](https://jasonsdevspace.com/) [Mail](mailto:a@b.c) [Up](#how-i-work)'
             )
+        ).toEqual([]);
+    });
+});
+
+describe('the shaded row check', () => {
+    it('passes a grid with one row in its head and one in its body', () => {
+        expect(shadedRows(grid(row('A'), row('B')))).toEqual([]);
+    });
+
+    it('passes a body row in a second body of its own', () => {
+        const second = `${grid(row('A'), row('B')).replace('</table>', '')}<tbody>\n${row('C')}\n</tbody>\n</table>`;
+        expect(shadedRows(second)).toEqual([]);
+    });
+
+    it.each([
+        ['two rows in its body', grid(row('A'), `${row('B')}\n${row('C')}`)],
+        ['two rows in its head', grid(`${row('A')}\n${row('B')}`, row('C'))],
+        ['two rows with no head or body', `<table>\n${row('A')}\n${row('B')}\n</table>`],
+    ])('fails a table with %s', (_, table) => {
+        expect(shadedRows(table)).toEqual([
+            'a table row GitHub shades, an even row of its head or body, so give it its own <tbody>',
+        ]);
+    });
+
+    it('passes over a table shown as code', () => {
+        expect(
+            shadedRows(`\`\`\`html\n<table>\n${row('A')}\n${row('B')}\n</table>\n\`\`\``)
         ).toEqual([]);
     });
 });
