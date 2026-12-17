@@ -186,10 +186,39 @@ describe('the infinity sign', () => {
     });
 });
 
+describe('the timeline', () => {
+    /** Where a label's baseline is, from how far its text reaches below the baseline. */
+    const baselineOf = (
+        label: Image['labels'][number],
+        face: 'sans' | 'mono',
+        weight: number
+    ): number => label.bottom - reachOf(label.text, 0, { face, size: label.size, weight }).bottom;
+
+    it.each(['light', 'dark'] as const)(
+        'sets "20+ years ago" on the headers\' baseline, clear of "Manager", in %s',
+        (scheme) => {
+            const image = byFile(`assets/timeline-${scheme}.svg`);
+            const label = (text: string): Image['labels'][number] => {
+                const found = image.labels.find((each) => each.text === text);
+                if (!found) throw new Error(`no label ${text}`);
+                return found;
+            };
+            const caption = label('20+ years ago');
+            const headers = ['Engineer', 'Tech lead', 'Manager'].map(label);
+            for (const header of headers)
+                expect(baselineOf(caption, 'mono', theme.weight.normal)).toBeCloseTo(
+                    baselineOf(header, 'sans', theme.weight.strong),
+                    5
+                );
+            expect(caption.left - label('Manager').right).toBeGreaterThanOrEqual(8);
+        }
+    );
+});
+
 describe('the README', () => {
     it('shows the timeline right under the stats band, after its heading and line', () => {
         expect(readme).toMatch(
-            /srcset="assets\/stats-dark\.svg">\n<img [^\n]*>\n<\/picture><\/p>\n\n### From engineer to manager, still in the code\n\n[^\n<]+\n\n<p><picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
+            /srcset="assets\/stats-dark\.svg">\n<img [^\n]*>\n<\/picture><\/p>\n\n## From engineer to manager, still in the code\n\n[^\n<]+\n\n<p><picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
         );
     });
 

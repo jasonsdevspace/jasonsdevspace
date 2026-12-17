@@ -183,3 +183,36 @@ export const imagesOverBudget = (markdown: string, root: string, budget: number)
                 ? [`over the budget of ${budget} bytes: ${path} is ${bytes} bytes`]
                 : [];
         });
+
+/** The inner HTML of each element of one name in an HTML fragment. */
+const innerOf = (html: string, name: string): string[] =>
+    [...html.matchAll(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)</${name}\\s*>`, 'gi'))].map(
+        (match) => match[1] ?? ''
+    );
+
+/** An HTML fragment without the elements of one name. */
+const without = (html: string, name: string): string =>
+    html.replace(new RegExp(`<${name}\\b[^>]*>[\\s\\S]*?</${name}\\s*>`, 'gi'), '');
+
+/**
+ * Every HTML table row GitHub shades. Its style shades each even row of a table's head or body,
+ * `tr:nth-child(2n)`, so a card grid keeps one row in its head and one in each body. Rows outside
+ * a `<thead>` or `<tbody>` fall into the body a browser makes for them.
+ */
+export const shadedRows = (markdown: string): string[] =>
+    innerOf(drawnText(markdown), 'table').flatMap((table) => {
+        const rest = without(table, 'thead');
+        const sections = [
+            ...innerOf(table, 'thead'),
+            ...innerOf(rest, 'tbody'),
+            without(rest, 'tbody'),
+        ];
+        return sections.flatMap((section) =>
+            tagsOf(section, 'tr')
+                .filter((_, index) => index % 2 === 1)
+                .map(
+                    () =>
+                        'a table row GitHub shades, an even row of its head or body, so give it its own <tbody>'
+                )
+        );
+    });

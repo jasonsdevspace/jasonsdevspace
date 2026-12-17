@@ -26,13 +26,15 @@ type Lane = keyof typeof lanes;
 /** Where each label starts: the column right of the lanes that fits the longest at the edge. */
 const column = 236;
 
+/** Where the start caption ends, inside the image's right edge. */
+const captionEnd = 396.5;
+
 /** The labels' size, 14 pixels when a phone draws the image 308 wide, and the start caption's. */
 const labelSize = 18.2;
 const captionSize = 16;
 
-/** The headers' baseline, the start caption's row, and where the main line starts and ends. */
+/** The headers' baseline, which the start caption shares, and where the main line starts and ends. */
 const headerY = 30;
-const captionY = 52;
 const mainTop = 44;
 const nowY = 480;
 /** Where the manager branch ends, past now, so it reads as still open. */
@@ -103,8 +105,11 @@ export const drawTimeline = (theme: Theme, palette: Palette): Drawn => {
             attributes: 'class="f"',
         })
     );
-    const caption = writer.text('20+ years ago', column, captionY + 5.6, {
+    // The start caption sits on the headers' row, set to end at the image's right side, so it
+    // clears "Manager" at a phone's size.
+    const caption = writer.text('20+ years ago', captionEnd, headerY, {
         face: 'mono',
+        anchor: 'end',
         size: captionSize,
         weight: theme.weight.normal,
         color: muted,

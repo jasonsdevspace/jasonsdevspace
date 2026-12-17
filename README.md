@@ -8,7 +8,7 @@
 <img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and infinite years as a computer nerd" src="assets/stats-light.svg" width="100%">
 </picture></p>
 
-### From engineer to manager, still in the code
+## From engineer to manager, still in the code
 
 I've led and managed teams without stepping away from building.
 
@@ -19,50 +19,38 @@ I've led and managed teams without stepping away from building.
 
 ## How I can help your team
 
-I have built software for more than 20 years, more than 10 of them as a tech lead still shipping
-production code. My teams bring engineers, QA and UX together, and I hire and grow the people on
-them. I build with AI coding tools every day, and I brought my teams onto an AI-assisted planning
-and review workflow. Leading or coding, I work to reduce complexity, make the next change safe, and
-help the team ship work they are proud of.
+### Leading a team
 
-**Leading a team.** Cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and
-delivery. I led the UI and analytics for an ad platform that ran in more than 70 countries.\
-[How I lead](https://jasonsdevspace.com/how-i-work/)
+I've built software for more than 20 years, more than 10 of them as a tech lead still shipping
+production code. I lead cross-functional teams of engineers, QA and UX, and I hire and grow them. I
+run 1:1s, roadmaps and delivery, and I brought my teams onto an AI-assisted planning and review
+workflow.
 
-**Building it myself.** Full stack, front end to database to cloud, in whatever the team runs. Most
-recently TypeScript, PostgreSQL and AWS. [89 decisions written
-down](https://jasonsdevspace.com/projects/), each with what it cost, counting those behind my
-[shared build tools](https://github.com/jasonsdevspace/tooling/tree/main/docs/decisions). Every
-page I ship needs a Lighthouse accessibility score of 100.\
+[How I lead](https://jasonsdevspace.com/how-i-work/) · [Career
+history](https://jasonsdevspace.com/career/)
+
+### Building it myself
+
+Full stack, front end to database to cloud, in whatever the team runs. Most recently TypeScript,
+PostgreSQL and AWS.
+
 [Projects and decisions](https://jasonsdevspace.com/projects/)
 
-> To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
-> Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin. My career
-> history is at [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
+### Get in touch
+
+To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
+Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin.
 
 ## Projects
 
-Each project runs live in your browser, with its code linked beside it.
-
-For ShelfLens, inventory-reservations and design-kit, the problem each one solves and the decisions
-behind it, with what each decision turned down or cost, are on
-[Projects](https://jasonsdevspace.com/projects/).
+Each project runs live in your browser, with links to how it works and to its code.
 
 ### inventory-reservations
 
 Keeps two customers from buying the last unit.\
-[Demo](https://jasonsdevspace.com/inventory-reservations/) ·
-[Code](https://github.com/jasonsdevspace/inventory-reservations) ·
-[Decisions](https://github.com/jasonsdevspace/inventory-reservations/tree/main/docs/decisions)
-
-**The problem.** Two buyers order the last unit at the same moment. With no protection, both see
-"1 available" and both orders go through.
-
-**The fix.** The database gives out one lock per item, like a single key to the stockroom. Whoever
-holds it checks the shelf, and everyone else waits at the door.
-
-**The result.** The first buyer gets the unit. The second then reads the real count, 0 available,
-and is refused.
+[Demo](https://jasonsdevspace.com/inventory-reservations/) · [How it
+works](https://jasonsdevspace.com/projects/inventory-reservations/) ·
+[Code](https://github.com/jasonsdevspace/inventory-reservations)
 
 <p><a href="https://jasonsdevspace.com/inventory-reservations/">
 <picture>
@@ -76,58 +64,57 @@ and is refused.
 3. A's order saves, 1 available becomes 0, and the lock is released.
 4. B then reads 0 available, and the order is refused.
 
-The demo runs the service's own code against PostgreSQL in your browser. To step through this race,
-choose "Row lock" under "Two buyers, one unit", then press "Next step" until it ends.
-
-### ShelfLens
-
-<p><a href="https://jasonsdevspace.com/shelflens/">
-<picture>
+<table>
+<tbody>
+<tr>
+<td width="50%">
+<a href="https://jasonsdevspace.com/shelflens/"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/shelflens-dark.webp">
-<img alt="The ShelfLens store listing its products beside filters by category and brand, opening the ShelfLens demo" src="assets/shelflens-light.webp" width="720">
-</picture>
-</a></p>
-
-A product search engine and its store. It forgives typos, knows synonyms and explains why each
-result ranks where it does.\
-[Demo](https://jasonsdevspace.com/shelflens/) ·
-[Code](https://github.com/jasonsdevspace/shelflens) ·
-[Decisions](https://github.com/jasonsdevspace/shelflens/tree/main/docs/decisions)
-
-### design-kit
-
-<p><a href="https://design-kit.dev">
-<picture>
+<img alt="The ShelfLens demo, its store listing products beside filters by category and brand" src="assets/shelflens-light.webp" width="100%">
+</picture></a><br>
+<strong>ShelfLens</strong><br>
+Product search that forgives typos.<br>
+<a href="https://jasonsdevspace.com/shelflens/">Demo</a> · <a href="https://jasonsdevspace.com/projects/shelflens/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/shelflens">Code</a>
+</td>
+<td width="50%">
+<a href="https://design-kit.dev"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/design-kit-dark.webp">
-<img alt="The design kit's home page with a light and a dark panel of its controls, opening design-kit.dev" src="assets/design-kit-light.webp" width="720">
-</picture>
-</a></p>
-
-A design system published on npm and used by my site, the ShelfLens store, Game Table Tally and the
-inventory-reservations demo. A test holds its intended color pairings to WCAG AA contrast.\
-[Site](https://design-kit.dev) ·
-[Code](https://github.com/jasonsdevspace/design-kit) ·
-[Decisions](https://github.com/jasonsdevspace/design-kit/tree/main/docs/decisions)
-
-### Game Table Tally
-
-<p><a href="https://gametabletally.com">
-<picture>
+<img alt="design-kit.dev, the kit's home page with a light and a dark panel of its controls" src="assets/design-kit-light.webp" width="100%">
+</picture></a><br>
+<strong>design-kit</strong><br>
+A design system on npm, used by every project.<br>
+<a href="https://design-kit.dev">Site</a> · <a href="https://jasonsdevspace.com/projects/design-kit/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/design-kit">Code</a>
+</td>
+</tr>
+</tbody>
+<tbody>
+<tr>
+<td width="50%">
+<a href="https://gametabletally.com"><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/gametabletally-dark.webp">
-<img alt="Game Table Tally's home page, with buttons to start or install the app beside a photo of cards and tokens on a table, opening gametabletally.com" src="assets/gametabletally-light.webp" width="720">
-</picture>
-</a></p>
-
-A card game scorekeeper that runs on one phone passed around the table. Each round of Flip 7, Skyjo
-or Wizard takes a few taps, the app applies the game's scoring rules, and once installed it works
-with no connection.\
-[App](https://gametabletally.com) ·
-[Code](https://github.com/jasonsdevspace/gametabletally) ·
-[Decisions](https://github.com/jasonsdevspace/gametabletally/tree/main/docs/decisions)
+<img alt="gametabletally.com, the app's home page with buttons to start or install it beside a photo of cards on a table" src="assets/gametabletally-light.webp" width="100%">
+</picture></a><br>
+<strong>Game Table Tally</strong><br>
+A card game scorekeeper that works offline.<br>
+<a href="https://gametabletally.com">App</a> · <a href="https://jasonsdevspace.com/projects/gametabletally/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/gametabletally">Code</a>
+</td>
+<td width="50%">
+What each project solves and the decisions behind it.<br>
+<a href="https://jasonsdevspace.com/projects/">See all projects</a>
+</td>
+</tr>
+</tbody>
+</table>
 
 ## What I work with
 
 `TypeScript` `React` `Node.js` `PostgreSQL` `AWS` `Docker` `Playwright`
+
+**AI coding tools:** Claude Code, Cursor, Codex, GitHub Copilot, MCP connections, sub-agents and
+agent skills
+
+<details>
+<summary><strong>Full skills list</strong></summary>
 
 - **Languages:** TypeScript, JavaScript, SQL, Python
 - **Front end:** React, React Native, Next.js, Vite, Tailwind CSS, progressive web apps (PWAs),
@@ -137,21 +124,18 @@ with no connection.\
   blue/green deploys, preview environments
 - **Observability:** Datadog, CloudWatch, New Relic
 - **Testing:** Vitest, Jest, Playwright, Testing Library, axe, Lighthouse
-- **AI coding tools:** Claude Code, Cursor, Codex, GitHub Copilot, MCP connections, sub-agents and
-  agent skills
 - **LLM development:** prompt design, tool calling, structured outputs, evals, handling model
-  failures and hallucinations, engineering agents with human approval, semantic search and
-  embedding-based retrieval, product matching, helping build an MCP server, GitHub Actions AI review
-  of PRs, including Dependabot and Renovate updates
+  failures, agents with human approval, embedding-based search, product matching, helping build an
+  MCP server, and AI review of pull requests in GitHub Actions
+
+</details>
 
 ## How I work
 
 - **Clarity over cleverness**, in code and in conversation.
-- **Decisions written down** as decision records, so they can be revisited rather than argued again.
-- **Reviews that ask two questions**, what problem this solves and whether this is a good way to
-  solve it.
-- **Automated tests and lint rules** the team builds against, and accessibility from the start,
-  keyboard first and audited in CI.
+- **Decisions written down**, so they can be revisited rather than argued again.
+- **Reviews that ask** what problem this solves and whether this is a good way to solve it.
+- **Tests, lint rules and accessibility** from the start, checked in CI.
 - **1:1s for the engineer**, not for the status report.
 
 The leadership habits, each with the moment that taught it, are on
