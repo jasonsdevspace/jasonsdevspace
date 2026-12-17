@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { drawImages } from './images.ts';
 
 /*
- * Draws every image into assets from the kit's tokens and the counted decisions.
+ * Draws every image into assets from the kit's tokens.
  *
  * Usage: npm run draw
  */

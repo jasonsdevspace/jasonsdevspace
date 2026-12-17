@@ -94,6 +94,13 @@ export const shape = (text: string, setting: Setting): Shaped => {
     const tracking = (setting.tracking ?? 0) * em;
     const placed: { glyph: Glyph; x: number; y: number }[] = [];
     let pen = 0;
+    const missing = [...text].filter(
+        (character) => !font.hasGlyphForCodePoint(character.codePointAt(0) ?? 0)
+    );
+    if (missing.length > 0)
+        throw new Error(
+            `The ${setting.face} face has no glyph for ${missing.join(' ')} in "${text}"`
+        );
     run.glyphs.forEach((glyph, index) => {
         const position = run.positions[index];
         const key = `${setting.face}${setting.weight}.${glyph.id}`;

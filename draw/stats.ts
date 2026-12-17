@@ -3,8 +3,8 @@ import { baseStyle, type Drawn, frame, n, phoneWidth, Writer } from './svg.ts';
 import type { Palette, Theme } from './tokens.ts';
 
 /*
- * The stats band: the years building software, the years as tech lead and the decisions written
- * down, each figure rolling up once like a counter. Wide, the three sit side by side. On a phone
+ * The stats band: the years building software, the years as tech lead and the years as a computer
+ * nerd, the counted figures rolling up once like a counter and the endless one fading in. Wide, the three sit side by side. On a phone
  * they stack, each with its label beside it.
  */
 
@@ -20,15 +20,16 @@ const rowStep = 72;
 /** A figure's weight, heavier than any heading, so it reads first. */
 const figureWeight = 700;
 
-/** A figure in the band, and the label under or beside it. */
-interface Figure {
-    readonly value: number;
-    readonly plus: boolean;
+/**
+ * A figure in the band, and the label under or beside it: a count that rolls up, or the infinity
+ * sign that fades in whole.
+ */
+type Figure = ({ readonly value: number; readonly plus: boolean } | { readonly endless: true }) & {
     readonly wide: readonly string[];
     readonly phone: string;
-}
+};
 
-const figures = (decisions: number): Figure[] => [
+const figures: Figure[] = [
     { value: 20, plus: true, wide: ['years building software'], phone: 'years building software' },
     {
         value: 10,
@@ -36,16 +37,11 @@ const figures = (decisions: number): Figure[] => [
         wide: ['years as tech lead, shipping', 'production code'],
         phone: 'years as tech lead, shipping code',
     },
-    {
-        value: decisions,
-        plus: false,
-        wide: ['decisions written down, each', 'with what it cost'],
-        phone: 'decisions written down, with costs',
-    },
+    { endless: true, wide: ['years as a computer nerd'], phone: 'years as a computer nerd' },
 ];
 
-export const statsTitle = (decisions: number): string =>
-    `Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and ${decisions} decisions written down, with costs`;
+export const statsTitle =
+    'Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and infinite years as a computer nerd';
 
 const style = [
     ...baseStyle,
@@ -92,9 +88,65 @@ interface Placement {
     readonly layout: 'wide' | 'phone';
 }
 
-/** One figure's rolling digits, its plus and its bar, with the figure recorded as a label. */
-const drawFigure = (place: Placement, palette: Palette, writer: Writer): string[] => {
-    const { id, figure, x, baseline, scale, delay, bar } = place;
+/**
+ * The infinity sign, drawn as a stroked lemniscate since Inter as the site serves it has no glyph
+ * for it. Its measures are Inter's own at weight 700, at a size of 100: the stroke is the stem of
+ * the "1", the height is the flat top of the "1" above the baseline, and the width is a share of a
+ * tabular figure's advance, wide enough that the two loops read as one sign beside 20+ and 10+.
+ */
+export const infinity = { stem: 14.9, height: 72.75, advance: 64.65, widthOfAdvances: 1.5 };
+
+/** The points of the sign at a size, from its left edge on the baseline. */
+const infinityPoints = (x: number, baseline: number, size: number): [number, number][] => {
+    const scale = size / 100;
+    const stem = infinity.stem * scale;
+    const width = infinity.widthOfAdvances * infinity.advance * scale;
+    const height = infinity.height * scale;
+    const across = (width - stem) / 2;
+    // A lemniscate of Bernoulli reaches 1 over 2 root 2 of its half width up and down, so this
+    // stretch makes its centerline run the height less the stroke.
+    const stretch = (height - stem) / 2 / (1 / (2 * Math.SQRT2));
+    return Array.from({ length: 96 }, (_, index) => {
+        const turn = (index / 96) * 2 * Math.PI;
+        const lean = 1 + Math.sin(turn) ** 2;
+        return [
+            x + width / 2 + (across * Math.cos(turn)) / lean,
+            baseline - height / 2 + (stretch * Math.sin(turn) * Math.cos(turn)) / lean,
+        ];
+    });
+};
+
+/** The infinity sign faded in whole, recorded as a label. */
+const drawInfinity = (place: Placement, palette: Palette, writer: Writer): string[] => {
+    const { x, baseline, scale, delay } = place;
+    const unit = scale.size / 100;
+    writer.labels.push({
+        text: '∞',
+        size: scale.size,
+        color: palette.fg,
+        left: x,
+        right: x + infinity.widthOfAdvances * infinity.advance * unit,
+        top: baseline - infinity.height * unit,
+        bottom: baseline,
+        layout: place.layout,
+        kind: 'meaning',
+    });
+    const d = infinityPoints(x, baseline, scale.size)
+        .map(([px, py], index) => `${index === 0 ? 'M' : 'L'}${n(px)} ${n(py)}`)
+        .join('');
+    return [
+        `<path class="p" style="animation-delay:${delay}ms" d="${d}Z" fill="none" stroke="${palette.fg}" stroke-width="${n(infinity.stem * unit)}" stroke-linejoin="round"/>`,
+    ];
+};
+
+/** One figure's rolling digits and its plus, with the figure recorded as a label. */
+const drawCount = (
+    place: Placement,
+    figure: { readonly value: number; readonly plus: boolean },
+    palette: Palette,
+    writer: Writer
+): string[] => {
+    const { id, x, baseline, scale, delay } = place;
     const setting: Setting = {
         face: 'sans',
         size: scale.size,
@@ -137,13 +189,23 @@ const drawFigure = (place: Placement, palette: Palette, writer: Writer): string[
                 attributes: `class="p" style="animation-delay:${delay}ms"`,
             })
         );
+    return parts;
+};
+
+/** One figure and its bar. */
+const drawFigure = (place: Placement, palette: Palette, writer: Writer): string[] => {
+    const { figure, x, delay, bar } = place;
+    const parts =
+        'endless' in figure
+            ? drawInfinity(place, palette, writer)
+            : drawCount(place, figure, palette, writer);
     parts.push(
         `<rect class="q" x="${x}" y="${bar.y}" width="${bar.width}" height="${bar.height}" fill="${palette.accent}" style="animation-delay:${delay + 900}ms"/>`
     );
     return parts;
 };
 
-export const drawStats = (theme: Theme, palette: Palette, decisions: number): Drawn => {
+export const drawStats = (theme: Theme, palette: Palette): Drawn => {
     const writer = new Writer();
     const normal = theme.weight.normal;
     const wideScale: Scale = { size: 37, column: 23, step: 48 };
@@ -151,7 +213,7 @@ export const drawStats = (theme: Theme, palette: Palette, decisions: number): Dr
     const wide = [
         '<g class="W">',
         `<path d="M0 0.5H800M260 ${wideTop + 24}V${wideTop + 124}M540 ${wideTop + 24}V${wideTop + 124}" stroke="${palette.line}" vector-effect="non-scaling-stroke"/>`,
-        ...figures(decisions).flatMap((figure, index) => {
+        ...figures.flatMap((figure, index) => {
             const x = [0, 284, 564][index] ?? 0;
             const delay = 600 + 120 * index;
             return [
@@ -187,7 +249,7 @@ export const drawStats = (theme: Theme, palette: Palette, decisions: number): Dr
     const phone = [
         '<g class="N">',
         `<path d="M0 0.5H800M0 ${rowStep + 0.5}H800M0 ${2 * rowStep + 0.5}H800" stroke="${palette.line}" vector-effect="non-scaling-stroke"/>`,
-        ...figures(decisions).flatMap((figure, index) => {
+        ...figures.flatMap((figure, index) => {
             const row = rowStep * index;
             const delay = 600 + 120 * index;
             return [
@@ -217,7 +279,7 @@ export const drawStats = (theme: Theme, palette: Palette, decisions: number): Dr
         }),
         '</g>',
     ];
-    const title = statsTitle(decisions);
+    const title = statsTitle;
     return {
         title,
         svg: frame({ width, height }, title, style, [writer.defs(), ...wide, ...phone]),

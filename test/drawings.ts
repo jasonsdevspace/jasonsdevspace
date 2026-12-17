@@ -41,26 +41,137 @@ const attributesOf = (tag: string): Map<string, string> =>
         [...tag.matchAll(/\s([\w:-]+)="([^"]*)"/g)].map((match) => [match[1] ?? '', match[2] ?? ''])
     );
 
+/** A box across an image, from its left and top to its right and bottom. */
+interface Box {
+    readonly left: number;
+    readonly top: number;
+    readonly right: number;
+    readonly bottom: number;
+}
+
+const boxOfPoints = (points: readonly (readonly [number, number])[]): Box | undefined =>
+    points.length === 0
+        ? undefined
+        : {
+              left: Math.min(...points.map(([x]) => x)),
+              top: Math.min(...points.map(([, y]) => y)),
+              right: Math.max(...points.map(([x]) => x)),
+              bottom: Math.max(...points.map(([, y]) => y)),
+          };
+
+/** The points a path's data passes through or bends toward, for the box it sits in. */
+const pathPoints = (d: string): [number, number][] => {
+    const points: [number, number][] = [];
+    let [x, y] = [0, 0];
+    for (const [, command = '', rest = ''] of d.matchAll(/([MLHVCQZmlhvz])([^MLHVCQZmlhvz]*)/g)) {
+        const values = (rest.match(/-?[\d.]+/g) ?? []).map(Number);
+        const relative = command === command.toLowerCase();
+        const step = command.toUpperCase() === 'H' || command.toUpperCase() === 'V' ? 1 : 2;
+        for (let index = 0; index + step <= values.length; index += step) {
+            const [a = 0, b = 0] = values.slice(index, index + step);
+            if (command.toUpperCase() === 'H') x = relative ? x + a : a;
+            else if (command.toUpperCase() === 'V') y = relative ? y + a : a;
+            else [x, y] = relative ? [x + a, y + b] : [a, b];
+            points.push([x, y]);
+        }
+    }
+    return points;
+};
+
+/**
+ * The box an element sits in: a rect's, a circle's, a path's, or the point a run of glyphs starts
+ * from, which is all a check of what lies under it needs.
+ */
+const boxOf = (attributes: Map<string, string>, name: string): Box | undefined => {
+    const number = (key: string): number => Number(attributes.get(key) ?? 0);
+    if (name === 'rect')
+        return {
+            left: number('x'),
+            top: number('y'),
+            right: number('x') + number('width'),
+            bottom: number('y') + number('height'),
+        };
+    if (name === 'circle')
+        return {
+            left: number('cx') - number('r'),
+            top: number('cy') - number('r'),
+            right: number('cx') + number('r'),
+            bottom: number('cy') + number('r'),
+        };
+    if (name === 'path') return boxOfPoints(pathPoints(attributes.get('d') ?? ''));
+    const at = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(attributes.get('transform') ?? '');
+    return at ? boxOfPoints([[Number(at[1]), Number(at[2])]]) : undefined;
+};
+
+const overlaps = (first: Box, second: Box): boolean =>
+    first.left < second.right &&
+    second.left < first.right &&
+    first.top < second.bottom &&
+    second.top < first.bottom;
+
+/** A paint in an SVG: its tag, color and opacity, where it sits, and its place in the drawing order. */
+interface Paint {
+    readonly tag: string;
+    readonly color: string;
+    readonly opacity: number;
+    readonly box: Box | undefined;
+    readonly order: number;
+    readonly paint: 'fill' | 'stroke';
+}
+
 /** Every element in an SVG that fills or strokes with a color, with its opacity for that paint. */
-const paintsOf = (svg: string): { tag: string; color: string; opacity: number }[] =>
-    [...svg.matchAll(/<(?!\/)[a-zA-Z]+\b[^>]*>/g)].flatMap((match) => {
+const paintsOf = (svg: string): Paint[] =>
+    [...svg.matchAll(/<(?!\/)([a-zA-Z]+)\b[^>]*>/g)].flatMap((match, order) => {
         const attributes = attributesOf(match[0]);
         const whole = Number(attributes.get('opacity') ?? 1);
+        const box = boxOf(attributes, match[1] ?? '');
         return (['fill', 'stroke'] as const).flatMap((paint) => {
             const color = attributes.get(paint);
             if (!color?.startsWith('#')) return [];
             const own = Number(attributes.get(`${paint}-opacity`) ?? 1);
-            return [{ tag: match[0].slice(0, 80), color, opacity: own * whole }];
+            return [{ tag: match[0].slice(0, 80), color, opacity: own * whole, box, order, paint }];
         });
     });
 
 /**
- * Every line and shape whose color falls under 3 to 1 on a ground its theme shows on, its opacity
- * laid over that ground. The line color is the one left out, since the decisions keep it for what
- * carries no meaning, and text on the accent is held to the accent it sits on.
+ * The bands in an SVG: shapes filled with a color laid at part opacity, which change the ground
+ * of whatever is drawn over them and fade whatever is drawn under them.
  */
-export const lowContrast = (svg: string, palette: Palette, grounds: readonly string[]): string[] =>
-    paintsOf(svg).flatMap(({ tag, color, opacity }) => {
+const bandsOf = (svg: string): Paint[] =>
+    paintsOf(svg).filter(
+        (paint) =>
+            paint.paint === 'fill' &&
+            paint.tag.startsWith('<rect') &&
+            paint.opacity < 1 &&
+            paint.box !== undefined
+    );
+
+/**
+ * What a paint shows as and what it is measured against on one ground: the ground itself, or a
+ * band across it, laid over the paint when the band is drawn later and under it when earlier.
+ */
+const seenOn = (paint: Paint, ground: string, band: Paint | undefined): [string, string] => {
+    if (band === undefined) return [over(paint.color, ground, paint.opacity), ground];
+    const banded = over(band.color, ground, band.opacity);
+    return band.order > paint.order
+        ? [over(band.color, over(paint.color, ground, paint.opacity), band.opacity), banded]
+        : [over(paint.color, banded, paint.opacity), banded];
+};
+
+/**
+ * Every line and shape whose color falls under 3 to 1 on a ground its theme shows on, its opacity
+ * laid over that ground, and on any band it crosses, faded by the band when the band is drawn
+ * over it. The line color is the one left out, since the decisions keep it for what carries no
+ * meaning, and text on the accent is held to the accent it sits on.
+ */
+export const lowContrast = (
+    svg: string,
+    palette: Palette,
+    grounds: readonly string[]
+): string[] => {
+    const bands = bandsOf(svg);
+    return paintsOf(svg).flatMap((paint) => {
+        const { tag, color, box } = paint;
         if (color === palette.line) return [];
         if (color === palette['on-accent']) {
             const ratio = contrast(color, palette.accent);
@@ -68,23 +179,49 @@ export const lowContrast = (svg: string, palette: Palette, grounds: readonly str
                 ? []
                 : [`${color} on the accent at ${ratio.toFixed(2)} to 1: ${tag}`];
         }
-        return grounds.flatMap((ground) => {
-            const seen = over(color, ground, opacity);
-            const ratio = contrast(seen, ground);
-            return ratio >= 3 ? [] : [`${color} on ${ground} at ${ratio.toFixed(2)} to 1: ${tag}`];
-        });
+        const crossed = bands.filter(
+            (band) =>
+                band !== paint &&
+                box !== undefined &&
+                band.box !== undefined &&
+                overlaps(box, band.box)
+        );
+        return grounds.flatMap((ground) =>
+            [undefined, ...crossed].flatMap((band) => {
+                const [seen, behind] = seenOn(paint, ground, band);
+                const ratio = contrast(seen, behind);
+                const where = band === undefined ? ground : `a band over ${ground}`;
+                return ratio >= 3
+                    ? []
+                    : [`${color} on ${where} at ${ratio.toFixed(2)} to 1: ${tag}`];
+            })
+        );
     });
+};
 
-/** Every label whose text falls under 4.5 to 1 on a ground its theme shows on. */
-export const lowTextContrast = (image: Image, palette: Palette): string[] =>
-    image.labels.flatMap((label) => {
-        const grounds =
-            label.color === palette['on-accent'] ? [palette.accent] : groundsOf[image.scheme];
-        return grounds.flatMap((ground) => {
-            const ratio = contrast(label.color, ground);
-            return ratio >= 4.5 ? [] : [`"${label.text}" on ${ground} at ${ratio.toFixed(2)} to 1`];
-        });
+/** Every label whose text falls under 4.5 to 1 on a ground its theme shows on, or on a band it sits in. */
+export const lowTextContrast = (image: Image, palette: Palette): string[] => {
+    const bands = bandsOf(image.svg);
+    return image.labels.flatMap((label) => {
+        if (label.color === palette['on-accent']) {
+            const ratio = contrast(label.color, palette.accent);
+            return ratio >= 4.5
+                ? []
+                : [`"${label.text}" on the accent at ${ratio.toFixed(2)} to 1`];
+        }
+        const crossed = bands.filter((band) => band.box !== undefined && overlaps(label, band.box));
+        return groundsOf[image.scheme].flatMap((ground) =>
+            [ground, ...crossed.map((band) => over(band.color, ground, band.opacity))].flatMap(
+                (behind) => {
+                    const ratio = contrast(label.color, behind);
+                    return ratio >= 4.5
+                        ? []
+                        : [`"${label.text}" on ${behind} at ${ratio.toFixed(2)} to 1`];
+                }
+            )
+        );
     });
+};
 
 /**
  * Every label a 390 pixel wide phone draws under its floor, 14 pixels for meaning and 12 for a
@@ -188,19 +325,6 @@ export const altFor = (markdown: string, source: string): string | undefined =>
         .map((match) => attributesOf(match[0]))
         .find((attributes) => attributes.get('src') === source)
         ?.get('alt');
-
-/** Every figure of decisions the README gives that is not the count. */
-export const decisionFigures = (markdown: string, count: number): string[] => {
-    const figures = [...markdown.matchAll(/\b(\d+)\s+decisions\b/g)].map((match) =>
-        Number(match[1])
-    );
-    return [
-        ...(figures.length === 0 ? ['no figure of decisions'] : []),
-        ...figures
-            .filter((figure) => figure !== count)
-            .map((figure) => `${figure} decisions, where the records count ${count}`),
-    ];
-};
 
 /** Every problem with an alt text meant as one sentence under 150 characters. */
 export const altProblems = (alt: string | undefined): string[] => {

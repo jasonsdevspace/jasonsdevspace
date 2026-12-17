@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { contrast, over } from '../draw/color.ts';
-import { readDecisions, totalOf } from '../draw/decisions.ts';
+import { reachOf, shape } from '../draw/fonts.ts';
 import { drawImages, type Image } from '../draw/images.ts';
+import { infinity } from '../draw/stats.ts';
 import { readKit, themeFrom } from '../draw/tokens.ts';
 import {
     altFor,
     altProblems,
-    decisionFigures,
     drift,
     groundsOf,
     labelsOutside,
@@ -27,8 +27,8 @@ import {
  * The profile's drawings, held to the script that draws them from the kit's tokens: every
  * committed image is exactly what the script draws today, every line and label reads on each of
  * GitHub's grounds, every label is large enough on a phone, the motion plays once and holds, and
- * the decisions figure is the counted one wherever the README gives it. Each check is also run on
- * a broken copy, so a check that passes everything fails here first.
+ * each image's alt text is its title. Each check is also run on a broken copy, so a check that
+ * passes everything fails here first.
  */
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -36,7 +36,6 @@ const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
 const kit = readKit();
 const theme = themeFrom(kit);
 const images = drawImages(kit);
-const decisions = totalOf(readDecisions());
 
 /** The kit's resolver file with one theme color changed, as a new kit release might change it. */
 const withKitColor = (scheme: 'light' | 'dark', role: string, hex: string): unknown => {
@@ -82,12 +81,10 @@ describe('the committed drawings', () => {
         );
     });
 
-    it('fail the drift check when the count of decisions changes', () => {
-        const changed = drawImages(kit, { repositories: { counted: decisions + 1 } });
-        expect(drift(changed, root)).toEqual([
-            'assets/stats-light.svg is not what the drawing script draws, so run `npm run draw` and commit the result',
-            'assets/stats-dark.svg is not what the drawing script draws, so run `npm run draw` and commit the result',
-        ]);
+    it('refuse to draw a character its face has no glyph for, rather than draw an empty box', () => {
+        expect(() => shape('a☃', { face: 'sans', size: 16, weight: 400 })).toThrow(
+            'The sans face has no glyph for ☃ in "a☃"'
+        );
     });
 });
 
@@ -125,12 +122,71 @@ describe.each(images)('$file', (image) => {
     });
 });
 
-describe('the README', () => {
-    it('gives the counted figure of decisions wherever it gives one', () => {
-        expect(decisionFigures(readme, decisions)).toEqual([]);
-        expect(readme).toMatch(new RegExp(`alt="[^"]*\\b${decisions} decisions written down`));
+/** Inter at weight 700 and a size of 100, where the stats band sets its figures. */
+const figureSetting = { face: 'sans', size: 100, weight: 700, tabular: true } as const;
+
+/** The width of the upright stem of Inter's "1": its two longest vertical edges, apart. */
+const stemOfOne = (): number => {
+    const d = shape('1', figureSetting).placed[0]?.glyph.d ?? '';
+    const points = [...d.matchAll(/[ML]([-\d.]+) ([-\d.]+)/g)].map((match) => [
+        Number(match[1]),
+        Number(match[2]),
+    ]);
+    const verticals = points
+        .flatMap((point, index) => {
+            const next = points[index + 1];
+            return next && point[0] === next[0]
+                ? [{ x: point[0] ?? 0, length: Math.abs((point[1] ?? 0) - (next[1] ?? 0)) }]
+                : [];
+        })
+        .sort((first, second) => second.length - first.length);
+    return Math.abs((verticals[0]?.x ?? 0) - (verticals[1]?.x ?? 0));
+};
+
+describe('the infinity sign', () => {
+    it("is drawn to Inter's own measures at weight 700, so it cannot drift from the font", () => {
+        expect(infinity.stem).toBeCloseTo(stemOfOne(), 1);
+        expect(infinity.height).toBeCloseTo(
+            -(shape('1', figureSetting).placed[0]?.glyph.top ?? 0),
+            1
+        );
+        expect(infinity.advance).toBeCloseTo(shape('0', figureSetting).width, 1);
     });
 
+    it('sits on the baseline of what is set beside it, as tall as the figures, in both layouts', () => {
+        /** Where a label's baseline is, from how far its text reaches below the baseline. */
+        const baselineOf = (label: Image['labels'][number], weight: number): number =>
+            label.bottom -
+            reachOf(label.text, 0, { face: 'sans', size: label.size, weight }).bottom;
+        for (const image of images.filter((each) => each.name === 'stats')) {
+            const sign = (layout: string): Image['labels'][number] | undefined =>
+                image.labels.find((label) => label.text === '∞' && label.layout === layout);
+            const wide = sign('wide');
+            const phone = sign('phone');
+            const count = image.labels.find(
+                (label) => label.text === '20+' && label.layout === 'wide'
+            );
+            const words = image.labels.find(
+                (label) => label.text === 'years as a computer nerd' && label.layout === 'phone'
+            );
+            expect(wide?.bottom).toBeCloseTo(count ? baselineOf(count, 700) : NaN, 5);
+            expect(wide?.size).toBe(count?.size);
+            expect(phone?.bottom).toBeCloseTo(words ? baselineOf(words, 400) : NaN, 5);
+            for (const label of [wide, phone]) {
+                const unit = (label?.size ?? 0) / 100;
+                expect((label?.bottom ?? 0) - (label?.top ?? 0)).toBeCloseTo(
+                    infinity.height * unit,
+                    5
+                );
+                expect(image.svg).toContain(
+                    `stroke-width="${Math.round(infinity.stem * unit * 10) / 10}"`
+                );
+            }
+        }
+    });
+});
+
+describe('the README', () => {
     it('shows the timeline right under the stats band, after its heading and line', () => {
         expect(readme).toMatch(
             /srcset="assets\/stats-dark\.svg">\n<img [^\n]*>\n<\/picture><\/p>\n\n### From engineer to manager, still in the code\n\n[^\n<]+\n\n<p><picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
@@ -332,13 +388,6 @@ describe('the motion check', () => {
 });
 
 describe('the README checks', () => {
-    it('fail a figure of decisions that is not the count', () => {
-        expect(decisionFigures('89 decisions written down', 90)).toEqual([
-            '89 decisions, where the records count 90',
-        ]);
-        expect(decisionFigures('no figure here', 90)).toEqual(['no figure of decisions']);
-    });
-
     it('fail an alt text of more than one sentence or 150 characters', () => {
         expect(altProblems('A timeline. It runs to now.')).toEqual(['more than one sentence']);
         expect(altProblems('a'.repeat(150))).toHaveLength(1);

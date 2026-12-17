@@ -134,7 +134,7 @@ export const drawHeader = (theme: Theme, palette: Palette): Drawn => {
         '</g>',
         writer.text('Jason Poteet', inset, 188, {
             face: 'sans',
-            size: 60,
+            size: 68,
             weight: nameWeight,
             tracking: -0.02,
             color: fg,
@@ -144,8 +144,8 @@ export const drawHeader = (theme: Theme, palette: Palette): Drawn => {
         '<g class="l">',
         ...(
             [
-                ['lead', 158.5],
-                ['build', 196.5],
+                ['lead', 150],
+                ['build', 188],
             ] as const
         ).map(([word, at]) =>
             writer.text(word, 600, at, {
@@ -159,11 +159,11 @@ export const drawHeader = (theme: Theme, palette: Palette): Drawn => {
         ),
         '</g>',
         '<g fill="none" stroke-width="6" stroke-linecap="round">',
-        `<path class="b" pathLength="1" stroke="${accent}" d="M614 146H652C676 146 676 165 700 165"/>`,
-        `<path class="b" pathLength="1" stroke="${fg}" d="M614 184H652C676 184 676 165 700 165"/>`,
-        `<path class="s" pathLength="1" stroke="${fg}" d="M722 165H768"/>`,
+        `<path class="b" pathLength="1" stroke="${accent}" d="M614 137.5H652C676 137.5 676 156.5 700 156.5"/>`,
+        `<path class="b" pathLength="1" stroke="${fg}" d="M614 175.5H652C676 175.5 676 156.5 700 156.5"/>`,
+        `<path class="s" pathLength="1" stroke="${fg}" d="M722 156.5H768"/>`,
         '</g>',
-        `<circle class="k" cx="711" cy="165" r="11" fill="${accent}"/>`,
+        `<circle class="k" cx="711" cy="156.5" r="11" fill="${accent}"/>`,
         writer.text('I lead teams and still ship code.', inset, 242, {
             face: 'sans',
             size: phoneText,

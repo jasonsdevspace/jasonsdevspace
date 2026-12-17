@@ -5,7 +5,7 @@
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-<img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and 89 decisions written down, with costs" src="assets/stats-light.svg" width="100%">
+<img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and infinite years as a computer nerd" src="assets/stats-light.svg" width="100%">
 </picture></p>
 
 ### From engineer to manager, still in the code

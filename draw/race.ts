@@ -62,6 +62,10 @@ export const drawRace = (theme: Theme, palette: Palette): Drawn => {
     const gap = (delay: number, d: string): string =>
         `<path class="x" style="animation-delay:${delay}ms" d="${d}" ${lifeline}/>`;
     const body = [
+        // The band goes down first, so every lifeline, box and label is drawn over it at full strength.
+        '<g class="i" style="animation-delay:1240ms">',
+        `<rect x="0" y="172" width="400" height="184" rx="${theme.radius}" fill="${line}" fill-opacity="0.5"/>`,
+        '</g>',
         ...[
             ['Buyer A', 64],
             ['Database', 212],
@@ -76,7 +80,6 @@ export const drawRace = (theme: Theme, palette: Palette): Drawn => {
         gap(2650, 'M212 306V340'),
         gap(3120, 'M212 372V406'),
         '<g class="i" style="animation-delay:1240ms">',
-        `<rect x="0" y="172" width="400" height="184" rx="${theme.radius}" fill="${line}" fill-opacity="0.5"/>`,
         `<path d="M360 172V356" stroke="${fg}" stroke-opacity="0.5" stroke-width="6"/>`,
         writer.text('B waits for the lock', 340, 198, label(muted, { anchor: 'end' })),
         '</g>',

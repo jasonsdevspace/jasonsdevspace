@@ -63,6 +63,6 @@ jobs:
 
             # The README's images: alt text on each, a dark and a light version of each picture,
             # every file it names held here, and no image from outside the repository. The drawn
-            # images must match what the script draws from the pinned kit and the counted decisions.
+            # images must match what the script draws from the pinned kit.
             - name: README tests
               run: npm run test:run

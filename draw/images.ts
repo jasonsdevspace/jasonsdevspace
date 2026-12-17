@@ -1,4 +1,3 @@
-import { type Decisions, readDecisions, totalOf } from './decisions.ts';
 import { drawHeader } from './header.ts';
 import { drawRace } from './race.ts';
 import { drawStats } from './stats.ts';
@@ -8,8 +7,8 @@ import { readKit, type Scheme, themeFrom } from './tokens.ts';
 
 /*
  * Every image the README shows that this repository draws, in light and dark, by the file name
- * each is written to under assets. The kit's resolver file and the decision counts are passed in,
- * so a test can draw from a changed copy of either.
+ * each is written to under assets. The kit's resolver file is passed in, so a test can draw from a
+ * changed copy of it.
  */
 
 /** A drawn image and where it goes. */
@@ -22,17 +21,13 @@ export interface Image extends Drawn {
 /** The command that redraws every image, which a failing check names. */
 export const drawCommand = 'npm run draw';
 
-export const drawImages = (
-    resolver: unknown = readKit(),
-    decisions: Decisions = readDecisions()
-): Image[] => {
+export const drawImages = (resolver: unknown = readKit()): Image[] => {
     const theme = themeFrom(resolver);
-    const total = totalOf(decisions);
     return (['light', 'dark'] as const).flatMap((scheme) => {
         const palette = theme[scheme];
         const drawn: [string, Drawn][] = [
             ['header', drawHeader(theme, palette)],
-            ['stats', drawStats(theme, palette, total)],
+            ['stats', drawStats(theme, palette)],
             ['timeline', drawTimeline(theme, palette)],
             ['race', drawRace(theme, palette)],
         ];
