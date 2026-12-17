@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 /*
@@ -157,3 +157,29 @@ export const missingFiles = (markdown: string, root: string): string[] =>
     localFilesNamed(markdown)
         .filter((path) => !existsSync(resolve(root, path)))
         .map((path) => `no such file: ${path}`);
+
+/**
+ * The most bytes one screenshot may take. Each is a lossy WebP of a site at twice the width the
+ * README draws it, and the largest comes in well under this, so a site that grows a little still
+ * fits while a picture saved at the wrong size or in a heavier format fails.
+ */
+export const SCREENSHOT_BUDGET = 150 * 1024;
+
+/** The formats a screenshot can take. Drawings are SVG text a script writes, held by their own tests. */
+const isRaster = (path: string): boolean => /\.(?:avif|gif|jpe?g|png|webp)$/i.test(path);
+
+/**
+ * Every raster image the text draws from the repository whose file is larger than the budget. A
+ * file the repository lacks is left to the file check, and an image from outside to its own check.
+ */
+export const imagesOverBudget = (markdown: string, root: string, budget: number): string[] =>
+    imageSources(drawnText(markdown))
+        .filter((source) => source !== '' && !isOutside(source))
+        .map((source) => decodeURI(source.replace(/[?#].*$/, '').replace(/^\//, '')))
+        .filter((path) => isRaster(path) && existsSync(resolve(root, path)))
+        .flatMap((path) => {
+            const bytes = statSync(resolve(root, path)).size;
+            return bytes > budget
+                ? [`over the budget of ${budget} bytes: ${path} is ${bytes} bytes`]
+                : [];
+        });

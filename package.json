@@ -18,6 +18,7 @@
         "installs": "check-installs",
         "test": "vitest",
         "test:run": "vitest run",
+        "screenshots": "node scripts/screenshots.ts",
         "verify": "npm run type-check && npm run lint && npm run format:check && npm run prose && npm run node-check && npm run installs && npm run test:run",
         "prepare": "husky || true"
     },
@@ -29,6 +30,7 @@
         "eslint": "10.16.0",
         "husky": "^9.1.7",
         "lint-staged": "^17.6.1",
+        "playwright": "1.65.1",
         "prettier": "3.10.2",
         "typescript": "6.0.3",
         "typescript-eslint": "^8.74.0",
