@@ -27,6 +27,16 @@ npm runs no install scripts and fetches no package from git or an address, and t
 tests hold every image to alt text, every picture to a dark and a light version, every file the
 README names to one the repository holds, and every image to a source inside the repository.
 
+## Drawing the images
+
+The header card, stats band, career timeline and race are drawn by a script in `draw`, from the
+design kit's tokens with the portfolio's brand colors over them, in the portfolio's own fonts with
+every letter drawn as a path. `npm run draw` redraws every image into `assets`, and a test fails
+when a committed image is not what the script draws. The decision records each public repository
+holds are counted by `npm run decisions` into `draw/decisions.json`, which the stats band and the
+README's text are held to, so the tests never need the network. Run it, then `npm run draw`, when a
+repository adds a record.
+
 ## Writing
 
 Every file is held to one style, which the prose check enforces: no em dashes, no semicolons joining

@@ -8,6 +8,11 @@
 <img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and 89 decisions written down" src="assets/stats-light.svg" width="100%">
 </picture>
 
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
+<img alt="A career timeline from first production code 20+ years ago through engineer, tech lead and manager to now, with a line back to code at each step" src="assets/timeline-light.svg" width="100%">
+</picture>
+
 ## How I can help your team
 
 I have built software for more than 20 years, more than 10 of them as a tech lead still shipping
