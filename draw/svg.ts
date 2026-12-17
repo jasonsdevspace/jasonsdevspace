@@ -19,7 +19,15 @@ export interface Label {
     readonly top: number;
     readonly bottom: number;
     readonly layout: Layout;
+    /**
+     * What the label does: carry meaning, which a phone must show at a reading size, or mark an
+     * end or a step, which may sit smaller.
+     */
+    readonly kind: Kind;
 }
+
+/** What a label does, which sets the smallest size a phone may draw it at. */
+export type Kind = 'meaning' | 'marker';
 
 /** A drawn image, its SVG and the labels in it. */
 export interface Drawn {
@@ -68,6 +76,8 @@ export const frame = (
 export interface TextOptions extends Setting {
     readonly color: string;
     readonly layout: Layout;
+    /** A label marks an end or a step rather than carrying meaning. */
+    readonly marker?: boolean;
     readonly attributes?: string;
 }
 
@@ -119,6 +129,7 @@ export class Writer {
             right,
             ...reachOf(text, y, options),
             layout: options.layout,
+            kind: options.marker === true ? 'marker' : 'meaning',
         });
         return this.glyphs(text, { x, y }, options, {
             fill: options.color,

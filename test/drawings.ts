@@ -15,10 +15,13 @@ import type { Palette } from '../draw/tokens.ts';
 export const groundsOf = { light: ['#ffffff'], dark: ['#0d1117', '#212830', '#010409'] } as const;
 
 /**
- * The width a README image is drawn at on a 390 pixel wide phone: the screen less GitHub's page
- * margin and the README box's padding and border on each side.
+ * The width of the README's column on a 390 pixel wide phone, measured on the live profile page:
+ * the screen less 41 pixels of GitHub's margin, padding and border on each side.
  */
-export const phoneImageWidth = 390 - 2 * 16 - 2 * 16 - 2;
+export const phoneImageWidth = 390 - 2 * 41;
+
+/** The smallest a phone may draw a label, by what it does: meaning to read, or a marker. */
+export const floors = { meaning: 14, marker: 12 } as const;
 
 /** Every committed image that differs from what the script draws, or is missing. */
 export const drift = (images: readonly Image[], root: string): string[] =>
@@ -84,8 +87,9 @@ export const lowTextContrast = (image: Image, palette: Palette): string[] =>
     });
 
 /**
- * Every label a 390 pixel wide phone draws under 12 pixels: the phone layout of an image that has
- * one, and the only layout of one that does not, each scaled to the width the image is drawn at.
+ * Every label a 390 pixel wide phone draws under its floor, 14 pixels for meaning and 12 for a
+ * marker: the phone layout of an image that has one, and the only layout of one that does not,
+ * each scaled to the width the image is drawn at.
  */
 export const smallLabels = (image: Image): string[] => {
     const drawnAt = Math.min(image.width, phoneImageWidth);
@@ -94,9 +98,10 @@ export const smallLabels = (image: Image): string[] => {
     );
     return shown
         .map((label) => ({ label, pixels: (label.size * drawnAt) / image.width }))
-        .filter(({ pixels }) => pixels < 12)
+        .filter(({ label, pixels }) => pixels < floors[label.kind])
         .map(
-            ({ label, pixels }) => `"${label.text}" at ${pixels.toFixed(2)} pixels in ${image.file}`
+            ({ label, pixels }) =>
+                `"${label.text}" at ${pixels.toFixed(2)} pixels in ${image.file}, under the ${floors[label.kind]} a ${label.kind} label needs`
         );
 };
 
@@ -121,7 +126,7 @@ const msOf = (time: string): number =>
 
 /**
  * When an SVG's last animation ends, in milliseconds: each class's duration and delay from its
- * rule, with a delay an element sets for itself in its style.
+ * rule, with a duration or a delay an element sets for itself in its style.
  */
 export const lastFrameAt = (svg: string): number => {
     const rules = new Map<string, { duration: number; delay: number }>();
@@ -135,10 +140,15 @@ export const lastFrameAt = (svg: string): number => {
     let last = 0;
     for (const match of svg.matchAll(/<[a-zA-Z]+\b[^>]*\sclass="([^"]+)"[^>]*>/g)) {
         const own = /animation-delay:\s*([\d.]+m?s)/.exec(match[0])?.[1];
+        const length = /animation-duration:\s*([\d.]+m?s)/.exec(match[0])?.[1];
         for (const name of (match[1] ?? '').split(/\s+/)) {
             const rule = rules.get(name);
             if (rule)
-                last = Math.max(last, (own === undefined ? rule.delay : msOf(own)) + rule.duration);
+                last = Math.max(
+                    last,
+                    (own === undefined ? rule.delay : msOf(own)) +
+                        (length === undefined ? rule.duration : msOf(length))
+                );
         }
     }
     return last;

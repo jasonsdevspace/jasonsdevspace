@@ -18,6 +18,7 @@ import {
     lowContrast,
     lowTextContrast,
     motionProblems,
+    phoneImageWidth,
     smallLabels,
     solidGrounds,
 } from './drawings.js';
@@ -111,7 +112,7 @@ describe.each(images)('$file', (image) => {
 
     it('plays its motion once, holds the last frame and stands still under reduced motion', () => {
         expect(motionProblems(image.svg)).toEqual([]);
-        expect(lastFrameAt(image.svg)).toBeLessThanOrEqual(image.name === 'timeline' ? 3000 : 5000);
+        expect(lastFrameAt(image.svg)).toBeLessThanOrEqual(image.name === 'timeline' ? 2500 : 5000);
     });
 
     it('draws on a transparent background with no text left to a font', () => {
@@ -130,9 +131,9 @@ describe('the README', () => {
         expect(readme).toMatch(new RegExp(`alt="[^"]*\\b${decisions} decisions written down`));
     });
 
-    it('shows the timeline right under the stats band', () => {
+    it('shows the timeline right under the stats band, after its heading and line', () => {
         expect(readme).toMatch(
-            /srcset="assets\/stats-dark\.svg">\n<img [^\n]*>\n<\/picture>\n\n<picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
+            /srcset="assets\/stats-dark\.svg">\n<img [^\n]*>\n<\/picture><\/p>\n\n### From engineer to manager, still in the code\n\n[^\n<]+\n\n<p><picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
         );
     });
 
@@ -195,25 +196,45 @@ describe('the contrast check', () => {
 });
 
 describe('the label size check', () => {
-    it('fails a phone label under 12 pixels', () => {
-        const image = byFile('assets/timeline-light.svg');
-        const small = {
-            ...image,
-            labels: [{ ...image.labels[0]!, layout: 'phone' as const, size: 29 }],
-        };
-        expect(smallLabels(small)).toHaveLength(1);
+    const header = byFile('assets/header-light.svg');
+    const phoneLabel = { ...header.labels.find((label) => label.layout === 'phone')! };
+
+    it('holds a phone label that carries meaning to 14 pixels at 308 wide', () => {
+        expect(phoneImageWidth).toBe(308);
+        const at = (size: number) =>
+            smallLabels({ ...header, labels: [{ ...phoneLabel, kind: 'meaning', size }] });
+        expect(at(36)).toHaveLength(1);
+        expect(at(36.4)).toEqual([]);
+    });
+
+    it('holds a marker to 12 pixels at 308 wide', () => {
+        const at = (size: number) =>
+            smallLabels({ ...header, labels: [{ ...phoneLabel, kind: 'marker', size }] });
+        expect(at(31)).toHaveLength(1);
+        expect(at(31.2)).toEqual([]);
     });
 
     it('reads an image with one layout at the width it is drawn at', () => {
         const image = byFile('assets/race-light.svg');
-        const small = { ...image, labels: [{ ...image.labels[0]!, size: 14 }] };
+        const small = {
+            ...image,
+            labels: [{ ...image.labels[0]!, kind: 'meaning' as const, size: 18 }],
+        };
         expect(smallLabels(small)).toHaveLength(1);
     });
 
     it('passes over a wide label a phone never shows', () => {
-        const image = byFile('assets/header-light.svg');
-        expect(image.labels.some((label) => label.layout === 'wide' && label.size < 12)).toBe(true);
-        expect(smallLabels(image)).toEqual([]);
+        expect(header.labels.some((label) => label.layout === 'wide' && label.size < 12)).toBe(
+            true
+        );
+        expect(smallLabels(header)).toEqual([]);
+    });
+
+    it('tags only the end markers and step numbers as markers', () => {
+        const markers = images.flatMap((image) =>
+            image.labels.filter((label) => label.kind === 'marker').map((label) => label.text)
+        );
+        expect([...new Set(markers)].sort()).toEqual(['1', '2', '20+ years ago', '3', '4', 'now']);
     });
 });
 
@@ -257,6 +278,35 @@ describe('the race', () => {
     );
 });
 
+describe('the race boxes', () => {
+    it('hold each label inside its box with room at both ends', () => {
+        const image = byFile('assets/race-light.svg');
+        const boxes = [...image.svg.matchAll(/<rect\b[^>]*fill="none"[^>]*>/g)].map((match) => {
+            const number = (name: string) =>
+                Number(new RegExp(`\\s${name}="([\\d.]+)"`).exec(match[0])?.[1]);
+            return {
+                x: number('x'),
+                y: number('y'),
+                width: number('width'),
+                height: number('height'),
+            };
+        });
+        expect(boxes.length).toBeGreaterThan(0);
+        for (const box of boxes) {
+            const inside = image.labels.filter(
+                (label) =>
+                    label.top >= box.y &&
+                    label.bottom <= box.y + box.height &&
+                    label.right > box.x &&
+                    label.left < box.x + box.width
+            );
+            expect(inside).toHaveLength(1);
+            expect(inside[0]!.left).toBeGreaterThanOrEqual(box.x + 8);
+            expect(inside[0]!.right).toBeLessThanOrEqual(box.x + box.width - 8);
+        }
+    });
+});
+
 describe('the motion check', () => {
     it('fails a loop, a missing reduced motion rule and a frame that is not held', () => {
         expect(motionProblems('<style>.a{animation:x 1s infinite backwards}</style>')).toHaveLength(
@@ -273,6 +323,11 @@ describe('the motion check', () => {
         const style = '<style>.a{animation:x 300ms ease 200ms backwards}</style>';
         expect(lastFrameAt(`${style}<g class="a"/>`)).toBe(500);
         expect(lastFrameAt(`${style}<g class="a" style="animation-delay:2900ms"/>`)).toBe(3200);
+        expect(
+            lastFrameAt(
+                `${style}<g class="a" style="animation-duration:900ms;animation-delay:2900ms"/>`
+            )
+        ).toBe(3800);
     });
 });
 

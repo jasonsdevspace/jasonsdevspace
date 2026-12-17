@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 168" width="800" height="168" role="img">
-<title>Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and 89 decisions written down</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 216" width="800" height="216" role="img">
+<title>Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and 89 decisions written down, with costs</title>
 <style>
 .N{display:none}@media (max-width:520px){.W{display:none}.N{display:inline}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -12,181 +12,181 @@
 </style>
 <defs><path id="g0" d="M32.32 0.98Q23.14 0.98 16.94 -3.44Q10.74 -7.86 7.62 -16.21Q4.49 -24.56 4.49 -36.33Q4.49 -48.1 7.64 -56.47Q10.79 -64.84 16.97 -69.29Q23.14 -73.73 32.32 -73.73Q41.5 -73.73 47.71 -69.26Q53.91 -64.79 57.01 -56.45Q60.11 -48.1 60.11 -36.33Q60.11 -24.56 57.01 -16.21Q53.91 -7.86 47.73 -3.44Q41.55 0.98 32.32 0.98ZM32.32 -11.38Q36.72 -11.38 39.6 -14.14Q42.48 -16.89 43.92 -22.44Q45.36 -27.98 45.36 -36.33Q45.36 -44.78 43.92 -50.34Q42.48 -55.91 39.6 -58.67Q36.72 -61.43 32.32 -61.43Q27.93 -61.43 25.02 -58.67Q22.12 -55.91 20.68 -50.34Q19.24 -44.78 19.24 -36.33Q19.24 -27.98 20.68 -22.44Q22.12 -16.89 25.02 -14.14Q27.93 -11.38 32.32 -11.38Z"/><path id="g1" d="M8.64 0L8.64 -12.06L57.81 -12.06L57.81 0ZM42.68 -72.75L42.68 0L27.78 0L27.78 -59.62L27.29 -59.62L10.64 -47.8L10.64 -61.47L26.71 -72.75Z"/><path id="g2" d="M6.93 0L6.93 -10.74L32.71 -34.91Q36.04 -38.13 38.31 -40.75Q40.58 -43.36 41.77 -45.87Q42.97 -48.39 42.97 -51.32Q42.97 -54.59 41.5 -56.93Q40.04 -59.28 37.5 -60.55Q34.96 -61.82 31.69 -61.82Q28.32 -61.82 25.78 -60.45Q23.24 -59.08 21.88 -56.54Q20.51 -54 20.51 -50.44L6.25 -50.44Q6.25 -57.52 9.5 -62.77Q12.74 -68.02 18.51 -70.87Q24.27 -73.73 31.79 -73.73Q39.5 -73.73 45.26 -70.97Q51.03 -68.21 54.22 -63.38Q57.42 -58.54 57.42 -52.25Q57.42 -48.19 55.83 -44.24Q54.25 -40.28 50.17 -35.38Q46.09 -30.47 38.62 -23.63L27.64 -12.79L27.64 -12.26L58.4 -12.26L58.4 0Z"/><path id="g3" d="M31.98 0.98Q24.07 0.98 17.94 -1.73Q11.82 -4.44 8.28 -9.28Q4.74 -14.11 4.64 -20.41L19.63 -20.41Q19.78 -17.68 21.41 -15.65Q23.05 -13.62 25.83 -12.5Q28.61 -11.38 32.03 -11.38Q35.64 -11.38 38.38 -12.62Q41.11 -13.87 42.68 -16.11Q44.24 -18.36 44.24 -21.34Q44.24 -24.37 42.6 -26.66Q40.97 -28.96 37.94 -30.25Q34.91 -31.54 30.66 -31.54L23.93 -31.54L23.93 -42.63L30.66 -42.63Q34.23 -42.63 36.91 -43.87Q39.6 -45.12 41.14 -47.29Q42.68 -49.46 42.68 -52.39Q42.68 -55.22 41.36 -57.32Q40.04 -59.42 37.67 -60.62Q35.3 -61.82 32.13 -61.82Q28.96 -61.82 26.32 -60.67Q23.68 -59.52 22.07 -57.47Q20.46 -55.42 20.41 -52.59L6.05 -52.59Q6.15 -58.79 9.59 -63.57Q13.04 -68.36 18.95 -71.04Q24.85 -73.73 32.23 -73.73Q39.7 -73.73 45.31 -71Q50.93 -68.26 54.03 -63.62Q57.13 -58.98 57.13 -53.32Q57.13 -47.22 53.34 -43.12Q49.56 -39.01 43.51 -37.84L43.51 -37.3Q48.78 -36.62 52.42 -34.33Q56.05 -32.03 57.91 -28.47Q59.77 -24.9 59.77 -20.36Q59.77 -14.21 56.2 -9.37Q52.64 -4.54 46.36 -1.78Q40.09 0.98 31.98 0.98Z"/><path id="g4" d="M3.22 -12.94L3.22 -24.71L33.64 -72.75L43.75 -72.75L43.75 -56.35L37.74 -56.35L18.26 -25.54L18.26 -24.95L61.43 -24.95L61.43 -12.94ZM38.04 0L38.04 -16.5L38.33 -21.78L38.33 -72.75L52.34 -72.75L52.34 0Z"/><path id="g5" d="M31.64 0.98Q24.17 0.98 18.33 -1.78Q12.5 -4.54 9.11 -9.37Q5.71 -14.21 5.52 -20.41L20.07 -20.41Q20.21 -17.58 21.8 -15.41Q23.39 -13.23 25.98 -12.04Q28.56 -10.84 31.64 -10.84Q35.3 -10.84 38.11 -12.48Q40.92 -14.11 42.53 -17.04Q44.14 -19.97 44.14 -23.83Q44.14 -27.69 42.5 -30.69Q40.87 -33.69 38.01 -35.35Q35.16 -37.01 31.4 -37.01Q28.13 -37.01 25.12 -35.72Q22.12 -34.42 20.46 -32.23L7.08 -34.57L10.55 -72.75L54.59 -72.75L54.59 -60.45L22.9 -60.45L21.04 -42.04L21.44 -42.04Q23.39 -44.68 27.22 -46.39Q31.05 -48.1 35.74 -48.1Q40.67 -48.1 44.85 -46.34Q49.02 -44.58 52.1 -41.38Q55.18 -38.18 56.88 -33.79Q58.59 -29.39 58.59 -24.17Q58.59 -16.85 55.2 -11.18Q51.81 -5.52 45.73 -2.27Q39.65 0.98 31.64 0.98Z"/><path id="g6" d="M33.25 0.98Q27.73 0.98 22.56 -0.88Q17.38 -2.73 13.31 -6.86Q9.23 -10.99 6.84 -17.82Q4.44 -24.66 4.44 -34.67Q4.44 -43.85 6.49 -51.07Q8.54 -58.3 12.4 -63.38Q16.26 -68.46 21.68 -71.09Q27.1 -73.73 33.79 -73.73Q40.97 -73.73 46.48 -70.92Q52 -68.12 55.4 -63.35Q58.79 -58.59 59.47 -52.59L44.82 -52.59Q43.9 -56.45 40.99 -58.67Q38.09 -60.89 33.79 -60.89Q29 -60.89 25.71 -58.06Q22.41 -55.22 20.75 -50.02Q19.09 -44.82 19.09 -37.65L19.58 -37.65Q21.24 -40.82 24 -43.12Q26.76 -45.41 30.32 -46.61Q33.89 -47.8 37.84 -47.8Q44.29 -47.8 49.34 -44.8Q54.39 -41.8 57.32 -36.47Q60.25 -31.15 60.25 -24.32Q60.25 -16.94 56.84 -11.23Q53.42 -5.52 47.36 -2.27Q41.31 0.98 33.25 0.98ZM33.15 -10.84Q36.77 -10.84 39.6 -12.57Q42.43 -14.31 44.09 -17.26Q45.75 -20.21 45.75 -23.93Q45.75 -27.59 44.14 -30.52Q42.53 -33.45 39.7 -35.18Q36.87 -36.91 33.25 -36.91Q30.57 -36.91 28.27 -35.89Q25.98 -34.86 24.24 -33.06Q22.51 -31.25 21.56 -28.91Q20.61 -26.56 20.61 -23.88Q20.61 -20.31 22.22 -17.36Q23.83 -14.4 26.68 -12.62Q29.54 -10.84 33.15 -10.84Z"/><path id="g7" d="M11.87 0L42.14 -59.96L42.14 -60.45L6.88 -60.45L6.88 -72.75L57.71 -72.75L57.71 -60.25L27.34 0Z"/><path id="g8" d="M32.28 0.98Q24.12 0.98 17.82 -1.71Q11.52 -4.39 7.93 -9.03Q4.35 -13.67 4.35 -19.53Q4.35 -24.07 6.42 -27.91Q8.5 -31.74 12.04 -34.3Q15.58 -36.87 20.02 -37.6L20.02 -38.04Q14.21 -39.26 10.6 -43.75Q6.98 -48.24 6.98 -54.2Q6.98 -59.81 10.25 -64.23Q13.53 -68.65 19.24 -71.19Q24.95 -73.73 32.28 -73.73Q39.55 -73.73 45.29 -71.19Q51.03 -68.65 54.32 -64.23Q57.62 -59.81 57.62 -54.2Q57.62 -48.24 53.96 -43.75Q50.29 -39.26 44.63 -38.04L44.63 -37.6Q48.97 -36.87 52.51 -34.3Q56.05 -31.74 58.18 -27.91Q60.3 -24.07 60.3 -19.53Q60.3 -13.67 56.69 -9.03Q53.08 -4.39 46.75 -1.71Q40.43 0.98 32.28 0.98ZM32.28 -10.06Q36.04 -10.06 38.82 -11.4Q41.6 -12.74 43.16 -15.16Q44.73 -17.58 44.73 -20.7Q44.73 -23.93 43.12 -26.39Q41.5 -28.86 38.7 -30.3Q35.89 -31.74 32.28 -31.74Q28.66 -31.74 25.85 -30.32Q23.05 -28.91 21.44 -26.44Q19.82 -23.97 19.82 -20.7Q19.82 -17.58 21.36 -15.19Q22.9 -12.79 25.73 -11.43Q28.56 -10.06 32.28 -10.06ZM32.28 -42.68Q35.4 -42.68 37.82 -43.95Q40.23 -45.21 41.63 -47.46Q43.02 -49.71 43.02 -52.59Q43.02 -55.52 41.65 -57.71Q40.28 -59.91 37.87 -61.13Q35.45 -62.35 32.28 -62.35Q29.1 -62.35 26.68 -61.13Q24.27 -59.91 22.9 -57.71Q21.53 -55.52 21.53 -52.59Q21.53 -49.71 22.9 -47.46Q24.27 -45.21 26.71 -43.95Q29.15 -42.68 32.28 -42.68Z"/><path id="g9" d="M30.91 1.07Q23.73 1.07 18.19 -1.76Q12.65 -4.59 9.28 -9.42Q5.91 -14.26 5.18 -20.26L19.92 -20.26Q20.8 -16.36 23.68 -14.06Q26.56 -11.77 30.91 -11.77Q35.69 -11.77 38.99 -14.62Q42.29 -17.48 43.97 -22.73Q45.65 -27.98 45.65 -35.16L45.17 -35.16Q43.51 -32.03 40.75 -29.74Q37.99 -27.44 34.45 -26.2Q30.91 -24.95 26.9 -24.95Q20.46 -24.95 15.36 -27.98Q10.25 -31.01 7.35 -36.33Q4.44 -41.65 4.44 -48.49Q4.44 -55.86 7.86 -61.6Q11.28 -67.33 17.38 -70.63Q23.49 -73.93 31.54 -73.83Q37.06 -73.83 42.19 -71.95Q47.31 -70.07 51.39 -65.94Q55.47 -61.82 57.86 -54.98Q60.25 -48.14 60.25 -38.13Q60.25 -28.91 58.18 -21.66Q56.1 -14.4 52.27 -9.33Q48.44 -4.25 43.02 -1.59Q37.6 1.07 30.91 1.07ZM31.45 -35.89Q34.13 -35.89 36.45 -36.94Q38.77 -37.99 40.48 -39.77Q42.19 -41.55 43.16 -43.9Q44.14 -46.24 44.14 -48.97Q44.14 -52.49 42.5 -55.42Q40.87 -58.35 38.04 -60.13Q35.21 -61.91 31.54 -61.91Q27.98 -61.91 25.12 -60.18Q22.27 -58.45 20.61 -55.49Q18.95 -52.54 18.95 -48.88Q18.95 -45.21 20.58 -42.29Q22.22 -39.36 25.02 -37.62Q27.83 -35.89 31.45 -35.89Z"/><path id="ga" d="M26.07 -4L26.07 -54.1L38.48 -54.1L38.48 -4ZM7.28 -23.19L7.28 -34.91L57.32 -34.91L57.32 -23.19Z"/><path id="gb" d="M6.84 19.78L9.08 12.16L10.01 12.4Q12.7 13.09 14.89 12.77Q17.09 12.45 18.85 10.6Q20.61 8.74 21.92 4.83L23.49 0.29L2.64 -54.59L12.26 -54.59L23.88 -22.22Q25.73 -17.14 27 -12.16Q28.27 -7.18 29.69 -2.49L26.46 -2.49Q27.88 -7.18 29.17 -12.18Q30.47 -17.19 32.28 -22.22L43.99 -54.59L53.56 -54.59L29.59 8.15Q27.93 12.5 25.61 15.31Q23.29 18.12 20.21 19.46Q17.14 20.8 13.28 20.8Q10.94 20.8 9.23 20.46Q7.52 20.12 6.84 19.78Z"/><path id="gc" d="M30.66 1.17Q22.75 1.17 17.02 -2.34Q11.28 -5.86 8.18 -12.16Q5.08 -18.46 5.08 -26.86Q5.08 -35.25 8.11 -41.65Q11.13 -48.05 16.67 -51.66Q22.22 -55.27 29.64 -55.27Q33.98 -55.27 38.21 -53.83Q42.43 -52.39 45.87 -49.19Q49.32 -46 51.37 -40.77Q53.42 -35.55 53.42 -27.98L53.42 -24.32L11.04 -24.32L11.04 -31.74L48.68 -31.74L44.58 -29Q44.58 -34.37 42.9 -38.55Q41.21 -42.72 37.89 -45.09Q34.57 -47.46 29.64 -47.46Q24.71 -47.46 21.19 -45.04Q17.68 -42.63 15.82 -38.75Q13.96 -34.86 13.96 -30.42L13.96 -25.49Q13.96 -19.43 16.06 -15.21Q18.16 -10.99 21.95 -8.81Q25.73 -6.64 30.71 -6.64Q33.94 -6.64 36.57 -7.57Q39.21 -8.5 41.11 -10.38Q43.02 -12.26 44.04 -15.04L52.54 -12.7Q51.27 -8.59 48.24 -5.47Q45.21 -2.34 40.75 -0.59Q36.28 1.17 30.66 1.17Z"/><path id="gd" d="M23 1.27Q17.82 1.27 13.6 -0.68Q9.38 -2.64 6.88 -6.4Q4.39 -10.16 4.39 -15.53Q4.39 -20.21 6.25 -23.14Q8.11 -26.07 11.21 -27.76Q14.31 -29.44 18.07 -30.27Q21.83 -31.1 25.63 -31.59Q30.52 -32.23 33.59 -32.57Q36.67 -32.91 38.16 -33.74Q39.65 -34.57 39.65 -36.57L39.65 -36.87Q39.65 -40.28 38.38 -42.65Q37.11 -45.02 34.57 -46.29Q32.03 -47.56 28.22 -47.56Q24.32 -47.56 21.53 -46.34Q18.75 -45.12 17.02 -43.29Q15.28 -41.46 14.4 -39.55L5.96 -42.33Q8.06 -47.31 11.62 -50.12Q15.19 -52.93 19.48 -54.1Q23.78 -55.27 27.98 -55.27Q30.71 -55.27 34.2 -54.61Q37.7 -53.96 40.94 -52Q44.19 -50.05 46.31 -46.22Q48.44 -42.38 48.44 -35.99L48.44 0L39.79 0L39.79 -7.42L39.21 -7.42Q38.28 -5.52 36.23 -3.49Q34.18 -1.46 30.91 -0.1Q27.64 1.27 23 1.27ZM24.51 -6.49Q29.39 -6.49 32.76 -8.4Q36.13 -10.3 37.89 -13.35Q39.65 -16.41 39.65 -19.73L39.65 -27.29Q39.11 -26.66 37.3 -26.15Q35.5 -25.63 33.18 -25.24Q30.86 -24.85 28.69 -24.58Q26.51 -24.32 25.24 -24.17Q22.07 -23.78 19.31 -22.83Q16.55 -21.87 14.89 -20.04Q13.23 -18.21 13.23 -15.09Q13.23 -12.26 14.7 -10.35Q16.16 -8.45 18.7 -7.47Q21.24 -6.49 24.51 -6.49Z"/><path id="ge" d="M7.71 0L7.71 -54.59L16.21 -54.59L16.21 -46.19L16.8 -46.19Q18.31 -50.34 22.19 -52.86Q26.07 -55.37 30.96 -55.37Q31.93 -55.37 33.28 -55.32Q34.62 -55.27 35.4 -55.22L35.4 -46.39Q35.01 -46.48 33.45 -46.68Q31.88 -46.87 30.13 -46.87Q26.22 -46.87 23.12 -45.24Q20.02 -43.6 18.26 -40.75Q16.5 -37.89 16.5 -34.18L16.5 0Z"/><path id="gf" d="M26.27 1.17Q20.65 1.17 16.28 -0.46Q11.91 -2.1 9.08 -5.32Q6.25 -8.54 5.27 -13.23L13.62 -15.23Q14.79 -10.74 18.04 -8.64Q21.29 -6.54 26.17 -6.54Q31.88 -6.54 35.28 -8.98Q38.67 -11.43 38.67 -14.79Q38.67 -17.63 36.69 -19.51Q34.72 -21.39 30.66 -22.31L21.58 -24.46Q14.16 -26.22 10.55 -29.91Q6.93 -33.59 6.93 -39.36Q6.93 -44.04 9.57 -47.63Q12.21 -51.22 16.77 -53.25Q21.34 -55.27 27.15 -55.27Q32.76 -55.27 36.69 -53.59Q40.63 -51.9 43.09 -48.95Q45.56 -46 46.78 -42.14L38.82 -40.09Q37.7 -43.02 35.08 -45.41Q32.47 -47.8 27.2 -47.8Q22.31 -47.8 19.07 -45.56Q15.82 -43.31 15.82 -39.89Q15.82 -36.87 18.02 -35.03Q20.21 -33.2 25 -32.08L33.25 -30.13Q40.67 -28.37 44.24 -24.68Q47.8 -21 47.8 -15.38Q47.8 -10.6 45.09 -6.86Q42.38 -3.12 37.52 -0.98Q32.67 1.17 26.27 1.17Z"/><path id="gg" d="M33.06 1.17Q27.88 1.17 24.71 -0.61Q21.53 -2.39 19.82 -4.66Q18.12 -6.93 17.19 -8.45L16.21 -8.45L16.21 0L7.71 0L7.71 -72.75L16.5 -72.75L16.5 -45.85L17.19 -45.85Q18.12 -47.31 19.78 -49.54Q21.44 -51.76 24.56 -53.52Q27.69 -55.27 33.01 -55.27Q39.84 -55.27 45.04 -51.86Q50.24 -48.44 53.2 -42.11Q56.15 -35.79 56.15 -27.15Q56.15 -18.46 53.22 -12.11Q50.29 -5.76 45.09 -2.29Q39.89 1.17 33.06 1.17ZM31.74 -6.69Q36.87 -6.69 40.31 -9.45Q43.75 -12.21 45.48 -16.87Q47.22 -21.53 47.22 -27.25Q47.22 -32.91 45.51 -37.48Q43.8 -42.04 40.36 -44.73Q36.91 -47.41 31.74 -47.41Q26.71 -47.41 23.29 -44.87Q19.87 -42.33 18.14 -37.82Q16.41 -33.3 16.41 -27.25Q16.41 -21.19 18.16 -16.55Q19.92 -11.91 23.36 -9.3Q26.81 -6.69 31.74 -6.69Z"/><path id="gh" d="M26.22 0.68Q20.7 0.68 16.53 -1.59Q12.35 -3.86 10.03 -8.45Q7.71 -13.04 7.71 -19.92L7.71 -54.59L16.5 -54.59L16.5 -20.65Q16.5 -14.36 19.82 -10.79Q23.14 -7.23 28.86 -7.23Q32.76 -7.23 35.86 -8.94Q38.96 -10.64 40.77 -13.94Q42.58 -17.24 42.58 -21.87L42.58 -54.59L51.42 -54.59L51.42 0L42.92 0L42.92 -13.23L44.09 -13.23Q41.55 -5.57 36.89 -2.44Q32.23 0.68 26.22 0.68Z"/><path id="gi" d="M7.71 0L7.71 -54.59L16.5 -54.59L16.5 0ZM12.16 -63.53Q9.67 -63.53 7.86 -65.23Q6.05 -66.94 6.05 -69.34Q6.05 -71.78 7.86 -73.46Q9.67 -75.15 12.16 -75.15Q14.7 -75.15 16.5 -73.46Q18.31 -71.78 18.31 -69.34Q18.31 -66.94 16.5 -65.23Q14.7 -63.53 12.16 -63.53Z"/><path id="gj" d="M16.5 -72.75L16.5 0L7.71 0L7.71 -72.75Z"/><path id="gk" d="M28.17 1.17Q21.39 1.17 16.16 -2.29Q10.94 -5.76 8.01 -12.11Q5.08 -18.46 5.08 -27.15Q5.08 -35.79 8.03 -42.11Q10.99 -48.44 16.21 -51.86Q21.44 -55.27 28.22 -55.27Q33.54 -55.27 36.67 -53.52Q39.79 -51.76 41.48 -49.54Q43.16 -47.31 44.04 -45.85L44.73 -45.85L44.73 -72.75L53.52 -72.75L53.52 0L45.02 0L45.02 -8.45L44.04 -8.45Q43.16 -6.93 41.43 -4.66Q39.7 -2.39 36.55 -0.61Q33.4 1.17 28.17 1.17ZM29.49 -6.69Q34.47 -6.69 37.89 -9.3Q41.31 -11.91 43.07 -16.55Q44.82 -21.19 44.82 -27.25Q44.82 -33.3 43.09 -37.82Q41.36 -42.33 37.94 -44.87Q34.52 -47.41 29.49 -47.41Q24.32 -47.41 20.87 -44.73Q17.43 -42.04 15.72 -37.48Q14.01 -32.91 14.01 -27.25Q14.01 -21.53 15.75 -16.87Q17.48 -12.21 20.95 -9.45Q24.41 -6.69 29.49 -6.69Z"/><path id="gl" d="M16.5 -32.71L16.5 0L7.71 0L7.71 -54.59L16.16 -54.59L16.21 -41.36L14.99 -41.36Q17.48 -48.93 22.09 -52.1Q26.71 -55.27 32.91 -55.27Q38.43 -55.27 42.58 -53Q46.73 -50.73 49.05 -46.17Q51.37 -41.6 51.37 -34.67L51.37 0L42.58 0L42.58 -33.94Q42.58 -40.23 39.28 -43.8Q35.99 -47.36 30.27 -47.36Q26.37 -47.36 23.24 -45.65Q20.12 -43.95 18.31 -40.67Q16.5 -37.4 16.5 -32.71Z"/><path id="gm" d="M29.83 21.58Q23.78 21.58 19.36 20.04Q14.94 18.51 12.01 15.97Q9.08 13.43 7.37 10.45L14.5 5.86Q15.67 7.42 17.41 9.33Q19.14 11.23 22.09 12.57Q25.05 13.92 29.83 13.92Q36.38 13.92 40.6 10.79Q44.82 7.67 44.82 0.93L44.82 -10.01L43.99 -10.01Q43.07 -8.45 41.38 -6.3Q39.7 -4.15 36.55 -2.51Q33.4 -0.88 28.13 -0.88Q21.58 -0.88 16.36 -3.98Q11.13 -7.08 8.11 -13.04Q5.08 -18.99 5.08 -27.54Q5.08 -35.99 8.06 -42.21Q11.04 -48.44 16.28 -51.86Q21.53 -55.27 28.32 -55.27Q33.59 -55.27 36.74 -53.54Q39.89 -51.81 41.6 -49.56Q43.31 -47.31 44.24 -45.85L45.07 -45.85L45.07 -54.59L53.61 -54.59L53.61 1.42Q53.61 8.45 50.44 12.92Q47.27 17.38 41.87 19.48Q36.47 21.58 29.83 21.58ZM29.59 -8.69Q34.57 -8.69 37.99 -10.96Q41.41 -13.23 43.16 -17.5Q44.92 -21.78 44.92 -27.73Q44.92 -33.54 43.19 -37.96Q41.46 -42.38 38.04 -44.9Q34.62 -47.41 29.59 -47.41Q24.41 -47.41 20.95 -44.75Q17.48 -42.09 15.75 -37.65Q14.01 -33.2 14.01 -27.73Q14.01 -22.12 15.77 -17.82Q17.53 -13.53 21 -11.11Q24.46 -8.69 29.59 -8.69Z"/><path id="gn" d="M29.93 1.17Q22.51 1.17 16.92 -2.34Q11.33 -5.86 8.2 -12.21Q5.08 -18.55 5.08 -26.95Q5.08 -35.5 8.2 -41.87Q11.33 -48.24 16.92 -51.76Q22.51 -55.27 29.93 -55.27Q37.4 -55.27 43.02 -51.76Q48.63 -48.24 51.76 -41.87Q54.88 -35.5 54.88 -26.95Q54.88 -18.55 51.76 -12.21Q48.63 -5.86 43.02 -2.34Q37.4 1.17 29.93 1.17ZM29.93 -6.69Q35.45 -6.69 39.01 -9.52Q42.58 -12.35 44.29 -16.97Q46 -21.58 46 -26.95Q46 -32.37 44.29 -37.04Q42.58 -41.7 39.01 -44.56Q35.45 -47.41 29.93 -47.41Q24.46 -47.41 20.95 -44.56Q17.43 -41.7 15.72 -37.06Q14.01 -32.42 14.01 -26.95Q14.01 -21.58 15.72 -16.97Q17.43 -12.35 20.95 -9.52Q24.46 -6.69 29.93 -6.69Z"/><path id="go" d="M33.11 -54.59L33.11 -47.07L0.98 -47.07L0.98 -54.59ZM11.72 0L11.72 -61.87Q11.72 -66.6 13.94 -69.78Q16.16 -72.95 19.73 -74.56Q23.29 -76.17 27.25 -76.17Q30.37 -76.17 32.42 -75.66Q34.47 -75.15 35.45 -74.71L33.01 -67.19Q32.32 -67.43 31.23 -67.72Q30.13 -68.02 28.27 -68.02Q24.22 -68.02 22.36 -65.94Q20.51 -63.87 20.51 -59.91L20.51 0Z"/><path id="gp" d="M29.2 -54.59L29.2 -47.07L0.98 -47.07L0.98 -54.59ZM9.18 -67.58L17.97 -67.58L17.97 -14.16Q17.97 -10.5 19.46 -8.81Q20.95 -7.13 24.41 -7.13Q25.24 -7.13 26.54 -7.32Q27.83 -7.52 28.91 -7.71L30.71 -0.29Q29.35 0.2 27.61 0.44Q25.88 0.68 24.17 0.68Q17.09 0.68 13.13 -3.05Q9.18 -6.79 9.18 -13.48Z"/><path id="gq" d="M19.97 0L3.42 -54.59L12.74 -54.59L19.38 -30.76Q20.75 -25.88 22.31 -19.7Q23.88 -13.53 25.39 -5.71L23.88 -5.71Q25.34 -13.18 26.86 -19.38Q28.37 -25.59 29.79 -30.76L36.33 -54.59L45.7 -54.59L52.15 -30.76Q53.52 -25.73 55 -19.56Q56.49 -13.38 57.96 -5.71L56.4 -5.71Q57.96 -13.28 59.5 -19.46Q61.04 -25.63 62.45 -30.76L69.09 -54.59L78.42 -54.59L61.87 0L53.13 0L46.04 -24.71Q44.97 -28.47 43.95 -32.37Q42.92 -36.28 41.94 -40.38Q40.97 -44.48 39.94 -48.73L41.89 -48.73Q40.92 -44.53 39.92 -40.41Q38.92 -36.28 37.89 -32.32Q36.87 -28.37 35.79 -24.71L28.71 0Z"/><path id="gr" d="M29.93 1.17Q22.51 1.17 16.92 -2.34Q11.33 -5.86 8.2 -12.21Q5.08 -18.55 5.08 -26.95Q5.08 -35.5 8.2 -41.87Q11.33 -48.24 16.92 -51.76Q22.51 -55.27 29.93 -55.27Q33.89 -55.27 37.4 -54.25Q40.92 -53.22 43.82 -51.29Q46.73 -49.37 48.83 -46.56Q50.93 -43.75 52.05 -40.19L43.6 -37.79Q43.02 -39.89 41.8 -41.65Q40.58 -43.41 38.84 -44.7Q37.11 -46 34.86 -46.7Q32.62 -47.41 29.93 -47.41Q24.46 -47.41 20.95 -44.56Q17.43 -41.7 15.72 -37.06Q14.01 -32.42 14.01 -26.95Q14.01 -21.58 15.72 -16.97Q17.43 -12.35 20.95 -9.52Q24.46 -6.69 29.93 -6.69Q32.67 -6.69 34.96 -7.42Q37.26 -8.15 39.04 -9.5Q40.82 -10.84 42.04 -12.7Q43.26 -14.55 43.85 -16.75L52.25 -14.36Q51.17 -10.69 49.05 -7.84Q46.92 -4.98 43.99 -2.95Q41.06 -0.93 37.5 0.12Q33.94 1.17 29.93 1.17Z"/><path id="gs" d="M16.5 -32.71L16.5 0L7.71 0L7.71 -72.75L16.5 -72.75L16.5 -41.36L14.99 -41.36Q17.48 -48.93 22.09 -52.1Q26.71 -55.27 32.91 -55.27Q38.43 -55.27 42.6 -53Q46.78 -50.73 49.1 -46.17Q51.42 -41.6 51.42 -34.67L51.42 0L42.58 0L42.58 -33.94Q42.58 -40.23 39.28 -43.8Q35.99 -47.36 30.27 -47.36Q26.37 -47.36 23.24 -45.65Q20.12 -43.95 18.31 -40.67Q16.5 -37.4 16.5 -32.71Z"/><path id="gt" d="M6.25 17.53L10.55 -10.16L20.61 -10.16L12.99 17.53Z"/><path id="gu" d="M7.71 20.41L7.71 -54.59L16.21 -54.59L16.21 -45.85L17.19 -45.85Q18.12 -47.31 19.78 -49.54Q21.44 -51.76 24.56 -53.52Q27.69 -55.27 33.01 -55.27Q39.84 -55.27 45.04 -51.86Q50.24 -48.44 53.2 -42.11Q56.15 -35.79 56.15 -27.15Q56.15 -18.46 53.22 -12.11Q50.29 -5.76 45.09 -2.29Q39.89 1.17 33.06 1.17Q27.88 1.17 24.71 -0.61Q21.53 -2.39 19.82 -4.66Q18.12 -6.93 17.19 -8.45L16.5 -8.45L16.5 20.41ZM31.74 -6.69Q36.87 -6.69 40.31 -9.45Q43.75 -12.21 45.48 -16.87Q47.22 -21.53 47.22 -27.25Q47.22 -32.91 45.51 -37.48Q43.8 -42.04 40.36 -44.73Q36.91 -47.41 31.74 -47.41Q26.71 -47.41 23.29 -44.87Q19.87 -42.33 18.14 -37.82Q16.41 -33.3 16.41 -27.25Q16.41 -21.19 18.16 -16.55Q19.92 -11.91 23.36 -9.3Q26.81 -6.69 31.74 -6.69Z"/></defs>
 <g class="W">
-<path d="M0 0.5H800M260 24V124M540 24V124" stroke="#3a3a3a" vector-effect="non-scaling-stroke"/>
-<clipPath id="w00"><rect x="-2" y="26.2" width="27" height="40"/></clipPath>
+<path d="M0 0.5H800M260 48V148M540 48V148" stroke="#3a3a3a" vector-effect="non-scaling-stroke"/>
+<clipPath id="w00"><rect x="-2" y="50.2" width="27" height="40"/></clipPath>
 <g clip-path="url(#w00)"><g class="o" style="--s:96px;animation-delay:600ms">
-<g fill="#f2f2f2" transform="translate(-0.5 -38) scale(0.37)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 10) scale(0.37)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 58) scale(0.37)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 -14) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 34) scale(0.37)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 82) scale(0.37)"><use href="#g2" x="0"/></g>
 </g></g>
-<clipPath id="w01"><rect x="21" y="26.2" width="27" height="40"/></clipPath>
+<clipPath id="w01"><rect x="21" y="50.2" width="27" height="40"/></clipPath>
 <g clip-path="url(#w01)"><g class="o" style="--s:480px;animation-delay:600ms">
-<g fill="#f2f2f2" transform="translate(22.5 -422) scale(0.37)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 -374) scale(0.37)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 -326) scale(0.37)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 -278) scale(0.37)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 -230) scale(0.37)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 -182) scale(0.37)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 -134) scale(0.37)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 -86) scale(0.37)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 -38) scale(0.37)"><use href="#g8" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 10) scale(0.37)"><use href="#g9" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(22.5 58) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -398) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -350) scale(0.37)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -302) scale(0.37)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -254) scale(0.37)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -206) scale(0.37)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -158) scale(0.37)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -110) scale(0.37)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -62) scale(0.37)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 -14) scale(0.37)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 34) scale(0.37)"><use href="#g9" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(22.5 82) scale(0.37)"><use href="#g0" x="0"/></g>
 </g></g>
-<g class="p" style="animation-delay:600ms" fill="#f2f2f2"><g transform="translate(46 58) scale(0.37)"><use href="#ga" x="0"/></g></g>
-<rect class="q" x="0" y="70" width="48" height="3" fill="#60e56b" style="animation-delay:1500ms"/>
+<g class="p" style="animation-delay:600ms" fill="#f2f2f2"><g transform="translate(46 82) scale(0.37)"><use href="#ga" x="0"/></g></g>
+<rect class="q" x="0" y="94" width="48" height="3" fill="#60e56b" style="animation-delay:1500ms"/>
 <g class="t" style="animation-delay:600ms">
-<g fill="#9e9e9e" transform="translate(0 98) scale(0.13)"><use href="#gb" x="0"/><use href="#gc" x="54.25"/><use href="#gd" x="113.53"/><use href="#ge" x="169.68"/><use href="#gf" x="207.32"/><use href="#gg" x="288.23"/><use href="#gh" x="349.46"/><use href="#gi" x="408.59"/><use href="#gj" x="432.81"/><use href="#gk" x="457.03"/><use href="#gi" x="518.26"/><use href="#gl" x="542.48"/><use href="#gm" x="601.56"/><use href="#gf" x="691.02"/><use href="#gn" x="743.8"/><use href="#go" x="803.76"/><use href="#gp" x="837.35"/><use href="#gq" x="871.53"/><use href="#gd" x="953.37"/><use href="#ge" x="1009.52"/><use href="#gc" x="1045.51"/></g>
+<g fill="#9e9e9e" transform="translate(0 122) scale(0.13)"><use href="#gb" x="0"/><use href="#gc" x="54.25"/><use href="#gd" x="113.53"/><use href="#ge" x="169.68"/><use href="#gf" x="207.32"/><use href="#gg" x="288.23"/><use href="#gh" x="349.46"/><use href="#gi" x="408.59"/><use href="#gj" x="432.81"/><use href="#gk" x="457.03"/><use href="#gi" x="518.26"/><use href="#gl" x="542.48"/><use href="#gm" x="601.56"/><use href="#gf" x="691.02"/><use href="#gn" x="743.8"/><use href="#go" x="803.76"/><use href="#gp" x="837.35"/><use href="#gq" x="871.53"/><use href="#gd" x="953.37"/><use href="#ge" x="1009.52"/><use href="#gc" x="1045.51"/></g>
 </g>
-<clipPath id="w10"><rect x="282" y="26.2" width="27" height="40"/></clipPath>
+<clipPath id="w10"><rect x="282" y="50.2" width="27" height="40"/></clipPath>
 <g clip-path="url(#w10)"><g class="o" style="--s:48px;animation-delay:720ms">
-<g fill="#f2f2f2" transform="translate(283.5 10) scale(0.37)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(283.5 58) scale(0.37)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(283.5 34) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(283.5 82) scale(0.37)"><use href="#g1" x="0"/></g>
 </g></g>
-<clipPath id="w11"><rect x="305" y="26.2" width="27" height="40"/></clipPath>
+<clipPath id="w11"><rect x="305" y="50.2" width="27" height="40"/></clipPath>
 <g clip-path="url(#w11)"><g class="o" style="--s:480px;animation-delay:720ms">
-<g fill="#f2f2f2" transform="translate(306.5 -422) scale(0.37)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 -374) scale(0.37)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 -326) scale(0.37)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 -278) scale(0.37)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 -230) scale(0.37)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 -182) scale(0.37)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 -134) scale(0.37)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 -86) scale(0.37)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 -38) scale(0.37)"><use href="#g8" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 10) scale(0.37)"><use href="#g9" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(306.5 58) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -398) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -350) scale(0.37)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -302) scale(0.37)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -254) scale(0.37)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -206) scale(0.37)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -158) scale(0.37)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -110) scale(0.37)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -62) scale(0.37)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 -14) scale(0.37)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 34) scale(0.37)"><use href="#g9" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(306.5 82) scale(0.37)"><use href="#g0" x="0"/></g>
 </g></g>
-<g class="p" style="animation-delay:720ms" fill="#f2f2f2"><g transform="translate(330 58) scale(0.37)"><use href="#ga" x="0"/></g></g>
-<rect class="q" x="284" y="70" width="48" height="3" fill="#60e56b" style="animation-delay:1620ms"/>
+<g class="p" style="animation-delay:720ms" fill="#f2f2f2"><g transform="translate(330 82) scale(0.37)"><use href="#ga" x="0"/></g></g>
+<rect class="q" x="284" y="94" width="48" height="3" fill="#60e56b" style="animation-delay:1620ms"/>
 <g class="t" style="animation-delay:720ms">
-<g fill="#9e9e9e" transform="translate(284 98) scale(0.13)"><use href="#gb" x="0"/><use href="#gc" x="54.25"/><use href="#gd" x="113.53"/><use href="#ge" x="169.68"/><use href="#gf" x="207.32"/><use href="#gd" x="288.23"/><use href="#gf" x="344.38"/><use href="#gp" x="425.29"/><use href="#gc" x="457.03"/><use href="#gr" x="515.33"/><use href="#gs" x="572.46"/><use href="#gj" x="659.72"/><use href="#gc" x="683.94"/><use href="#gd" x="743.21"/><use href="#gk" x="799.37"/><use href="#gt" x="860.6"/><use href="#gf" x="917.53"/><use href="#gs" x="970.31"/><use href="#gi" x="1029.44"/><use href="#gu" x="1053.66"/><use href="#gu" x="1114.89"/><use href="#gi" x="1176.12"/><use href="#gl" x="1200.34"/><use href="#gm" x="1259.42"/></g>
-<g fill="#9e9e9e" transform="translate(284 116) scale(0.13)"><use href="#gu" x="0"/><use href="#ge" x="61.23"/><use href="#gn" x="97.22"/><use href="#gk" x="157.18"/><use href="#gh" x="218.41"/><use href="#gr" x="277.54"/><use href="#gp" x="334.67"/><use href="#gi" x="367.38"/><use href="#gn" x="391.6"/><use href="#gl" x="451.56"/><use href="#gr" x="538.77"/><use href="#gn" x="595.9"/><use href="#gk" x="655.86"/><use href="#gc" x="717.09"/></g>
+<g fill="#9e9e9e" transform="translate(284 122) scale(0.13)"><use href="#gb" x="0"/><use href="#gc" x="54.25"/><use href="#gd" x="113.53"/><use href="#ge" x="169.68"/><use href="#gf" x="207.32"/><use href="#gd" x="288.23"/><use href="#gf" x="344.38"/><use href="#gp" x="425.29"/><use href="#gc" x="457.03"/><use href="#gr" x="515.33"/><use href="#gs" x="572.46"/><use href="#gj" x="659.72"/><use href="#gc" x="683.94"/><use href="#gd" x="743.21"/><use href="#gk" x="799.37"/><use href="#gt" x="860.6"/><use href="#gf" x="917.53"/><use href="#gs" x="970.31"/><use href="#gi" x="1029.44"/><use href="#gu" x="1053.66"/><use href="#gu" x="1114.89"/><use href="#gi" x="1176.12"/><use href="#gl" x="1200.34"/><use href="#gm" x="1259.42"/></g>
+<g fill="#9e9e9e" transform="translate(284 140) scale(0.13)"><use href="#gu" x="0"/><use href="#ge" x="61.23"/><use href="#gn" x="97.22"/><use href="#gk" x="157.18"/><use href="#gh" x="218.41"/><use href="#gr" x="277.54"/><use href="#gp" x="334.67"/><use href="#gi" x="367.38"/><use href="#gn" x="391.6"/><use href="#gl" x="451.56"/><use href="#gr" x="538.77"/><use href="#gn" x="595.9"/><use href="#gk" x="655.86"/><use href="#gc" x="717.09"/></g>
 </g>
-<clipPath id="w20"><rect x="562" y="26.2" width="27" height="40"/></clipPath>
+<clipPath id="w20"><rect x="562" y="50.2" width="27" height="40"/></clipPath>
 <g clip-path="url(#w20)"><g class="o" style="--s:384px;animation-delay:840ms">
-<g fill="#f2f2f2" transform="translate(563.5 -326) scale(0.37)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(563.5 -278) scale(0.37)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(563.5 -230) scale(0.37)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(563.5 -182) scale(0.37)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(563.5 -134) scale(0.37)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(563.5 -86) scale(0.37)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(563.5 -38) scale(0.37)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(563.5 10) scale(0.37)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(563.5 58) scale(0.37)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 -302) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 -254) scale(0.37)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 -206) scale(0.37)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 -158) scale(0.37)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 -110) scale(0.37)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 -62) scale(0.37)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 -14) scale(0.37)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 34) scale(0.37)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(563.5 82) scale(0.37)"><use href="#g8" x="0"/></g>
 </g></g>
-<clipPath id="w21"><rect x="585" y="26.2" width="27" height="40"/></clipPath>
+<clipPath id="w21"><rect x="585" y="50.2" width="27" height="40"/></clipPath>
 <g clip-path="url(#w21)"><g class="o" style="--s:912px;animation-delay:840ms">
-<g fill="#f2f2f2" transform="translate(586.5 -854) scale(0.37)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -806) scale(0.37)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -758) scale(0.37)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -710) scale(0.37)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -662) scale(0.37)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -614) scale(0.37)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -566) scale(0.37)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -518) scale(0.37)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -470) scale(0.37)"><use href="#g8" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -422) scale(0.37)"><use href="#g9" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -374) scale(0.37)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -326) scale(0.37)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -278) scale(0.37)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -230) scale(0.37)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -182) scale(0.37)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -134) scale(0.37)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -86) scale(0.37)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 -38) scale(0.37)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 10) scale(0.37)"><use href="#g8" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(586.5 58) scale(0.37)"><use href="#g9" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -830) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -782) scale(0.37)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -734) scale(0.37)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -686) scale(0.37)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -638) scale(0.37)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -590) scale(0.37)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -542) scale(0.37)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -494) scale(0.37)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -446) scale(0.37)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -398) scale(0.37)"><use href="#g9" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -350) scale(0.37)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -302) scale(0.37)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -254) scale(0.37)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -206) scale(0.37)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -158) scale(0.37)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -110) scale(0.37)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -62) scale(0.37)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 -14) scale(0.37)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 34) scale(0.37)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(586.5 82) scale(0.37)"><use href="#g9" x="0"/></g>
 </g></g>
-<rect class="q" x="564" y="70" width="48" height="3" fill="#60e56b" style="animation-delay:1740ms"/>
+<rect class="q" x="564" y="94" width="48" height="3" fill="#60e56b" style="animation-delay:1740ms"/>
 <g class="t" style="animation-delay:840ms">
-<g fill="#9e9e9e" transform="translate(564 98) scale(0.13)"><use href="#gk" x="0"/><use href="#gc" x="61.23"/><use href="#gr" x="119.53"/><use href="#gi" x="176.66"/><use href="#gf" x="200.88"/><use href="#gi" x="253.66"/><use href="#gn" x="277.88"/><use href="#gl" x="337.84"/><use href="#gf" x="396.92"/><use href="#gq" x="477.83"/><use href="#ge" x="559.67"/><use href="#gi" x="598.29"/><use href="#gp" x="622.51"/><use href="#gp" x="655.22"/><use href="#gc" x="686.96"/><use href="#gl" x="745.26"/><use href="#gk" x="832.47"/><use href="#gn" x="893.7"/><use href="#gq" x="951.86"/><use href="#gl" x="1033.69"/><use href="#gt" x="1092.77"/><use href="#gc" x="1149.71"/><use href="#gd" x="1208.98"/><use href="#gr" x="1265.14"/><use href="#gs" x="1322.27"/></g>
-<g fill="#9e9e9e" transform="translate(564 116) scale(0.13)"><use href="#gq" x="0"/><use href="#gi" x="81.84"/><use href="#gp" x="106.05"/><use href="#gs" x="138.77"/><use href="#gq" x="226.03"/><use href="#gs" x="307.86"/><use href="#gd" x="366.99"/><use href="#gp" x="423.14"/><use href="#gi" x="483.98"/><use href="#gp" x="508.2"/><use href="#gr" x="569.04"/><use href="#gn" x="626.17"/><use href="#gf" x="686.13"/><use href="#gp" x="738.92"/></g>
+<g fill="#9e9e9e" transform="translate(564 122) scale(0.13)"><use href="#gk" x="0"/><use href="#gc" x="61.23"/><use href="#gr" x="119.53"/><use href="#gi" x="176.66"/><use href="#gf" x="200.88"/><use href="#gi" x="253.66"/><use href="#gn" x="277.88"/><use href="#gl" x="337.84"/><use href="#gf" x="396.92"/><use href="#gq" x="477.83"/><use href="#ge" x="559.67"/><use href="#gi" x="598.29"/><use href="#gp" x="622.51"/><use href="#gp" x="655.22"/><use href="#gc" x="686.96"/><use href="#gl" x="745.26"/><use href="#gk" x="832.47"/><use href="#gn" x="893.7"/><use href="#gq" x="951.86"/><use href="#gl" x="1033.69"/><use href="#gt" x="1092.77"/><use href="#gc" x="1149.71"/><use href="#gd" x="1208.98"/><use href="#gr" x="1265.14"/><use href="#gs" x="1322.27"/></g>
+<g fill="#9e9e9e" transform="translate(564 140) scale(0.13)"><use href="#gq" x="0"/><use href="#gi" x="81.84"/><use href="#gp" x="106.05"/><use href="#gs" x="138.77"/><use href="#gq" x="226.03"/><use href="#gs" x="307.86"/><use href="#gd" x="366.99"/><use href="#gp" x="423.14"/><use href="#gi" x="483.98"/><use href="#gp" x="508.2"/><use href="#gr" x="569.04"/><use href="#gn" x="626.17"/><use href="#gf" x="686.13"/><use href="#gp" x="738.92"/></g>
 </g>
 </g>
 <g class="N">
-<path d="M0 0.5H800M0 56.5H800M0 112.5H800" stroke="#3a3a3a" vector-effect="non-scaling-stroke"/>
-<clipPath id="n00"><rect x="-2" y="0.2" width="31.5" height="47.5"/></clipPath>
+<path d="M0 0.5H800M0 72.5H800M0 144.5H800" stroke="#3a3a3a" vector-effect="non-scaling-stroke"/>
+<clipPath id="n00"><rect x="-2" y="10.2" width="31.5" height="47.5"/></clipPath>
 <g clip-path="url(#n00)"><g class="o" style="--s:112px;animation-delay:600ms">
-<g fill="#f2f2f2" transform="translate(-0.5 -74) scale(0.44)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 -18) scale(0.44)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 38) scale(0.44)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 -64) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 -8) scale(0.44)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 48) scale(0.44)"><use href="#g2" x="0"/></g>
 </g></g>
-<clipPath id="n01"><rect x="25.5" y="0.2" width="31.5" height="47.5"/></clipPath>
+<clipPath id="n01"><rect x="25.5" y="10.2" width="31.5" height="47.5"/></clipPath>
 <g clip-path="url(#n01)"><g class="o" style="--s:560px;animation-delay:600ms">
-<g fill="#f2f2f2" transform="translate(27 -522) scale(0.44)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -466) scale(0.44)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -410) scale(0.44)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -354) scale(0.44)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -298) scale(0.44)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -242) scale(0.44)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -186) scale(0.44)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -130) scale(0.44)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -74) scale(0.44)"><use href="#g8" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -18) scale(0.44)"><use href="#g9" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 38) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -512) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -456) scale(0.44)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -400) scale(0.44)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -344) scale(0.44)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -288) scale(0.44)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -232) scale(0.44)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -176) scale(0.44)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -120) scale(0.44)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -64) scale(0.44)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -8) scale(0.44)"><use href="#g9" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 48) scale(0.44)"><use href="#g0" x="0"/></g>
 </g></g>
-<g class="p" style="animation-delay:600ms" fill="#f2f2f2"><g transform="translate(55 38) scale(0.44)"><use href="#ga" x="0"/></g></g>
-<rect class="q" x="0" y="44" width="80" height="5" fill="#60e56b" style="animation-delay:1500ms"/>
-<g class="t" style="animation-delay:600ms" fill="#9e9e9e"><g transform="translate(120 38) scale(0.3)"><use href="#gb" x="0"/><use href="#gc" x="54.25"/><use href="#gd" x="113.53"/><use href="#ge" x="169.68"/><use href="#gf" x="207.32"/><use href="#gg" x="288.23"/><use href="#gh" x="349.46"/><use href="#gi" x="408.59"/><use href="#gj" x="432.81"/><use href="#gk" x="457.03"/><use href="#gi" x="518.26"/><use href="#gl" x="542.48"/><use href="#gm" x="601.56"/><use href="#gf" x="691.02"/><use href="#gn" x="743.8"/><use href="#go" x="803.76"/><use href="#gp" x="837.35"/><use href="#gq" x="871.53"/><use href="#gd" x="953.37"/><use href="#ge" x="1009.52"/><use href="#gc" x="1045.51"/></g></g>
-<clipPath id="n10"><rect x="-2" y="56.2" width="31.5" height="47.5"/></clipPath>
+<g class="p" style="animation-delay:600ms" fill="#f2f2f2"><g transform="translate(55 48) scale(0.44)"><use href="#ga" x="0"/></g></g>
+<rect class="q" x="0" y="54" width="80" height="5" fill="#60e56b" style="animation-delay:1500ms"/>
+<g class="t" style="animation-delay:600ms" fill="#9e9e9e"><g transform="translate(120 48) scale(0.36)"><use href="#gb" x="0"/><use href="#gc" x="54.25"/><use href="#gd" x="113.53"/><use href="#ge" x="169.68"/><use href="#gf" x="207.32"/><use href="#gg" x="288.23"/><use href="#gh" x="349.46"/><use href="#gi" x="408.59"/><use href="#gj" x="432.81"/><use href="#gk" x="457.03"/><use href="#gi" x="518.26"/><use href="#gl" x="542.48"/><use href="#gm" x="601.56"/><use href="#gf" x="691.02"/><use href="#gn" x="743.8"/><use href="#go" x="803.76"/><use href="#gp" x="837.35"/><use href="#gq" x="871.53"/><use href="#gd" x="953.37"/><use href="#ge" x="1009.52"/><use href="#gc" x="1045.51"/></g></g>
+<clipPath id="n10"><rect x="-2" y="82.2" width="31.5" height="47.5"/></clipPath>
 <g clip-path="url(#n10)"><g class="o" style="--s:56px;animation-delay:720ms">
-<g fill="#f2f2f2" transform="translate(-0.5 38) scale(0.44)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 94) scale(0.44)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 64) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 120) scale(0.44)"><use href="#g1" x="0"/></g>
 </g></g>
-<clipPath id="n11"><rect x="25.5" y="56.2" width="31.5" height="47.5"/></clipPath>
+<clipPath id="n11"><rect x="25.5" y="82.2" width="31.5" height="47.5"/></clipPath>
 <g clip-path="url(#n11)"><g class="o" style="--s:560px;animation-delay:720ms">
-<g fill="#f2f2f2" transform="translate(27 -466) scale(0.44)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -410) scale(0.44)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -354) scale(0.44)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -298) scale(0.44)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -242) scale(0.44)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -186) scale(0.44)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -130) scale(0.44)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -74) scale(0.44)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -18) scale(0.44)"><use href="#g8" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 38) scale(0.44)"><use href="#g9" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 94) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -440) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -384) scale(0.44)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -328) scale(0.44)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -272) scale(0.44)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -216) scale(0.44)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -160) scale(0.44)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -104) scale(0.44)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -48) scale(0.44)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 8) scale(0.44)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 64) scale(0.44)"><use href="#g9" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 120) scale(0.44)"><use href="#g0" x="0"/></g>
 </g></g>
-<g class="p" style="animation-delay:720ms" fill="#f2f2f2"><g transform="translate(55 94) scale(0.44)"><use href="#ga" x="0"/></g></g>
-<rect class="q" x="0" y="100" width="80" height="5" fill="#60e56b" style="animation-delay:1620ms"/>
-<g class="t" style="animation-delay:720ms" fill="#9e9e9e"><g transform="translate(120 94) scale(0.3)"><use href="#gb" x="0"/><use href="#gc" x="54.25"/><use href="#gd" x="113.53"/><use href="#ge" x="169.68"/><use href="#gf" x="207.32"/><use href="#gd" x="288.23"/><use href="#gf" x="344.38"/><use href="#gp" x="425.29"/><use href="#gc" x="457.03"/><use href="#gr" x="515.33"/><use href="#gs" x="572.46"/><use href="#gj" x="659.72"/><use href="#gc" x="683.94"/><use href="#gd" x="743.21"/><use href="#gk" x="799.37"/><use href="#gt" x="860.6"/><use href="#gf" x="917.53"/><use href="#gs" x="970.31"/><use href="#gi" x="1029.44"/><use href="#gu" x="1053.66"/><use href="#gu" x="1114.89"/><use href="#gi" x="1176.12"/><use href="#gl" x="1200.34"/><use href="#gm" x="1259.42"/><use href="#gr" x="1348.88"/><use href="#gn" x="1406.01"/><use href="#gk" x="1465.97"/><use href="#gc" x="1527.2"/></g></g>
-<clipPath id="n20"><rect x="-2" y="112.2" width="31.5" height="47.5"/></clipPath>
+<g class="p" style="animation-delay:720ms" fill="#f2f2f2"><g transform="translate(55 120) scale(0.44)"><use href="#ga" x="0"/></g></g>
+<rect class="q" x="0" y="126" width="80" height="5" fill="#60e56b" style="animation-delay:1620ms"/>
+<g class="t" style="animation-delay:720ms" fill="#9e9e9e"><g transform="translate(120 120) scale(0.36)"><use href="#gb" x="0"/><use href="#gc" x="54.25"/><use href="#gd" x="113.53"/><use href="#ge" x="169.68"/><use href="#gf" x="207.32"/><use href="#gd" x="288.23"/><use href="#gf" x="344.38"/><use href="#gp" x="425.29"/><use href="#gc" x="457.03"/><use href="#gr" x="515.33"/><use href="#gs" x="572.46"/><use href="#gj" x="659.72"/><use href="#gc" x="683.94"/><use href="#gd" x="743.21"/><use href="#gk" x="799.37"/><use href="#gt" x="860.6"/><use href="#gf" x="917.53"/><use href="#gs" x="970.31"/><use href="#gi" x="1029.44"/><use href="#gu" x="1053.66"/><use href="#gu" x="1114.89"/><use href="#gi" x="1176.12"/><use href="#gl" x="1200.34"/><use href="#gm" x="1259.42"/><use href="#gr" x="1348.88"/><use href="#gn" x="1406.01"/><use href="#gk" x="1465.97"/><use href="#gc" x="1527.2"/></g></g>
+<clipPath id="n20"><rect x="-2" y="154.2" width="31.5" height="47.5"/></clipPath>
 <g clip-path="url(#n20)"><g class="o" style="--s:448px;animation-delay:840ms">
-<g fill="#f2f2f2" transform="translate(-0.5 -298) scale(0.44)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 -242) scale(0.44)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 -186) scale(0.44)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 -130) scale(0.44)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 -74) scale(0.44)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 -18) scale(0.44)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 38) scale(0.44)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 94) scale(0.44)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(-0.5 150) scale(0.44)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 -256) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 -200) scale(0.44)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 -144) scale(0.44)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 -88) scale(0.44)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 -32) scale(0.44)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 24) scale(0.44)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 80) scale(0.44)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 136) scale(0.44)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(-0.5 192) scale(0.44)"><use href="#g8" x="0"/></g>
 </g></g>
-<clipPath id="n21"><rect x="25.5" y="112.2" width="31.5" height="47.5"/></clipPath>
+<clipPath id="n21"><rect x="25.5" y="154.2" width="31.5" height="47.5"/></clipPath>
 <g clip-path="url(#n21)"><g class="o" style="--s:1064px;animation-delay:840ms">
-<g fill="#f2f2f2" transform="translate(27 -914) scale(0.44)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -858) scale(0.44)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -802) scale(0.44)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -746) scale(0.44)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -690) scale(0.44)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -634) scale(0.44)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -578) scale(0.44)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -522) scale(0.44)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -466) scale(0.44)"><use href="#g8" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -410) scale(0.44)"><use href="#g9" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -354) scale(0.44)"><use href="#g0" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -298) scale(0.44)"><use href="#g1" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -242) scale(0.44)"><use href="#g2" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -186) scale(0.44)"><use href="#g3" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -130) scale(0.44)"><use href="#g4" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -74) scale(0.44)"><use href="#g5" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 -18) scale(0.44)"><use href="#g6" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 38) scale(0.44)"><use href="#g7" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 94) scale(0.44)"><use href="#g8" x="0"/></g>
-<g fill="#f2f2f2" transform="translate(27 150) scale(0.44)"><use href="#g9" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -872) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -816) scale(0.44)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -760) scale(0.44)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -704) scale(0.44)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -648) scale(0.44)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -592) scale(0.44)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -536) scale(0.44)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -480) scale(0.44)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -424) scale(0.44)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -368) scale(0.44)"><use href="#g9" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -312) scale(0.44)"><use href="#g0" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -256) scale(0.44)"><use href="#g1" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -200) scale(0.44)"><use href="#g2" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -144) scale(0.44)"><use href="#g3" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -88) scale(0.44)"><use href="#g4" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 -32) scale(0.44)"><use href="#g5" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 24) scale(0.44)"><use href="#g6" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 80) scale(0.44)"><use href="#g7" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 136) scale(0.44)"><use href="#g8" x="0"/></g>
+<g fill="#f2f2f2" transform="translate(27 192) scale(0.44)"><use href="#g9" x="0"/></g>
 </g></g>
-<rect class="q" x="0" y="156" width="80" height="5" fill="#60e56b" style="animation-delay:1740ms"/>
-<g class="t" style="animation-delay:840ms" fill="#9e9e9e"><g transform="translate(120 150) scale(0.3)"><use href="#gk" x="0"/><use href="#gc" x="61.23"/><use href="#gr" x="119.53"/><use href="#gi" x="176.66"/><use href="#gf" x="200.88"/><use href="#gi" x="253.66"/><use href="#gn" x="277.88"/><use href="#gl" x="337.84"/><use href="#gf" x="396.92"/><use href="#gq" x="477.83"/><use href="#ge" x="559.67"/><use href="#gi" x="598.29"/><use href="#gp" x="622.51"/><use href="#gp" x="655.22"/><use href="#gc" x="686.96"/><use href="#gl" x="745.26"/><use href="#gk" x="832.47"/><use href="#gn" x="893.7"/><use href="#gq" x="951.86"/><use href="#gl" x="1033.69"/><use href="#gt" x="1092.77"/><use href="#gq" x="1149.71"/><use href="#gi" x="1231.54"/><use href="#gp" x="1255.76"/><use href="#gs" x="1288.48"/><use href="#gr" x="1375.73"/><use href="#gn" x="1432.86"/><use href="#gf" x="1492.82"/><use href="#gp" x="1545.61"/><use href="#gf" x="1577.34"/></g></g>
+<rect class="q" x="0" y="198" width="80" height="5" fill="#60e56b" style="animation-delay:1740ms"/>
+<g class="t" style="animation-delay:840ms" fill="#9e9e9e"><g transform="translate(120 192) scale(0.36)"><use href="#gk" x="0"/><use href="#gc" x="61.23"/><use href="#gr" x="119.53"/><use href="#gi" x="176.66"/><use href="#gf" x="200.88"/><use href="#gi" x="253.66"/><use href="#gn" x="277.88"/><use href="#gl" x="337.84"/><use href="#gf" x="396.92"/><use href="#gq" x="477.83"/><use href="#ge" x="559.67"/><use href="#gi" x="598.29"/><use href="#gp" x="622.51"/><use href="#gp" x="655.22"/><use href="#gc" x="686.96"/><use href="#gl" x="745.26"/><use href="#gk" x="832.47"/><use href="#gn" x="893.7"/><use href="#gq" x="951.86"/><use href="#gl" x="1033.69"/><use href="#gt" x="1092.77"/><use href="#gq" x="1149.71"/><use href="#gi" x="1231.54"/><use href="#gp" x="1255.76"/><use href="#gs" x="1288.48"/><use href="#gr" x="1375.73"/><use href="#gn" x="1432.86"/><use href="#gf" x="1492.82"/><use href="#gp" x="1545.61"/><use href="#gf" x="1577.34"/></g></g>
 </g>
 </svg>

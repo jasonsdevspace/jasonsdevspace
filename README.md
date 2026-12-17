@@ -1,17 +1,21 @@
-<picture>
+<p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
 <img alt="Jason Poteet, Engineering Leader · Staff Software Engineer. I lead teams and still ship code. Enterprise eCommerce, data platforms, startups, U.S. Air Force veteran." src="assets/header-light.svg" width="100%">
-</picture>
+</picture></p>
 
-<picture>
+<p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-<img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and 89 decisions written down" src="assets/stats-light.svg" width="100%">
-</picture>
+<img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and 89 decisions written down, with costs" src="assets/stats-light.svg" width="100%">
+</picture></p>
 
-<picture>
+### From engineer to manager, still in the code
+
+I've led and managed teams without stepping away from building.
+
+<p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
-<img alt="A career timeline from first production code 20+ years ago through engineer, tech lead and manager to now, with a line back to code at each step" src="assets/timeline-light.svg" width="100%">
-</picture>
+<img alt="A career drawn as a git graph, from engineer to tech lead to manager, with the code line running unbroken from 20+ years ago to now" src="assets/timeline-light.svg" width="360">
+</picture></p>
 
 ## How I can help your team
 
@@ -60,12 +64,12 @@ holds it checks the shelf, and everyone else waits at the door.
 **The result.** The first buyer gets the unit. The second then reads the real count, 0 available,
 and is refused.
 
-<a href="https://jasonsdevspace.com/inventory-reservations/">
+<p><a href="https://jasonsdevspace.com/inventory-reservations/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
 <img alt="The race between buyer A and buyer B in four numbered steps, opening the inventory-reservations demo" src="assets/race-light.svg" width="400">
 </picture>
-</a>
+</a></p>
 
 1. Buyer A and buyer B order the last unit at the same moment.
 2. The database locks the item for A, and B waits.

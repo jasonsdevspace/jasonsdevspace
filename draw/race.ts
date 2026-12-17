@@ -25,12 +25,18 @@ const style = [
     ...baseStyle.slice(1),
 ];
 
+/** The labels' size, 14 pixels when a phone draws the race 308 wide. */
+const labelSize = 18.2;
+
+/** The step numbers' size, 12 pixels at 308 wide, which a marker may sit at. */
+const numberSize = 16;
+
 export const drawRace = (theme: Theme, palette: Palette): Drawn => {
     const writer = new Writer();
     const { fg, muted, accent, line } = palette;
     const label = (color: string, extra: Partial<TextOptions> = {}): TextOptions => ({
         face: 'sans',
-        size: 18,
+        size: labelSize,
         weight: theme.weight.normal,
         anchor: 'middle',
         color,
@@ -43,9 +49,10 @@ export const drawRace = (theme: Theme, palette: Palette): Drawn => {
         `<rect x="${x}" y="${y}" width="${boxWidth}" height="34" rx="${theme.radius}" fill="none" stroke="${fg}" stroke-opacity="0.5" stroke-width="1.5"/>`;
     const step = (number: number, y: number): string[] => [
         `<circle cx="16" cy="${y}" r="12" fill="${accent}"/>`,
-        writer.text(String(number), 16, y + 5.5, {
+        writer.text(String(number), 16, y + 5.8, {
             face: 'sans',
-            size: 15,
+            size: numberSize,
+            marker: true,
             weight: numberWeight,
             anchor: 'middle',
             color: palette['on-accent'],
@@ -71,7 +78,7 @@ export const drawRace = (theme: Theme, palette: Palette): Drawn => {
         '<g class="i" style="animation-delay:1240ms">',
         `<rect x="0" y="172" width="400" height="184" rx="${theme.radius}" fill="${line}" fill-opacity="0.5"/>`,
         `<path d="M360 172V356" stroke="${fg}" stroke-opacity="0.5" stroke-width="6"/>`,
-        writer.text('B waits for the lock', 350, 198, label(muted, { anchor: 'end' })),
+        writer.text('B waits for the lock', 340, 198, label(muted, { anchor: 'end' })),
         '</g>',
         '<g class="i" style="animation-delay:300ms">',
         ...step(1, 82),
