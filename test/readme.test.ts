@@ -33,9 +33,9 @@ const picture = (inner: string): string => `<picture>\n${inner}\n</picture>`;
 const dark = '<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">';
 const light = '<img alt="The header" src="assets/header-light.svg" width="100%">';
 
-/** A card grid as the README writes one, a row in its head and a row in its body. */
-const grid = (head: string, body: string): string =>
-    `<table>\n<thead>\n${head}\n</thead>\n<tbody>\n${body}\n</tbody>\n</table>`;
+/** A card grid as the README writes one, each row in a body of its own. */
+const grid = (first: string, second: string): string =>
+    `<table>\n<tbody>\n${first}\n</tbody>\n<tbody>\n${second}\n</tbody>\n</table>`;
 const row = (cell: string): string => `<tr>\n<td width="50%">\n${cell}\n</td>\n</tr>`;
 
 describe('README.md', () => {
@@ -83,6 +83,12 @@ describe('README.md', () => {
         const tables = [...readme.matchAll(/<table>[\s\S]*?<\/table>/g)].map((match) => match[0]);
         expect(tables).toHaveLength(1);
         expect(picturesOf(tables[0] ?? '')).toHaveLength(3);
+    });
+
+    it('gives the card table no header row or header cells, so no card is read as a header', () => {
+        const table = /<table>[\s\S]*?<\/table>/.exec(readme)?.[0] ?? '';
+        expect(table).toContain('<tbody>');
+        expect(table).not.toMatch(/<thead\b|<th\b/i);
     });
 
     it('leaves every table row unshaded', () => {
@@ -240,8 +246,13 @@ describe('the file check', () => {
 });
 
 describe('the shaded row check', () => {
-    it('passes a grid with one row in its head and one in its body', () => {
+    it('passes a grid with each row in a body of its own', () => {
         expect(shadedRows(grid(row('A'), row('B')))).toEqual([]);
+    });
+
+    it('passes a grid with one row in its head and one in its body', () => {
+        const headed = `<table>\n<thead>\n${row('A')}\n</thead>\n<tbody>\n${row('B')}\n</tbody>\n</table>`;
+        expect(shadedRows(headed)).toEqual([]);
     });
 
     it('passes a body row in a second body of its own', () => {
@@ -250,8 +261,12 @@ describe('the shaded row check', () => {
     });
 
     it.each([
-        ['two rows in its body', grid(row('A'), `${row('B')}\n${row('C')}`)],
-        ['two rows in its head', grid(`${row('A')}\n${row('B')}`, row('C'))],
+        ['two rows in its second body', grid(row('A'), `${row('B')}\n${row('C')}`)],
+        ['two rows in its first body', grid(`${row('A')}\n${row('B')}`, row('C'))],
+        [
+            'two rows in its head',
+            `<table>\n<thead>\n${row('A')}\n${row('B')}\n</thead>\n<tbody>\n${row('C')}\n</tbody>\n</table>`,
+        ],
         ['two rows with no head or body', `<table>\n${row('A')}\n${row('B')}\n</table>`],
     ])('fails a table with %s', (_, table) => {
         expect(shadedRows(table)).toEqual([

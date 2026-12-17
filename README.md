@@ -21,11 +21,10 @@ I've led and managed teams without stepping away from building.
 
 ### Leading a team
 
-More than 20 years building software, more than 10 of them as a tech lead still shipping production
-code.
-
-I lead cross-functional teams of engineers, QA and UX, and I hire and grow them. I run 1:1s,
-roadmaps and delivery, and I brought my teams onto an AI-assisted planning and review workflow.
+I've built software for more than 20 years, more than 10 of them as a tech lead still shipping
+production code. I lead cross-functional teams of engineers, QA and UX, and I hire and grow them. I
+run 1:1s, roadmaps and delivery, and I brought my teams onto an AI-assisted planning and review
+workflow.
 
 [How I lead](https://jasonsdevspace.com/how-i-work/) · [Career
 history](https://jasonsdevspace.com/career/)
@@ -37,13 +36,14 @@ PostgreSQL and AWS.
 
 [Projects and decisions](https://jasonsdevspace.com/projects/)
 
+### Get in touch
+
 To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
-Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin. My career
-history is at [jasonsdevspace.com/career](https://jasonsdevspace.com/career/).
+Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin.
 
 ## Projects
 
-Each project runs live in your browser, with how it works and its code linked beside it.
+Each project runs live in your browser, with links to how it works and to its code.
 
 ### inventory-reservations
 
@@ -65,7 +65,7 @@ works](https://jasonsdevspace.com/projects/inventory-reservations/) ·
 4. B then reads 0 available, and the order is refused.
 
 <table>
-<thead>
+<tbody>
 <tr>
 <td width="50%">
 <a href="https://jasonsdevspace.com/shelflens/"><picture>
@@ -73,8 +73,8 @@ works](https://jasonsdevspace.com/projects/inventory-reservations/) ·
 <img alt="The ShelfLens demo, its store listing products beside filters by category and brand" src="assets/shelflens-light.webp" width="100%">
 </picture></a><br>
 <strong>ShelfLens</strong><br>
-Search that forgives typos and explains its ranking.<br>
-<a href="https://jasonsdevspace.com/shelflens/">Demo</a> · <a href="https://jasonsdevspace.com/projects/shelflens/">How it works</a> · <a href="https://github.com/jasonsdevspace/shelflens">Code</a>
+Product search that forgives typos.<br>
+<a href="https://jasonsdevspace.com/shelflens/">Demo</a> · <a href="https://jasonsdevspace.com/projects/shelflens/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/shelflens">Code</a>
 </td>
 <td width="50%">
 <a href="https://design-kit.dev"><picture>
@@ -82,11 +82,11 @@ Search that forgives typos and explains its ranking.<br>
 <img alt="design-kit.dev, the kit's home page with a light and a dark panel of its controls" src="assets/design-kit-light.webp" width="100%">
 </picture></a><br>
 <strong>design-kit</strong><br>
-A design system on npm, used by every project here.<br>
-<a href="https://design-kit.dev">Site</a> · <a href="https://jasonsdevspace.com/projects/design-kit/">How it works</a> · <a href="https://github.com/jasonsdevspace/design-kit">Code</a>
+A design system on npm, used by every project.<br>
+<a href="https://design-kit.dev">Site</a> · <a href="https://jasonsdevspace.com/projects/design-kit/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/design-kit">Code</a>
 </td>
 </tr>
-</thead>
+</tbody>
 <tbody>
 <tr>
 <td width="50%">
@@ -96,11 +96,11 @@ A design system on npm, used by every project here.<br>
 </picture></a><br>
 <strong>Game Table Tally</strong><br>
 A card game scorekeeper that works offline.<br>
-<a href="https://gametabletally.com">App</a> · <a href="https://jasonsdevspace.com/projects/gametabletally/">How it works</a> · <a href="https://github.com/jasonsdevspace/gametabletally">Code</a>
+<a href="https://gametabletally.com">App</a> · <a href="https://jasonsdevspace.com/projects/gametabletally/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/gametabletally">Code</a>
 </td>
 <td width="50%">
-Every project, the problem each one solves and the decisions behind it.<br>
-<a href="https://jasonsdevspace.com/projects/">Projects</a>
+What each project solves and the decisions behind it.<br>
+<a href="https://jasonsdevspace.com/projects/">See all projects</a>
 </td>
 </tr>
 </tbody>
@@ -125,8 +125,8 @@ agent skills
 - **Observability:** Datadog, CloudWatch, New Relic
 - **Testing:** Vitest, Jest, Playwright, Testing Library, axe, Lighthouse
 - **LLM development:** prompt design, tool calling, structured outputs, evals, handling model
-  failures, agents with human approval, embedding-based search, building an MCP server, and AI
-  review of pull requests in GitHub Actions
+  failures, agents with human approval, embedding-based search, product matching, helping build an
+  MCP server, and AI review of pull requests in GitHub Actions
 
 </details>
 
