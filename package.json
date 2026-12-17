@@ -1,0 +1,47 @@
+{
+    "name": "jasonsdevspace",
+    "private": true,
+    "description": "The GitHub profile README for jasonsdevspace, its images, and the checks that hold them.",
+    "license": "MIT",
+    "type": "module",
+    "engines": {
+        "node": ">=24 <25"
+    },
+    "scripts": {
+        "lint": "eslint . --max-warnings 0",
+        "lint:fix": "eslint . --fix",
+        "type-check": "tsc -p tsconfig.json",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "prose": "check-prose",
+        "node-check": "check-node",
+        "installs": "check-installs",
+        "test": "vitest",
+        "test:run": "vitest run",
+        "verify": "npm run type-check && npm run lint && npm run format:check && npm run prose && npm run node-check && npm run installs && npm run test:run",
+        "prepare": "husky || true"
+    },
+    "devDependencies": {
+        "@jasonsdevspace/config": "0.2.1",
+        "@jasonsdevspace/prose-check": "0.3.1",
+        "@jasonsdevspace/repo-check": "0.7.1",
+        "@types/node": "24.19.2",
+        "eslint": "10.15.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.6.1",
+        "prettier": "3.10.1",
+        "typescript": "6.0.3",
+        "typescript-eslint": "^8.74.0",
+        "vitest": "^5.1.1"
+    },
+    "lint-staged": {
+        "*.{ts,js}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "*.{json,md,yml,yaml}": [
+            "prettier --write"
+        ]
+    },
+    "prettier": "@jasonsdevspace/config/prettier"
+}

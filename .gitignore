@@ -1,8 +1,17 @@
-# This repo holds only the profile README and its license. Everything else in the
-# directory is ignored, so local working copies of other repositories kept here can
-# never be swept in by a stray `git add -A`.
+# This repo holds the profile README, its license and images, and the checks that hold them.
+# Everything else in the directory is ignored, installed packages among them, so local working
+# copies of other repositories kept here can never be swept in by a stray `git add -A`.
 /*
 !/.gitignore
 !/README.md
 !/LICENSE
 !/assets/
+!/.github/
+!/.husky/
+!/.nvmrc
+!/.npmrc
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/eslint.config.js
+!/test/
