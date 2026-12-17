@@ -105,7 +105,7 @@ inventory-reservations demo. A test holds its intended color pairings to WCAG AA
 <p><a href="https://gametabletally.com">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/gametabletally-dark.webp">
-<img alt="Game Table Tally's home page with its buttons to open and install the app, opening gametabletally.com" src="assets/gametabletally-light.webp" width="720">
+<img alt="Game Table Tally's home page, with buttons to start or install the app beside a photo of cards and tokens on a table, opening gametabletally.com" src="assets/gametabletally-light.webp" width="720">
 </picture>
 </a></p>
 

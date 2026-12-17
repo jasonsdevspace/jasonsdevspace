@@ -51,6 +51,12 @@ const EDGE = 2;
 /** The WebP quality, high enough that text keeps its edges. */
 const QUALITY = 0.9;
 
+/** How long any one wait may take, the ShelfLens store's first build included. */
+const TIMEOUT = 60_000;
+
+/** How long one image may take to decode before the picture is taken without it. */
+const DECODE_TIMEOUT = 5_000;
+
 const capture = async (
     browser: Browser,
     site: (typeof SITES)[number],
@@ -63,22 +69,45 @@ const capture = async (
         reducedMotion: 'reduce',
         locale: 'en-US',
         timezoneId: 'America/Chicago',
-        extraHTTPHeaders: { 'Sec-GPC': '1' },
+    });
+    context.setDefaultTimeout(TIMEOUT);
+    context.setDefaultNavigationTimeout(TIMEOUT);
+    // The signal goes to the site's own origin alone, since an unexpected header on a request to
+    // another origin can fail its preflight.
+    const origin = new URL(site.url).origin;
+    await context.route('**/*', (route) => {
+        const request = route.request();
+        return new URL(request.url()).origin === origin
+            ? route.continue({ headers: { ...request.headers(), 'sec-gpc': '1' } })
+            : route.continue();
     });
     await context.addInitScript((storage: Record<string, string>) => {
         Object.defineProperty(Navigator.prototype, 'globalPrivacyControl', { get: () => true });
         for (const [key, value] of Object.entries(storage)) localStorage.setItem(key, value);
     }, site.storage);
     const page = await context.newPage();
-    await page.goto(site.url, { waitUntil: 'networkidle' });
-    await page.locator(site.ready).first().waitFor({ timeout: 60_000 });
+    await page.goto(site.url, { waitUntil: 'load' });
+    await page.locator(site.ready).first().waitFor();
     await page.waitForLoadState('networkidle');
-    await page.evaluate(async () => {
+    // Only the images in the window or already loaded, since a lazy one below the fold never
+    // loads, and each with a limit, so one slow image cannot hold the run.
+    await page.evaluate(async (limit) => {
         await document.fonts.ready;
+        const shown = [...document.images].filter((image) => {
+            const box = image.getBoundingClientRect();
+            const inWindow =
+                box.bottom > 0 && box.right > 0 && box.top < innerHeight && box.left < innerWidth;
+            return image.complete || inWindow;
+        });
         await Promise.all(
-            [...document.images].map((image) => image.decode().catch(() => undefined))
+            shown.map((image) =>
+                Promise.race([
+                    image.decode().catch(() => undefined),
+                    new Promise((resolve) => setTimeout(resolve, limit)),
+                ])
+            )
         );
-    });
+    }, DECODE_TIMEOUT);
     const shot = await page.screenshot({ animations: 'disabled', caret: 'hide' });
     await context.close();
     return shot;

@@ -39,10 +39,10 @@ npx playwright install chromium
 npm run screenshots
 ```
 
-The first command downloads the browser the script drives, once, since the `.npmrc` keeps `npm ci`
-from downloading it. The second takes every picture in one run and writes them to `assets`. Look
-at each before committing, and check that the README tests still pass, since each picture must stay
-within the byte budget.
+The first command downloads the browser the script drives. It runs once, since installing the
+packages leaves the browser out. The second takes every picture in one run and writes them to
+`assets`. Look at each before committing, then run `npm run verify`, whose README tests hold each
+picture to its byte budget.
 
 ## Writing
 
