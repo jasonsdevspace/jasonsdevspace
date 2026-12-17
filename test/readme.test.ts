@@ -1,16 +1,20 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 
 import {
     imagesFromOutside,
+    imagesOverBudget,
     imagesWithoutAlt,
     localFilesNamed,
     missingFiles,
     picturesOf,
     picturesWithoutThemes,
     referenceImages,
+    SCREENSHOT_BUDGET,
 } from './readme.js';
 
 /*
@@ -52,6 +56,21 @@ describe('README.md', () => {
 
     it('writes every image inline, where the checks read it', () => {
         expect(referenceImages(readme)).toEqual([]);
+    });
+
+    it('has the screenshots the byte budget holds', () => {
+        expect(localFilesNamed(readme)).toEqual(
+            expect.arrayContaining(
+                ['shelflens', 'design-kit', 'gametabletally'].flatMap((site) => [
+                    `assets/${site}-light.webp`,
+                    `assets/${site}-dark.webp`,
+                ])
+            )
+        );
+    });
+
+    it('keeps every screenshot within its byte budget', () => {
+        expect(imagesOverBudget(readme, root, SCREENSHOT_BUDGET)).toEqual([]);
     });
 });
 
@@ -200,5 +219,45 @@ describe('the outside image check', () => {
         ['a Markdown image', '![A](https://example.com/a.svg)'],
     ])('fails %s', (_, image) => {
         expect(imagesFromOutside(image)).toHaveLength(1);
+    });
+});
+
+describe('the byte budget check', () => {
+    const budget = 100;
+    const folder = mkdtempSync(join(tmpdir(), 'readme-budget-'));
+    mkdirSync(join(folder, 'assets'));
+    const file = (name: string, bytes: number) =>
+        writeFileSync(join(folder, 'assets', name), Buffer.alloc(bytes));
+    file('at.webp', budget);
+    file('over.webp', budget + 1);
+    file('over.png', budget + 1);
+    file('drawing.svg', budget + 1);
+    afterAll(() => rmSync(folder, { recursive: true, force: true }));
+
+    it('passes a screenshot at its budget', () => {
+        expect(imagesOverBudget('<img alt="A" src="assets/at.webp">', folder, budget)).toEqual([]);
+    });
+
+    it.each([
+        ['an image', '<img alt="A" src="assets/over.webp">', 'assets/over.webp'],
+        [
+            'a dark source',
+            '<source media="(prefers-color-scheme: dark)" srcset="assets/over.webp">',
+            'assets/over.webp',
+        ],
+        ['a Markdown image', '![A](/assets/over.png)', 'assets/over.png'],
+    ])('fails %s over its budget', (_, text, path) => {
+        expect(imagesOverBudget(text, folder, budget)).toEqual([
+            `over the budget of ${budget} bytes: ${path} is ${budget + 1} bytes`,
+        ]);
+    });
+
+    it('passes over drawings, missing files and images from outside', () => {
+        const text = [
+            '<img alt="A" src="assets/drawing.svg">',
+            '<img alt="B" src="assets/gone.webp">',
+            '<img alt="C" src="https://example.com/over.webp">',
+        ].join('\n');
+        expect(imagesOverBudget(text, folder, budget)).toEqual([]);
     });
 });

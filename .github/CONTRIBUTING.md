@@ -25,7 +25,24 @@ scripts off and npm skips `prepare` with them.
 formatting, a prose check, a check that everything names the Node version in `.nvmrc`, a check that
 npm runs no install scripts and fetches no package from git or an address, and the README tests. The
 tests hold every image to alt text, every picture to a dark and a light version, every file the
-README names to one the repository holds, and every image to a source inside the repository.
+README names to one the repository holds, every image to a source inside the repository, and every
+screenshot to its byte budget.
+
+## Retaking the screenshots
+
+The pictures of ShelfLens, design-kit and Game Table Tally are screenshots of each live site in its
+light and dark theme, taken by a script and committed. CI never takes them, so they change only when
+someone retakes them after a site changes the way it looks.
+
+```bash
+npx playwright install chromium
+npm run screenshots
+```
+
+The first command downloads the browser the script drives, once, since the `.npmrc` keeps `npm ci`
+from downloading it. The second takes all six pictures in one run and writes them to `assets`. Look
+at each before committing, and check that the README tests still pass, since each picture must stay
+within the byte budget.
 
 ## Writing
 
