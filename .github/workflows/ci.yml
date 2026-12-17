@@ -1,0 +1,67 @@
+name: CI
+
+# Every pull request is checked while it is still a proposal. The profile shows README.md as it is on
+# the default branch, with nothing built or deployed, so the checks run on pull requests alone.
+#
+# Note: a workflow does not by itself block a merge. The check this workflow's verify job reports,
+# "Lint and test", must also be listed as a required status check in the repository ruleset,
+# otherwise a red run is advisory only.
+on:
+    # Every pull request, not only those into the default branch, so a pull request stacked on
+    # another's branch is checked before its base merges.
+    pull_request:
+
+permissions:
+    contents: read
+
+# A newer push to a pull request supersedes the run in progress.
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+# The install below skips its packages' install scripts, so no dependency runs code here by
+# being installed.
+jobs:
+    verify:
+        name: Lint and test
+        runs-on: ubuntu-26.04
+        timeout-minutes: 10
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Set up Node
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version-file: .nvmrc
+                  cache: 'npm'
+
+            - name: Install dependencies
+              run: npm ci --ignore-scripts
+
+            - name: Type-check
+              run: npm run type-check
+
+            - name: Lint
+              run: npm run lint
+
+            - name: Format check
+              run: npm run format:check
+
+            - name: Prose check
+              run: npm run prose
+
+            - name: Node version check
+              run: npm run node-check
+
+            # The repository's .npmrc keeps npm from running install scripts or fetching a package
+            # from git or an address, for every install however it is written.
+            - name: Install check
+              run: npm run installs
+
+            # The README's images: alt text on each, a dark and a light version of each picture,
+            # every file it names held here, and no image from outside the repository.
+            - name: README tests
+              run: npm run test:run
