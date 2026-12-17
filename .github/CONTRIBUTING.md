@@ -40,7 +40,7 @@ npm run screenshots
 ```
 
 The first command downloads the browser the script drives, once, since the `.npmrc` keeps `npm ci`
-from downloading it. The second takes all six pictures in one run and writes them to `assets`. Look
+from downloading it. The second takes every picture in one run and writes them to `assets`. Look
 at each before committing, and check that the README tests still pass, since each picture must stay
 within the byte budget.
 
