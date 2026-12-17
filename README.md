@@ -72,12 +72,12 @@ choose "Row lock" under "Two buyers, one unit", then press "Next step" until it 
 
 ### ShelfLens
 
-<a href="https://jasonsdevspace.com/shelflens/">
+<p><a href="https://jasonsdevspace.com/shelflens/">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/shelflens-dark.webp">
 <img alt="The ShelfLens store listing its products beside filters by category and brand, opening the ShelfLens demo" src="assets/shelflens-light.webp" width="720">
 </picture>
-</a>
+</a></p>
 
 A product search engine and its store. It forgives typos, knows synonyms and explains why each
 result ranks where it does.\
@@ -87,12 +87,12 @@ result ranks where it does.\
 
 ### design-kit
 
-<a href="https://design-kit.dev">
+<p><a href="https://design-kit.dev">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/design-kit-dark.webp">
 <img alt="The design kit's home page with a light and a dark panel of its controls, opening design-kit.dev" src="assets/design-kit-light.webp" width="720">
 </picture>
-</a>
+</a></p>
 
 A design system published on npm and used by my site, the ShelfLens store, Game Table Tally and the
 inventory-reservations demo. A test holds its intended color pairings to WCAG AA contrast.\
@@ -102,12 +102,12 @@ inventory-reservations demo. A test holds its intended color pairings to WCAG AA
 
 ### Game Table Tally
 
-<a href="https://gametabletally.com">
+<p><a href="https://gametabletally.com">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/gametabletally-dark.webp">
 <img alt="Game Table Tally's home page with its buttons to open and install the app, opening gametabletally.com" src="assets/gametabletally-light.webp" width="720">
 </picture>
-</a>
+</a></p>
 
 A card game scorekeeper that runs on one phone passed around the table. Each round of Flip 7, Skyjo
 or Wizard takes a few taps, the app applies the game's scoring rules, and once installed it works
