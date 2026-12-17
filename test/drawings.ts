@@ -100,13 +100,19 @@ export const smallLabels = (image: Image): string[] => {
         );
 };
 
-/** Every label that runs past an edge of its image. */
+/** Every label whose glyphs run past an edge of its image. */
 export const labelsOutside = (image: Image): string[] =>
     image.labels
-        .filter((label) => label.left < 0 || label.right > image.width)
+        .filter(
+            (label) =>
+                label.left < 0 ||
+                label.right > image.width ||
+                label.top < 0 ||
+                label.bottom > image.height
+        )
         .map(
             (label) =>
-                `"${label.text}" runs from ${label.left.toFixed(1)} to ${label.right.toFixed(1)} in ${image.file}`
+                `"${label.text}" runs from ${label.left.toFixed(1)} to ${label.right.toFixed(1)} across and ${label.top.toFixed(1)} to ${label.bottom.toFixed(1)} down in ${image.file}`
         );
 
 /** Milliseconds from a CSS time. */

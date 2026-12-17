@@ -1,4 +1,4 @@
-import { at, em, extentOf, type Setting, shape } from './fonts.ts';
+import { at, em, extentOf, reachOf, type Setting, shape } from './fonts.ts';
 
 /*
  * What every drawing shares: the frame of an SVG, text set as outlined paths, and a record of each
@@ -16,6 +16,8 @@ export interface Label {
     readonly color: string;
     readonly left: number;
     readonly right: number;
+    readonly top: number;
+    readonly bottom: number;
     readonly layout: Layout;
 }
 
@@ -115,6 +117,7 @@ export class Writer {
             color: options.color,
             left,
             right,
+            ...reachOf(text, y, options),
             layout: options.layout,
         });
         return this.glyphs(text, { x, y }, options, {

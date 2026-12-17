@@ -1,4 +1,4 @@
-import { extentOf, type Setting } from './fonts.ts';
+import { extentOf, reachOf, type Setting } from './fonts.ts';
 import { baseStyle, type Drawn, frame, n, phoneWidth, Writer } from './svg.ts';
 import type { Palette, Theme } from './tokens.ts';
 
@@ -102,6 +102,7 @@ const drawFigure = (place: Placement, palette: Palette, writer: Writer): string[
         color: palette.fg,
         left: x,
         right: figure.plus ? extentOf('+', digitsEnd, setting).right : digitsEnd,
+        ...reachOf(`${figure.value}${figure.plus ? '+' : ''}`, baseline, setting),
         layout: place.layout,
     });
     const parts = columnsOf(figure.value).flatMap((stack, index) => {

@@ -38,8 +38,9 @@ export const drawRace = (theme: Theme, palette: Palette): Drawn => {
         ...extra,
     });
     const lifeline = `stroke="${fg}" stroke-opacity="0.5" stroke-width="2"`;
+    // A state's box is edged like the lifelines, so it reads on every ground and on the band.
     const box = (x: number, y: number, boxWidth: number): string =>
-        `<rect x="${x}" y="${y}" width="${boxWidth}" height="34" rx="${theme.radius}" fill="none" stroke="${line}" stroke-width="1.5"/>`;
+        `<rect x="${x}" y="${y}" width="${boxWidth}" height="34" rx="${theme.radius}" fill="none" stroke="${fg}" stroke-opacity="0.5" stroke-width="1.5"/>`;
     const step = (number: number, y: number): string[] => [
         `<circle cx="16" cy="${y}" r="12" fill="${accent}"/>`,
         writer.text(String(number), 16, y + 5.5, {
@@ -91,7 +92,7 @@ export const drawRace = (theme: Theme, palette: Palette): Drawn => {
         '</g>',
         '<g class="i" style="animation-delay:1710ms">',
         ...step(3, 231),
-        box(84, 214, 256),
+        box(74, 214, 276),
         writer.text('1 available becomes 0, saved', 212, 237, label(fg)),
         '</g>',
         '<g class="i" style="animation-delay:2180ms">',
@@ -105,7 +106,7 @@ export const drawRace = (theme: Theme, palette: Palette): Drawn => {
         '</g>',
         '<g class="i" style="animation-delay:3120ms">',
         ...step(4, 389),
-        box(122, 372, 180),
+        box(116, 372, 192),
         writer.text('B’s turn, 0 available', 212, 395, label(fg)),
         '</g>',
         '<g class="i" style="animation-delay:3590ms">',

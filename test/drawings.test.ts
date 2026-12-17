@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
+import { contrast, over } from '../draw/color.ts';
 import { readDecisions, totalOf } from '../draw/decisions.ts';
 import { drawImages, type Image } from '../draw/images.ts';
 import { readKit, themeFrom } from '../draw/tokens.ts';
@@ -214,6 +215,46 @@ describe('the label size check', () => {
         expect(image.labels.some((label) => label.layout === 'wide' && label.size < 12)).toBe(true);
         expect(smallLabels(image)).toEqual([]);
     });
+});
+
+describe('the edge check', () => {
+    it('fails a label that runs past a side, the top or the bottom', () => {
+        const image = byFile('assets/timeline-light.svg');
+        const label = image.labels[0]!;
+        for (const moved of [
+            { ...label, left: -1 },
+            { ...label, right: image.width + 1 },
+            { ...label, top: -1 },
+            { ...label, bottom: image.height + 1 },
+        ])
+            expect(labelsOutside({ ...image, labels: [moved] })).toHaveLength(1);
+    });
+});
+
+describe('the race', () => {
+    it.each(['light', 'dark'] as const)(
+        'edges each state box in a meaningful color that reads on the band in %s',
+        (scheme) => {
+            const image = byFile(`assets/race-${scheme}.svg`);
+            const palette = theme[scheme];
+            const boxes = [...image.svg.matchAll(/<rect\b[^>]*fill="none"[^>]*>/g)].map(
+                (match) => match[0]
+            );
+            expect(boxes.length).toBeGreaterThan(0);
+            for (const box of boxes) {
+                expect(box).not.toContain(`stroke="${palette.line}"`);
+                const opacity = Number(/stroke-opacity="([\d.]+)"/.exec(box)?.[1] ?? 1);
+                const stroke = /stroke="(#[\da-f]{6})"/.exec(box)?.[1] ?? '';
+                for (const ground of groundsOf[scheme]) {
+                    const band = over(palette.line, ground, 0.5);
+                    for (const behind of [ground, band])
+                        expect(
+                            contrast(over(stroke, behind, opacity), behind)
+                        ).toBeGreaterThanOrEqual(3);
+                }
+            }
+        }
+    );
 });
 
 describe('the motion check', () => {

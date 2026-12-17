@@ -64,6 +64,9 @@ export const at = (value: number): string => {
 export interface Glyph {
     readonly key: string;
     readonly d: string;
+    /** How far the glyph reaches above and below its baseline, at a size of 100, downward positive. */
+    readonly top: number;
+    readonly bottom: number;
 }
 
 /** A run of text set as glyphs, each placed along it at a size of 100, and its width in pixels. */
@@ -107,7 +110,8 @@ export const shape = (text: string, setting: Setting): Shaped => {
                     return `C${point(args[0], args[1])} ${point(args[2], args[3])} ${point(args[4], args[5])}`;
                 return 'Z';
             });
-            drawn = { key, d: parts.join('') };
+            const { minY, maxY } = glyph.bbox;
+            drawn = { key, d: parts.join(''), top: -maxY * unit, bottom: -minY * unit };
             glyphs.set(key, drawn);
         }
         if (drawn.d !== '')
@@ -132,4 +136,18 @@ export const extentOf = (
     const anchor = setting.anchor ?? 'start';
     const left = anchor === 'start' ? x : anchor === 'middle' ? x - width / 2 : x - width;
     return { left, right: left + width };
+};
+
+/** How far a run of text reaches above and below, its baseline at y, for a check that it fits. */
+export const reachOf = (
+    text: string,
+    y: number,
+    setting: Setting
+): { readonly top: number; readonly bottom: number } => {
+    const { placed } = shape(text, setting);
+    const scale = setting.size / em;
+    return {
+        top: y + Math.min(0, ...placed.map(({ glyph, y: rise }) => glyph.top + rise)) * scale,
+        bottom: y + Math.max(0, ...placed.map(({ glyph, y: rise }) => glyph.bottom + rise)) * scale,
+    };
 };
