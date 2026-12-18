@@ -51,7 +51,7 @@ export const drawHeader = (theme: Theme, palette: Palette): Drawn => {
         '<g class="W">',
         writer.text('ENGINEERING LEADER · STAFF SOFTWARE ENGINEER', 38, y(46), {
             face: 'mono',
-            size: 11,
+            size: 16,
             weight: normal,
             tracking: 0.2,
             color: muted,
@@ -69,7 +69,7 @@ export const drawHeader = (theme: Theme, palette: Palette): Drawn => {
         }),
         writer.text('I lead teams and still ship code.', 38, y(142), {
             face: 'sans',
-            size: 18,
+            size: 20,
             weight: medium,
             color: fg,
             layout: 'wide',
@@ -78,13 +78,13 @@ export const drawHeader = (theme: Theme, palette: Palette): Drawn => {
         '<g class="l">',
         ...(
             [
-                ['lead', 180.2],
-                ['build', 206.2],
+                ['lead', 181.6],
+                ['build', 207.6],
             ] as const
         ).map(([word, at]) =>
-            writer.text(word, 74, y(at), {
+            writer.text(word, 86, y(at), {
                 face: 'mono',
-                size: 12,
+                size: 16,
                 weight: normal,
                 anchor: 'end',
                 color: muted,
@@ -93,18 +93,18 @@ export const drawHeader = (theme: Theme, palette: Palette): Drawn => {
         ),
         '</g>',
         '<g fill="none" stroke-width="2.5" stroke-linecap="round">',
-        `<path class="b" pathLength="1" stroke="${accent}" d="M86 ${y(176)}H178C201 ${y(176)} 201 ${y(189)} 224 ${y(189)}"/>`,
-        `<path class="b" pathLength="1" stroke="${fg}" d="M86 ${y(202)}H178C201 ${y(202)} 201 ${y(189)} 224 ${y(189)}"/>`,
-        `<path class="s" pathLength="1" stroke="${fg}" d="M234 ${y(189)}H318"/>`,
+        `<path class="b" pathLength="1" stroke="${accent}" d="M98 ${y(176)}H190C213 ${y(176)} 213 ${y(189)} 236 ${y(189)}"/>`,
+        `<path class="b" pathLength="1" stroke="${fg}" d="M98 ${y(202)}H190C213 ${y(202)} 213 ${y(189)} 236 ${y(189)}"/>`,
+        `<path class="s" pathLength="1" stroke="${fg}" d="M246 ${y(189)}H330"/>`,
         '</g>',
-        `<circle class="k" cx="229" cy="${y(189)}" r="5" fill="${accent}"/>`,
+        `<circle class="k" cx="241" cy="${y(189)}" r="5" fill="${accent}"/>`,
         writer.text(
             'Enterprise eCommerce · Data platforms · Startups · U.S. Air Force veteran',
             38,
             y(246),
             {
                 face: 'mono',
-                size: 12,
+                size: 16,
                 weight: normal,
                 color: muted,
                 layout: 'wide',

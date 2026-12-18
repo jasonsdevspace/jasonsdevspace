@@ -42,7 +42,7 @@ export interface Drawn {
 }
 
 /** The widest an image draws its phone layout at, as the media query inside each SVG reads. */
-export const phoneWidth = 520;
+export const phoneWidth = 600;
 
 /** Escapes text for an SVG title. */
 export const escape = (text: string): string =>

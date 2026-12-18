@@ -116,6 +116,13 @@ describe('the Projects section', () => {
         expect(missingFiles(section, root)).toEqual([]);
     });
 
+    it('links straight to the code of each project', () => {
+        for (const { name, title } of projects)
+            expect(section.replace(/\s+/g, ' ')).toContain(
+                `[${title}](https://github.com/jasonsdevspace/${name})`
+            );
+    });
+
     it('sets the four cards in one paragraph, each link on one line, a space between them', () => {
         const paragraphs = [...section.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((match) => match[1]);
         expect(paragraphs).toHaveLength(1);
@@ -166,8 +173,20 @@ describe('the help section', () => {
 
     it('carries the years under the timeline heading as text', () => {
         expect(readme.replace(/\s+/g, ' ')).toContain(
-            "## From engineer to manager, still in the code I've built software for more than 20 years, more than 10 of them as a tech lead, without stepping away from building."
+            "## From engineer to manager, still in the code I've built software for more than 20 years, more than 10 of them as a lead or a manager, without stepping away from building."
         );
+    });
+});
+
+describe('the order of the page', () => {
+    it('puts what a visitor came for before the career timeline', () => {
+        expect([...readme.matchAll(/^## (.+)$/gm)].map((match) => match[1])).toEqual([
+            'How I can help your team',
+            'Projects',
+            'From engineer to manager, still in the code',
+            'What I work with',
+            'How I work',
+        ]);
     });
 });
 

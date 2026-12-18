@@ -2,7 +2,7 @@ import { baseStyle, type Drawn, frame, Writer } from './svg.ts';
 import type { Palette, Theme } from './tokens.ts';
 
 /*
- * The career timeline under the stats band, drawn as a git graph: a main line of code running down
+ * The career timeline under the Projects section, drawn as a git graph: a main line of code running down
  * the Engineer lane from 20+ years ago to now, a tech lead branch that forks off and merges back,
  * and a manager branch that merges into the code twice and is still open. Each commit is labeled
  * in a column to the right, joined to its node by a dotted leader. It is drawn once at one size,
@@ -11,7 +11,7 @@ import type { Palette, Theme } from './tokens.ts';
  */
 
 export const timelineTitle =
-    'A career drawn as a git graph, from engineer to tech lead to manager, with the code line running unbroken from 20+ years ago to now';
+    'A git graph of a career from engineer to tech lead, mentoring, to manager, hiring and setting roadmaps, its code line unbroken for 20+ years to now';
 
 const width = 400;
 const height = 528;

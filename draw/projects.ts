@@ -55,7 +55,7 @@ export const projects: readonly Project[] = [
     {
         name: 'design-kit',
         title: 'design-kit',
-        line: 'Design system on npm, AA tested.',
+        line: 'Accessible design system on npm.',
         tags: ['React', 'Vitest'],
         live: 'live site',
     },
@@ -76,7 +76,7 @@ export const projects: readonly Project[] = [
     {
         name: 'inventory-reservations',
         title: 'inventory-reservations',
-        line: 'The last unit sells exactly once.',
+        line: 'Inventory that never oversells.',
         tags: ['Node.js', 'PostgreSQL'],
         live: 'live demo',
     },

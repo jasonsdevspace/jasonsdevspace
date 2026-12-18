@@ -242,6 +242,23 @@ export const smallLabels = (image: Image): string[] => {
         );
 };
 
+/**
+ * Every label of a wide layout drawn under 12 pixels at the narrowest width that shows it, which
+ * is the width its phone layout stops at.
+ */
+export const smallWideLabels = (image: Image): string[] => {
+    const { phoneAt } = image;
+    if (phoneAt === undefined) return [];
+    return image.labels
+        .filter((label) => label.layout === 'wide')
+        .map((label) => ({ label, pixels: (label.size * phoneAt) / image.width }))
+        .filter(({ pixels }) => pixels < floors.marker)
+        .map(
+            ({ label, pixels }) =>
+                `"${label.text}" at ${pixels.toFixed(2)} pixels in ${image.file}, under the ${floors.marker} a wide layout needs`
+        );
+};
+
 /** Every label whose glyphs run past an edge of its image. */
 export const labelsOutside = (image: Image): string[] =>
     image.labels
