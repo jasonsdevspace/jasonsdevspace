@@ -46,13 +46,13 @@ interface Card {
 export const cards: readonly Card[] = [
     {
         name: 'card-lead',
-        label: 'AS AN ENGINEERING LEADER',
+        label: 'ENGINEERING LEADER',
         text: 'Cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery.',
         link: 'How I lead',
     },
     {
         name: 'card-build',
-        label: 'AS A STAFF SOFTWARE ENGINEER',
+        label: 'STAFF SOFTWARE ENGINEER',
         text: 'Full stack, front end to database to cloud. Most recently TypeScript, PostgreSQL and AWS.',
         link: 'Projects and decisions',
     },

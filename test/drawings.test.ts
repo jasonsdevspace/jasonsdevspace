@@ -256,7 +256,7 @@ describe('the help cards and pills', () => {
             for (const word of words) expect(title.toLowerCase()).toContain(word);
         }
         expect(cardTitle(cards[0]!)).toBe(
-            'As an engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead.'
+            'Engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead.'
         );
     });
 
@@ -306,7 +306,7 @@ describe('the help cards and pills', () => {
     it('sets each card label at 14 pixels or more in a 308 pixel column', () => {
         for (const image of images.filter((each) => each.name.startsWith('card-'))) {
             const label = image.labels[0]!;
-            expect(label.text).toMatch(/^AS AN? /);
+            expect(['ENGINEERING LEADER', 'STAFF SOFTWARE ENGINEER']).toContain(label.text);
             expect((label.size * phoneImageWidth) / image.width).toBeGreaterThanOrEqual(14);
         }
     });

@@ -20,7 +20,7 @@ away from building.
 
 ## How I can help your team
 
-<p><a href="https://jasonsdevspace.com/how-i-work/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-lead-dark.svg"><img alt="As an engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead." src="assets/card-lead-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-build-dark.svg"><img alt="As a staff software engineer: full stack, front end to database to cloud. Most recently TypeScript, PostgreSQL and AWS. Opens Projects and decisions." src="assets/card-build-light.svg" width="380"></picture></a></p>
+<p><a href="https://jasonsdevspace.com/how-i-work/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-lead-dark.svg"><img alt="Engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead." src="assets/card-lead-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-build-dark.svg"><img alt="Staff software engineer: full stack, front end to database to cloud. Most recently TypeScript, PostgreSQL and AWS. Opens Projects and decisions." src="assets/card-build-light.svg" width="380"></picture></a></p>
 
 **Think I'd be a good addition to your team?** Email
 [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com).
