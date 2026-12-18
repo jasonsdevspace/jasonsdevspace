@@ -197,7 +197,7 @@ export const drawHeader = (theme: Theme, palette: Palette): Drawn => {
         `<mask id="fm"><rect width="${width}" height="${height}" fill="url(#rg)"/></mask>`,
         '</defs>',
         `<rect width="${width}" height="${height}" fill="url(#g)" mask="url(#fm)"/>`,
-        `<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" fill="none" stroke="${line}" vector-effect="non-scaling-stroke"/>`,
+        `<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${theme.radiusLarge}" fill="none" stroke="${line}" vector-effect="non-scaling-stroke"/>`,
     ];
     return {
         title: headerTitle,

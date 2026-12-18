@@ -26,7 +26,7 @@ away from building.
 [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air Force veteran, based in Austin,
 TX. Open to remote, or hybrid and on-site in Austin.
 
-<p><a href="https://jasonsdevspace.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-site-dark.svg"><img alt="jasonsdevspace.com. Opens the portfolio's home page." src="assets/pill-site-light.svg" width="174"></picture></a> <a href="https://jasonsdevspace.com/career/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-career-dark.svg"><img alt="Career history. Opens the career page on jasonsdevspace.com." src="assets/pill-career-light.svg" width="128"></picture></a></p>
+<p><a href="https://jasonsdevspace.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-site-dark.svg"><img alt="jasonsdevspace.com. Opens the portfolio's home page." src="assets/pill-site-light.svg" width="174" height="44"></picture></a> <a href="https://jasonsdevspace.com/career/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-career-dark.svg"><img alt="Career history. Opens the career page on jasonsdevspace.com." src="assets/pill-career-light.svg" width="128" height="44"></picture></a></p>
 
 ## Projects
 

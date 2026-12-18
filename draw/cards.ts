@@ -5,22 +5,23 @@ import type { Palette, Theme } from './tokens.ts';
 /*
  * The help section's two cards and two pill buttons, drawn since a README keeps no CSS for rounded
  * corners or a gap between boxes. Each card is drawn wide enough that two sit side by side on a
- * desktop and each fills a phone's column alone, so the README needs no width query. A clear
- * margin is drawn around each card, which with the space between the two images makes the gap.
- * Every size is set for the phone, where a card shrinks to the column.
+ * desktop and each fills a phone's column alone, so the README needs no width query. Each card's
+ * outline starts at its left edge, in line with the heading and the text around it, and clear
+ * space is drawn to its right and under it, which makes the gap to the next card. Every size is
+ * set for the phone, where a card shrinks to the column.
  */
 
 /** A card's width, as the README draws it on a desktop. */
 export const cardWidth = 380;
 
-/** The clear margin around each card, half the gap between two. */
-const margin = 6;
+/** The clear space drawn right of and under each card, the gap to the next one. */
+const gap = 12;
 
 /** The space inside a card's outline. */
 const padding = 20;
 
-/** The step between lines of the card's text. */
-const lineStep = 26;
+/** The step between lines of the card's text, its size times the kit's body leading of 1.5. */
+const lineStep = 27;
 
 /** How far the label's capitals rise above its baseline, so they start at the padding. */
 const labelRise = 13;
@@ -91,19 +92,20 @@ export const drawCards = (theme: Theme, palette: Palette): [string, Drawn][] => 
         face: 'mono',
         size: 18,
         weight: theme.weight.medium,
-        tracking: 0.04,
+        // The kit's --dk-tracking-caps, written here since the resolver file gives no em values.
+        tracking: 0.06,
     };
     const body: Setting = { face: 'sans', size: 18, weight: theme.weight.normal };
     const linkSetting: Setting = { face: 'sans', size: 18, weight: theme.weight.medium };
-    const room = cardWidth - 2 * margin - 2 * padding;
+    const room = cardWidth - gap - 2 * padding;
     const lineCount = Math.max(...cards.map((card) => wrap(card.text, room, body).length));
-    const labelBaseline = margin + padding + labelRise;
+    const labelBaseline = padding + labelRise;
     const linkBaseline = labelBaseline + afterLabel + lineStep * (lineCount + 1) + beforeLink;
-    const boxHeight = linkBaseline + linkDrop + padding - margin;
-    const height = boxHeight + 2 * margin;
+    const boxHeight = linkBaseline + linkDrop + padding;
+    const height = boxHeight + gap;
     return cards.map((card) => {
         const writer = new Writer();
-        const x = margin + padding;
+        const x = padding;
         const parts = [
             writer.text(card.label, x, labelBaseline, {
                 ...label,
@@ -133,7 +135,7 @@ export const drawCards = (theme: Theme, palette: Palette): [string, Drawn][] => 
         parts.push(
             `<path d="M${n(start)} ${n(middle)}H${n(end)}M${n(end - head)} ${n(middle - head)}L${n(end)} ${n(middle)}L${n(end - head)} ${n(middle + head)}" fill="none" stroke="${palette.accent}" stroke-width="${n(arrow.stroke * size)}" stroke-linecap="round" stroke-linejoin="round"/>`
         );
-        const outline = `<rect x="${margin + 0.5}" y="${margin + 0.5}" width="${cardWidth - 2 * margin - 1}" height="${boxHeight - 1}" rx="${theme.radius}" fill="none" stroke="${palette.line}"/>`;
+        const outline = `<rect x="0.5" y="0.5" width="${cardWidth - gap - 1}" height="${boxHeight - 1}" rx="${theme.radiusLarge}" fill="none" stroke="${palette.line}"/>`;
         const title = cardTitle(card);
         return [
             card.name,
@@ -172,7 +174,16 @@ export const pills: readonly Pill[] = [
     },
 ];
 
-/** The pill buttons, each drawn at the size a page shows it, around its own text. */
+/** The space beside a pill's text, the kit's --dk-space-3. */
+const pillPadding = 12;
+
+/** The clear space drawn right of and under each pill, so two set on one line keep a gap. */
+const pillGap = 7;
+
+/**
+ * The pill buttons, each drawn at the size a page shows it, around its own text, and outlined in
+ * the kit's control color so each reads as a button.
+ */
 export const drawPills = (theme: Theme, palette: Palette): [string, Drawn][] => {
     const setting: Setting = {
         face: 'sans',
@@ -180,17 +191,18 @@ export const drawPills = (theme: Theme, palette: Palette): [string, Drawn][] => 
         weight: theme.weight.medium,
         anchor: 'middle',
     };
-    const height = 36;
+    const height = 44;
     return pills.map((pill) => {
         const writer = new Writer();
         const { left, right } = extentOf(pill.text, 0, setting);
-        const width = Math.ceil(right - left) + 32;
-        const text = writer.text(pill.text, width / 2, 23, {
+        // The padding is held from the outline's line, which sits half a pixel in at each end.
+        const width = Math.ceil(right - left) + 2 * pillPadding + 1 + pillGap;
+        const text = writer.text(pill.text, (width - pillGap) / 2, 23, {
             ...setting,
             color: palette.fg,
             layout: 'only',
         });
-        const outline = `<rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="${(height - 1) / 2}" fill="none" stroke="${palette.line}"/>`;
+        const outline = `<rect x="0.5" y="0.5" width="${width - pillGap - 1}" height="${height - pillGap - 1}" rx="${(height - pillGap - 1) / 2}" fill="none" stroke="${palette.control}"/>`;
         return [
             pill.name,
             {

@@ -286,10 +286,28 @@ describe('the help cards and pills', () => {
         }
     );
 
-    it("rounds each card at the kit's small corner and leaves a clear margin for the gap", () => {
+    it("rounds each card at the kit's large corner, its outline in line with the text beside it", () => {
         for (const image of images.filter((each) => each.name.startsWith('card-'))) {
-            expect(image.svg).toContain(`rx="${theme.radius}"`);
-            expect(image.svg).toMatch(/<rect x="6\.5" y="6\.5"/);
+            expect(image.svg).toContain(
+                `<rect x="0.5" y="0.5" width="${image.width - 13}" height="${image.height - 13}" rx="${theme.radiusLarge}"`
+            );
+        }
+    });
+
+    it('outlines each pill in the control color, clear of the space that keeps two apart', () => {
+        for (const image of images.filter((each) => each.name.startsWith('pill-'))) {
+            expect(image.height).toBe(44);
+            expect(image.svg).toContain(
+                `<rect x="0.5" y="0.5" width="${image.width - 8}" height="36" rx="18" fill="none" stroke="${theme[image.scheme].control}"`
+            );
+        }
+    });
+
+    it('sets each card label at 14 pixels or more in a 308 pixel column', () => {
+        for (const image of images.filter((each) => each.name.startsWith('card-'))) {
+            const label = image.labels[0]!;
+            expect(label.text).toMatch(/^AS AN? /);
+            expect((label.size * phoneImageWidth) / image.width).toBeGreaterThanOrEqual(14);
         }
     });
 
@@ -324,7 +342,9 @@ describe('the help cards and pills', () => {
     it('is shown in the README at the width it is drawn at', () => {
         for (const image of helpImages.filter((each) => each.scheme === 'light'))
             expect(readme).toMatch(
-                new RegExp(`src="assets/${image.name}-light\\.svg" width="${image.width}"`)
+                new RegExp(
+                    `src="assets/${image.name}-light\\.svg" width="${image.width}"${image.name.startsWith('pill-') ? ` height="${image.height}"` : ''}>`
+                )
             );
     });
 });
