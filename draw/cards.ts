@@ -53,7 +53,7 @@ export const cards: readonly Card[] = [
     {
         name: 'card-build',
         label: 'STAFF SOFTWARE ENGINEER',
-        text: 'Full stack, front end to database to cloud. Most recently TypeScript, PostgreSQL and AWS.',
+        text: 'Full stack, frontend to database to cloud. Most recently TypeScript, PostgreSQL and AWS.',
         link: 'Projects and decisions',
     },
 ];
