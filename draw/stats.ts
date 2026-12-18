@@ -39,7 +39,7 @@ const figures: Figure[] = [
         value: 10,
         plus: true,
         wide: ['years as a lead or manager,', 'shipping production code'],
-        phone: 'years leading, shipping code',
+        phone: 'years as a lead or manager',
     },
     { endless: true, wide: ['years as a computer nerd'], phone: 'years as a computer nerd' },
 ];

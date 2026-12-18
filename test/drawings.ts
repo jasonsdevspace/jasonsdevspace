@@ -20,7 +20,10 @@ export const groundsOf = { light: ['#ffffff'], dark: ['#0d1117', '#212830', '#01
  */
 export const phoneImageWidth = 390 - 2 * 41;
 
-/** The smallest a phone may draw a label, by what it does: meaning to read, or a marker. */
+/**
+ * The smallest a label may be drawn. On a phone it goes by what the label does: meaning to read, or
+ * a marker. A wide layout holds every label to the marker's floor.
+ */
 export const floors = { meaning: 14, marker: 12 } as const;
 
 /** Every committed image that differs from what the script draws, or is missing. */

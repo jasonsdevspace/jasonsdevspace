@@ -35,7 +35,7 @@ stepping away from building.
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
-<img alt="A git graph of a career from engineer to tech lead, mentoring, to manager, hiring and setting roadmaps, its code line unbroken for 20+ years to now" src="assets/timeline-light.svg" width="360">
+<img alt="A career drawn as a git graph: engineer, then tech lead who mentors, then manager who hires and sets roadmaps, still coding after 20+ years" src="assets/timeline-light.svg" width="360">
 </picture></p>
 
 ## What I work with
@@ -71,8 +71,8 @@ review workflow.
 - **1:1s for the engineer**, not for the status report.
 
 On one team, on-time milestones went from about 70 percent to about 90, through clearer ownership,
-honest priorities and a plan the team wrote with me. That story and the leadership habits, each with
-the moment that taught it, are on [How I lead](https://jasonsdevspace.com/how-i-work/).
+honest priorities and a plan the team wrote with me. The leadership habits behind it, each with the
+moment that taught it, are on [How I lead](https://jasonsdevspace.com/how-i-work/).
 
 <details>
 <summary><strong>How I run delivery</strong></summary>

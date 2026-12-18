@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 528" width="400" height="528" role="img">
-<title>A git graph of a career from engineer to tech lead, mentoring, to manager, hiring and setting roadmaps, its code line unbroken for 20+ years to now</title>
+<title>A career drawn as a git graph: engineer, then tech lead who mentors, then manager who hires and sets roadmaps, still coding after 20+ years</title>
 <style>
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes pop{from{transform:scale(0)}}

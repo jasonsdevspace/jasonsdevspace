@@ -162,6 +162,15 @@ const stemOfOne = (): number => {
 };
 
 describe('the stats band', () => {
+    it('counts the second figure as a lead or manager in both layouts', () => {
+        for (const image of images.filter((each) => each.name === 'stats')) {
+            const labels = image.labels.filter((label) =>
+                label.text.startsWith('years as a lead or manager')
+            );
+            expect(labels.map((label) => label.layout).sort()).toEqual(['phone', 'wide']);
+        }
+    });
+
     it('centers the wide figures and labels between its two rules', () => {
         for (const image of images.filter((each) => each.name === 'stats')) {
             expect(image.svg).toContain(`M0 0.5H800M0 ${image.height - 0.5}H800`);

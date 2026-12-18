@@ -2,16 +2,16 @@ import { baseStyle, type Drawn, frame, Writer } from './svg.ts';
 import type { Palette, Theme } from './tokens.ts';
 
 /*
- * The career timeline under the Projects section, drawn as a git graph: a main line of code running down
- * the Engineer lane from 20+ years ago to now, a tech lead branch that forks off and merges back,
- * and a manager branch that merges into the code twice and is still open. Each commit is labeled
- * in a column to the right, joined to its node by a dotted leader. It is drawn once at one size,
- * tall and narrow, so a phone shows it as a page does, and the main line draws down once with each
- * commit arriving as the line reaches it.
+ * The career timeline, drawn as a git graph: a main line of code running down the Engineer lane
+ * from 20+ years ago to now, a tech lead branch that forks off and merges back, and a manager
+ * branch that merges into the code twice and is still open. Each commit is labeled in a column to
+ * the right, joined to its node by a dotted leader. It is drawn once at one size, tall and narrow,
+ * so a phone shows it as a page does, and the main line draws down once with each commit arriving
+ * as the line reaches it.
  */
 
 export const timelineTitle =
-    'A git graph of a career from engineer to tech lead, mentoring, to manager, hiring and setting roadmaps, its code line unbroken for 20+ years to now';
+    'A career drawn as a git graph: engineer, then tech lead who mentors, then manager who hires and sets roadmaps, still coding after 20+ years';
 
 const width = 400;
 const height = 528;
