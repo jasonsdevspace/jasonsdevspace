@@ -1,3 +1,4 @@
+import { drawCards, drawPills } from './cards.ts';
 import { drawHeader } from './header.ts';
 import { drawRace } from './race.ts';
 import { drawStats } from './stats.ts';
@@ -30,6 +31,8 @@ export const drawImages = (resolver: unknown = readKit()): Image[] => {
             ['stats', drawStats(theme, palette)],
             ['timeline', drawTimeline(theme, palette)],
             ['race', drawRace(theme, palette)],
+            ...drawCards(theme, palette),
+            ...drawPills(theme, palette),
         ];
         return drawn.map(([name, image]) => ({
             ...image,

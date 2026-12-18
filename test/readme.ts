@@ -216,3 +216,31 @@ export const shadedRows = (markdown: string): string[] =>
                 )
         );
     });
+
+/** A picture inside a link: where the link goes, the dark and light images and the alt text. */
+export interface LinkedPicture {
+    readonly href: string;
+    readonly dark: string;
+    readonly light: string;
+    readonly alt: string;
+    readonly width: string;
+}
+
+/** Every picture that is the whole of a link, in the order the text draws them. */
+export const linkedPicturesOf = (markdown: string): LinkedPicture[] =>
+    [
+        ...drawnText(markdown).matchAll(
+            /(<a\b(?:[^>"']|"[^"]*"|'[^']*')*>)\s*<picture\b[^>]*>([\s\S]*?)<\/picture\s*>\s*<\/a\s*>/gi
+        ),
+    ].map((match) => {
+        const inner = match[2] ?? '';
+        const dark = tagsOf(inner, 'source').find(isDarkSource);
+        const image = attributesOf(tagsOf(inner, 'img')[0] ?? '');
+        return {
+            href: attributesOf(match[1] ?? '').get('href') ?? '',
+            dark: srcsetSources(attributesOf(dark ?? '').get('srcset') ?? '')[0] ?? '',
+            light: image.get('src') ?? '',
+            alt: image.get('alt') ?? '',
+            width: image.get('width') ?? '',
+        };
+    });

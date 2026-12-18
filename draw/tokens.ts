@@ -13,7 +13,7 @@ import { portfolioOverrides } from './portfolio-theme.ts';
 const require = createRequire(import.meta.url);
 
 /** The color roles the drawings use. */
-export const roles = ['fg', 'muted', 'accent', 'on-accent', 'line'] as const;
+export const roles = ['fg', 'muted', 'accent', 'on-accent', 'line', 'control'] as const;
 export type Role = (typeof roles)[number];
 
 /** The two themes, as the kit names its contexts and GitHub names its pictures' sources. */
@@ -29,6 +29,8 @@ export interface Theme {
     readonly weight: { readonly normal: number; readonly medium: number; readonly strong: number };
     /** The kit's small corner, in pixels at a root size of 16. */
     readonly radius: number;
+    /** The kit's large corner, for a card, in pixels at a root size of 16. */
+    readonly radiusLarge: number;
 }
 
 /** A token's group in the resolver: names to tokens, each with a type and a value. */
@@ -92,5 +94,6 @@ export const themeFrom = (resolver: unknown): Theme => {
             strong: numberOf(base, 'weight-strong'),
         },
         radius: numberOf(base, 'radius-small'),
+        radiusLarge: numberOf(base, 'radius-large'),
     };
 };

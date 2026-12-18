@@ -67,6 +67,8 @@ export interface Glyph {
     /** How far the glyph reaches above and below its baseline, at a size of 100, downward positive. */
     readonly top: number;
     readonly bottom: number;
+    /** How far the glyph's ink reaches right of its origin, at a size of 100. */
+    readonly right: number;
 }
 
 /** A run of text set as glyphs, each placed along it at a size of 100, and its width in pixels. */
@@ -118,7 +120,15 @@ export const shape = (text: string, setting: Setting): Shaped => {
                 return 'Z';
             });
             const { minY, maxY } = glyph.bbox;
-            drawn = { key, d: parts.join(''), top: -maxY * unit, bottom: -minY * unit };
+            // The outline's own box, since a variable font's stored box is its default weight's.
+            const { maxX } = glyph.path.bbox;
+            drawn = {
+                key,
+                d: parts.join(''),
+                top: -maxY * unit,
+                bottom: -minY * unit,
+                right: maxX * unit,
+            };
             glyphs.set(key, drawn);
         }
         if (drawn.d !== '')
@@ -157,4 +167,16 @@ export const reachOf = (
         top: y + Math.min(0, ...placed.map(({ glyph, y: rise }) => glyph.top + rise)) * scale,
         bottom: y + Math.max(0, ...placed.map(({ glyph, y: rise }) => glyph.bottom + rise)) * scale,
     };
+};
+
+/**
+ * Where the ink of a run of text ends across the drawing, its anchor at x: the right edge of its
+ * last glyph's outline, rather than its advance, so a mark set after it sits the same distance
+ * from any last letter.
+ */
+export const inkEndOf = (text: string, x: number, setting: Setting): number => {
+    const { placed } = shape(text, setting);
+    const { left } = extentOf(text, x, setting);
+    const last = placed.at(-1);
+    return last === undefined ? left : left + ((last.x + last.glyph.right) * setting.size) / em;
 };
