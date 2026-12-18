@@ -1,6 +1,6 @@
 import { drawCards, drawPills } from './cards.ts';
 import { drawHeader } from './header.ts';
-import { drawRace } from './race.ts';
+import { drawProjects } from './projects.ts';
 import { drawStats } from './stats.ts';
 import type { Drawn } from './svg.ts';
 import { drawTimeline } from './timeline.ts';
@@ -30,9 +30,9 @@ export const drawImages = (resolver: unknown = readKit()): Image[] => {
             ['header', drawHeader(theme, palette)],
             ['stats', drawStats(theme, palette)],
             ['timeline', drawTimeline(theme, palette)],
-            ['race', drawRace(theme, palette)],
             ...drawCards(theme, palette),
             ...drawPills(theme, palette),
+            ...drawProjects(theme, palette, scheme),
         ];
         return drawn.map(([name, image]) => ({
             ...image,

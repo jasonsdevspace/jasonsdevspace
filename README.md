@@ -29,68 +29,9 @@ away from building.
 
 ## Projects
 
-Each project runs live in your browser, with links to how it works and to its code.
+Each card opens the project's page, with its live demo, its code and the decisions behind it.
 
-### inventory-reservations
-
-Keeps two customers from buying the last unit.\
-[Demo](https://jasonsdevspace.com/inventory-reservations/) · [How it
-works](https://jasonsdevspace.com/projects/inventory-reservations/) ·
-[Code](https://github.com/jasonsdevspace/inventory-reservations)
-
-<p><a href="https://jasonsdevspace.com/inventory-reservations/">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/race-dark.svg">
-<img alt="The race between buyer A and buyer B in four numbered steps, opening the inventory-reservations demo" src="assets/race-light.svg" width="400">
-</picture>
-</a></p>
-
-1. Buyer A and buyer B order the last unit at the same moment.
-2. The database locks the item for A, and B waits.
-3. A's order saves, 1 available becomes 0, and the lock is released.
-4. B then reads 0 available, and the order is refused.
-
-<table>
-<tbody>
-<tr>
-<td width="50%">
-<a href="https://jasonsdevspace.com/shelflens/"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/shelflens-dark.webp">
-<img alt="The ShelfLens demo, its store listing products beside filters by category and brand" src="assets/shelflens-light.webp" width="100%">
-</picture></a><br>
-<strong>ShelfLens</strong><br>
-Product search that forgives typos.<br>
-<a href="https://jasonsdevspace.com/shelflens/">Demo</a> · <a href="https://jasonsdevspace.com/projects/shelflens/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/shelflens">Code</a>
-</td>
-<td width="50%">
-<a href="https://design-kit.dev"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/design-kit-dark.webp">
-<img alt="design-kit.dev, the kit's home page with a light and a dark panel of its controls" src="assets/design-kit-light.webp" width="100%">
-</picture></a><br>
-<strong>design-kit</strong><br>
-A design system on npm, used by every project.<br>
-<a href="https://design-kit.dev">Site</a> · <a href="https://jasonsdevspace.com/projects/design-kit/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/design-kit">Code</a>
-</td>
-</tr>
-</tbody>
-<tbody>
-<tr>
-<td width="50%">
-<a href="https://gametabletally.com"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/gametabletally-dark.webp">
-<img alt="gametabletally.com, the app's home page with buttons to start or install it beside a photo of cards on a table" src="assets/gametabletally-light.webp" width="100%">
-</picture></a><br>
-<strong>Game Table Tally</strong><br>
-A card game scorekeeper that works offline.<br>
-<a href="https://gametabletally.com">App</a> · <a href="https://jasonsdevspace.com/projects/gametabletally/">How&nbsp;it&nbsp;works</a> · <a href="https://github.com/jasonsdevspace/gametabletally">Code</a>
-</td>
-<td width="50%">
-What each project solves and the decisions behind it.<br>
-<a href="https://jasonsdevspace.com/projects/">See all projects</a>
-</td>
-</tr>
-</tbody>
-</table>
+<p><a href="https://jasonsdevspace.com/projects/inventory-reservations/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-inventory-reservations-dark.svg"><img alt="inventory-reservations. The last unit sells exactly once. Postgres, TypeScript. Opens its page on jasonsdevspace.com, with the live demo and the code." src="assets/project-inventory-reservations-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/shelflens/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-shelflens-dark.svg"><img alt="ShelfLens. Product search that forgives typos. React, GraphQL. Opens its page on jasonsdevspace.com, with the live demo and the code." src="assets/project-shelflens-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/design-kit/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-design-kit-dark.svg"><img alt="design-kit. Design system on npm, AA tested. React, npm. Opens its page on jasonsdevspace.com, with the live site and the code." src="assets/project-design-kit-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/gametabletally/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-gametabletally-dark.svg"><img alt="Game Table Tally. Card game scores, works offline. React, PWA. Opens its page on jasonsdevspace.com, with the live app and the code." src="assets/project-gametabletally-light.svg" width="380"></picture></a></p>
 
 ## What I work with
 

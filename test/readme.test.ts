@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import { afterAll, describe, expect, it } from 'vitest';
 
+import { projectPage, projects, projectTitle } from '../draw/projects.ts';
 import {
     imagesFromOutside,
     imagesOverBudget,
@@ -16,7 +17,6 @@ import {
     picturesWithoutThemes,
     referenceImages,
     SCREENSHOT_BUDGET,
-    shadedRows,
 } from './readme.js';
 
 /*
@@ -34,7 +34,7 @@ const picture = (inner: string): string => `<picture>\n${inner}\n</picture>`;
 const dark = '<source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">';
 const light = '<img alt="The header" src="assets/header-light.svg" width="100%">';
 
-/** A card grid as the README writes one, each row in a body of its own. */
+/** A table, each row in a body of its own, for the checks that read inside a cell. */
 const grid = (first: string, second: string): string =>
     `<table>\n<tbody>\n${first}\n</tbody>\n<tbody>\n${second}\n</tbody>\n</table>`;
 const row = (cell: string): string => `<tr>\n<td width="50%">\n${cell}\n</td>\n</tr>`;
@@ -65,35 +65,68 @@ describe('README.md', () => {
         expect(referenceImages(readme)).toEqual([]);
     });
 
-    it('has the screenshots the byte budget holds', () => {
-        expect(localFilesNamed(readme)).toEqual(
-            expect.arrayContaining(
-                ['shelflens', 'design-kit', 'gametabletally'].flatMap((site) => [
-                    `assets/${site}-light.webp`,
-                    `assets/${site}-dark.webp`,
-                ])
-            )
-        );
+    it('has the project cards the byte budget holds, each carrying its screenshot', () => {
+        const cards = projects.flatMap(({ name }) => [
+            `assets/project-${name}-light.svg`,
+            `assets/project-${name}-dark.svg`,
+        ]);
+        expect(localFilesNamed(readme)).toEqual(expect.arrayContaining(cards));
+        for (const card of cards)
+            expect(readFileSync(join(root, card), 'utf8')).toMatch(
+                /<image\b[^>]*\shref="data:image\/webp;base64,/
+            );
     });
 
-    it('keeps every screenshot within its byte budget', () => {
+    it('keeps every image holding a screenshot within its byte budget', () => {
         expect(imagesOverBudget(readme, root, SCREENSHOT_BUDGET)).toEqual([]);
     });
 
-    it('sets the project cards in a table, with pictures in its cells the checks read', () => {
-        const tables = [...readme.matchAll(/<table>[\s\S]*?<\/table>/g)].map((match) => match[0]);
-        expect(tables).toHaveLength(1);
-        expect(picturesOf(tables[0] ?? '')).toHaveLength(3);
+    it('sets no table, so no card is read as a cell or shaded as a row', () => {
+        expect(readme).not.toMatch(/<table\b/i);
+    });
+});
+
+describe('the Projects section', () => {
+    const section = /## Projects\n([\s\S]*?)\n## /.exec(readme)?.[1] ?? '';
+    const linked = linkedPicturesOf(section);
+
+    it('says as text where each card goes', () => {
+        expect(section).toContain(
+            "Each card opens the project's page, with its live demo, its code and the decisions behind it."
+        );
     });
 
-    it('gives the card table no header row or header cells, so no card is read as a header', () => {
-        const table = /<table>[\s\S]*?<\/table>/.exec(readme)?.[0] ?? '';
-        expect(table).toContain('<tbody>');
-        expect(table).not.toMatch(/<thead\b|<th\b/i);
+    it('links each card to its project page, in both themes, with its title as alt text', () => {
+        expect(linked).toEqual(
+            projects.map((project) => ({
+                href: projectPage(project),
+                dark: `assets/project-${project.name}-dark.svg`,
+                light: `assets/project-${project.name}-light.svg`,
+                alt: projectTitle(project),
+                width: '380',
+            }))
+        );
+        expect(linked.map(({ href }) => href)).toEqual([
+            'https://jasonsdevspace.com/projects/inventory-reservations/',
+            'https://jasonsdevspace.com/projects/shelflens/',
+            'https://jasonsdevspace.com/projects/design-kit/',
+            'https://jasonsdevspace.com/projects/gametabletally/',
+        ]);
+        expect(picturesWithoutThemes(section)).toEqual([]);
+        expect(missingFiles(section, root)).toEqual([]);
     });
 
-    it('leaves every table row unshaded', () => {
-        expect(shadedRows(readme)).toEqual([]);
+    it('sets the four cards in one paragraph, each link on one line, a space between them', () => {
+        const paragraphs = [...section.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((match) => match[1]);
+        expect(paragraphs).toHaveLength(1);
+        const links = paragraphs[0]?.split(/(?<=<\/a>) (?=<a )/) ?? [];
+        expect(links).toHaveLength(projects.length);
+        for (const link of links) expect(link).toMatch(/^<a [^\n]*<\/a>$/);
+    });
+
+    it('carries no other picture, heading or list', () => {
+        expect(picturesOf(section)).toHaveLength(projects.length);
+        expect(section).not.toMatch(/^#{3,} |^\d+\. |^[-*] /m);
     });
 });
 
@@ -309,42 +342,6 @@ describe('the file check', () => {
     });
 });
 
-describe('the shaded row check', () => {
-    it('passes a grid with each row in a body of its own', () => {
-        expect(shadedRows(grid(row('A'), row('B')))).toEqual([]);
-    });
-
-    it('passes a grid with one row in its head and one in its body', () => {
-        const headed = `<table>\n<thead>\n${row('A')}\n</thead>\n<tbody>\n${row('B')}\n</tbody>\n</table>`;
-        expect(shadedRows(headed)).toEqual([]);
-    });
-
-    it('passes a body row in a second body of its own', () => {
-        const second = `${grid(row('A'), row('B')).replace('</table>', '')}<tbody>\n${row('C')}\n</tbody>\n</table>`;
-        expect(shadedRows(second)).toEqual([]);
-    });
-
-    it.each([
-        ['two rows in its second body', grid(row('A'), `${row('B')}\n${row('C')}`)],
-        ['two rows in its first body', grid(`${row('A')}\n${row('B')}`, row('C'))],
-        [
-            'two rows in its head',
-            `<table>\n<thead>\n${row('A')}\n${row('B')}\n</thead>\n<tbody>\n${row('C')}\n</tbody>\n</table>`,
-        ],
-        ['two rows with no head or body', `<table>\n${row('A')}\n${row('B')}\n</table>`],
-    ])('fails a table with %s', (_, table) => {
-        expect(shadedRows(table)).toEqual([
-            'a table row GitHub shades, an even row of its head or body, so give it its own <tbody>',
-        ]);
-    });
-
-    it('passes over a table shown as code', () => {
-        expect(
-            shadedRows(`\`\`\`html\n<table>\n${row('A')}\n${row('B')}\n</table>\n\`\`\``)
-        ).toEqual([]);
-    });
-});
-
 describe('the outside image check', () => {
     it('passes images from the repository', () => {
         expect(imagesFromOutside(picture(`${dark}\n${light}`))).toEqual([]);
@@ -374,10 +371,23 @@ describe('the byte budget check', () => {
     file('over.webp', budget + 1);
     file('over.png', budget + 1);
     file('drawing.svg', budget + 1);
+    const card = (name: string, bytes: number) => {
+        const head = '<svg><image href="data:image/webp;base64,';
+        const tail = '"/></svg>';
+        writeFileSync(
+            join(folder, 'assets', name),
+            `${head}${'A'.repeat(bytes - head.length - tail.length)}${tail}`
+        );
+    };
+    card('card-at.svg', budget);
+    card('card-over.svg', budget + 1);
     afterAll(() => rmSync(folder, { recursive: true, force: true }));
 
-    it('passes a screenshot at its budget', () => {
+    it('passes a screenshot and a drawing that carries one at the budget', () => {
         expect(imagesOverBudget('<img alt="A" src="assets/at.webp">', folder, budget)).toEqual([]);
+        expect(imagesOverBudget('<img alt="A" src="assets/card-at.svg">', folder, budget)).toEqual(
+            []
+        );
     });
 
     it.each([
@@ -388,13 +398,23 @@ describe('the byte budget check', () => {
             'assets/over.webp',
         ],
         ['a Markdown image', '![A](/assets/over.png)', 'assets/over.png'],
+        [
+            'a drawing that carries a screenshot',
+            '<img alt="A" src="assets/card-over.svg">',
+            'assets/card-over.svg',
+        ],
+        [
+            'the dark source of a drawing that carries a screenshot',
+            '<source media="(prefers-color-scheme: dark)" srcset="assets/card-over.svg">',
+            'assets/card-over.svg',
+        ],
     ])('fails %s over its budget', (_, text, path) => {
         expect(imagesOverBudget(text, folder, budget)).toEqual([
             `over the budget of ${budget} bytes: ${path} is ${budget + 1} bytes`,
         ]);
     });
 
-    it('passes over drawings, missing files and images from outside', () => {
+    it('passes over drawings without a screenshot, missing files and images from outside', () => {
         const text = [
             '<img alt="A" src="assets/drawing.svg">',
             '<img alt="B" src="assets/gone.webp">',

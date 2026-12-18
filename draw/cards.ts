@@ -15,7 +15,7 @@ import type { Palette, Theme } from './tokens.ts';
 export const cardWidth = 380;
 
 /** The clear space drawn right of and under each card, the gap to the next one. */
-const gap = 12;
+export const cardGap = 12;
 
 /** The space inside a card's outline. */
 const padding = 20;
@@ -70,8 +70,23 @@ export const cardTitle = ({ label, text, link }: Card): string => {
 /** The arrow after a card's link line, in sizes of the link's text. */
 const arrow = { gap: 0.4, length: 0.68, head: 0.26, rise: 0.34, stroke: 0.1 };
 
+/** The arrow drawn after a line of text set from x on a baseline, sized to the text. */
+export const arrowAfter = (
+    text: string,
+    { x, baseline }: { readonly x: number; readonly baseline: number },
+    setting: Setting,
+    color: string
+): string => {
+    const size = setting.size;
+    const start = inkEndOf(text, x, setting) + arrow.gap * size;
+    const end = start + arrow.length * size;
+    const middle = baseline - arrow.rise * size;
+    const head = arrow.head * size;
+    return `<path d="M${n(start)} ${n(middle)}H${n(end)}M${n(end - head)} ${n(middle - head)}L${n(end)} ${n(middle)}L${n(end - head)} ${n(middle + head)}" fill="none" stroke="${color}" stroke-width="${n(arrow.stroke * size)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+};
+
 /** A paragraph broken into lines that fit a width. */
-const wrap = (text: string, room: number, setting: Setting): string[] => {
+export const wrap = (text: string, room: number, setting: Setting): string[] => {
     const lines: string[] = [];
     let line = '';
     for (const word of text.split(' ')) {
@@ -97,12 +112,12 @@ export const drawCards = (theme: Theme, palette: Palette): [string, Drawn][] => 
     };
     const body: Setting = { face: 'sans', size: 18, weight: theme.weight.normal };
     const linkSetting: Setting = { face: 'sans', size: 18, weight: theme.weight.medium };
-    const room = cardWidth - gap - 2 * padding;
+    const room = cardWidth - cardGap - 2 * padding;
     const lineCount = Math.max(...cards.map((card) => wrap(card.text, room, body).length));
     const labelBaseline = padding + labelRise;
     const linkBaseline = labelBaseline + afterLabel + lineStep * (lineCount + 1) + beforeLink;
     const boxHeight = linkBaseline + linkDrop + padding;
-    const height = boxHeight + gap;
+    const height = boxHeight + cardGap;
     return cards.map((card) => {
         const writer = new Writer();
         const x = padding;
@@ -127,15 +142,10 @@ export const drawCards = (theme: Theme, palette: Palette): [string, Drawn][] => 
                 layout: 'only',
             })
         );
-        const size = linkSetting.size;
-        const start = inkEndOf(card.link, x, linkSetting) + arrow.gap * size;
-        const end = start + arrow.length * size;
-        const middle = linkBaseline - arrow.rise * size;
-        const head = arrow.head * size;
         parts.push(
-            `<path d="M${n(start)} ${n(middle)}H${n(end)}M${n(end - head)} ${n(middle - head)}L${n(end)} ${n(middle)}L${n(end - head)} ${n(middle + head)}" fill="none" stroke="${palette.accent}" stroke-width="${n(arrow.stroke * size)}" stroke-linecap="round" stroke-linejoin="round"/>`
+            arrowAfter(card.link, { x, baseline: linkBaseline }, linkSetting, palette.accent)
         );
-        const outline = `<rect x="0.5" y="0.5" width="${cardWidth - gap - 1}" height="${boxHeight - 1}" rx="${theme.radiusLarge}" fill="none" stroke="${palette.line}"/>`;
+        const outline = `<rect x="0.5" y="0.5" width="${cardWidth - cardGap - 1}" height="${boxHeight - 1}" rx="${theme.radiusLarge}" fill="none" stroke="${palette.line}"/>`;
         const title = cardTitle(card);
         return [
             card.name,
