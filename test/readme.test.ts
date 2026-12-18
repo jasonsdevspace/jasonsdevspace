@@ -107,10 +107,10 @@ describe('the Projects section', () => {
             }))
         );
         expect(linked.map(({ href }) => href)).toEqual([
-            'https://jasonsdevspace.com/projects/inventory-reservations/',
-            'https://jasonsdevspace.com/projects/shelflens/',
             'https://jasonsdevspace.com/projects/design-kit/',
             'https://jasonsdevspace.com/projects/gametabletally/',
+            'https://jasonsdevspace.com/projects/shelflens/',
+            'https://jasonsdevspace.com/projects/inventory-reservations/',
         ]);
         expect(picturesWithoutThemes(section)).toEqual([]);
         expect(missingFiles(section, root)).toEqual([]);

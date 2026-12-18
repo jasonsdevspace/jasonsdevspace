@@ -483,7 +483,9 @@ describe('the project cards', () => {
                 / Opens its page on jasonsdevspace\.com, with the live (?:demo|site|app) and the code\.$/
             );
         }
-        expect(projectTitle(projects[0]!)).toBe(
+        expect(
+            projectTitle(projects.find((project) => project.name === 'inventory-reservations')!)
+        ).toBe(
             'inventory-reservations. The last unit sells exactly once. Node.js, PostgreSQL. Opens its page on jasonsdevspace.com, with the live demo and the code.'
         );
     });

@@ -53,20 +53,6 @@ interface Project {
 
 export const projects: readonly Project[] = [
     {
-        name: 'inventory-reservations',
-        title: 'inventory-reservations',
-        line: 'The last unit sells exactly once.',
-        tags: ['Node.js', 'PostgreSQL'],
-        live: 'live demo',
-    },
-    {
-        name: 'shelflens',
-        title: 'ShelfLens',
-        line: 'Product search that forgives typos.',
-        tags: ['React', 'GraphQL'],
-        live: 'live demo',
-    },
-    {
         name: 'design-kit',
         title: 'design-kit',
         line: 'Design system on npm, AA tested.',
@@ -79,6 +65,20 @@ export const projects: readonly Project[] = [
         line: 'Card game scores, works offline.',
         tags: ['React', 'Vite'],
         live: 'live app',
+    },
+    {
+        name: 'shelflens',
+        title: 'ShelfLens',
+        line: 'Product search that forgives typos.',
+        tags: ['React', 'GraphQL'],
+        live: 'live demo',
+    },
+    {
+        name: 'inventory-reservations',
+        title: 'inventory-reservations',
+        line: 'The last unit sells exactly once.',
+        tags: ['Node.js', 'PostgreSQL'],
+        live: 'live demo',
     },
 ];
 
