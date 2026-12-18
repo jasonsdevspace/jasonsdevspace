@@ -10,7 +10,7 @@
 
 ## How I can help your team
 
-<p><a href="https://jasonsdevspace.com/how-i-work/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-lead-dark.svg"><img alt="Engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead." src="assets/card-lead-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-build-dark.svg"><img alt="Staff software engineer: full stack, front end to database to cloud. Most recently TypeScript, PostgreSQL and AWS. Opens Projects and decisions." src="assets/card-build-light.svg" width="380"></picture></a></p>
+<p><a href="https://jasonsdevspace.com/how-i-work/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-lead-dark.svg"><img alt="Engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead." src="assets/card-lead-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-build-dark.svg"><img alt="Staff software engineer: full stack, frontend to database to cloud. Most recently TypeScript, PostgreSQL and AWS. Opens Projects and decisions." src="assets/card-build-light.svg" width="380"></picture></a></p>
 
 **Think I'd be a good addition to your team?** Email
 [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com).
@@ -51,8 +51,8 @@ review workflow.
 
 - **Leadership:** `hiring` `mentoring` `performance reviews` `roadmapping` `decision records` `code review` `on-call` `incident response`
 - **Languages:** `TypeScript` `JavaScript` `SQL` `Python`
-- **Front end:** `React` `React Native` `Next.js` `Vite` `Tailwind CSS` `progressive web apps (PWAs)` `design systems` `accessibility`
-- **Back end and data:** `Node.js` `Fastify` `Express` `GraphQL` `REST APIs` `PostgreSQL`
+- **Frontend:** `React` `React Native` `Next.js` `Vite` `Tailwind CSS` `progressive web apps (PWAs)` `design systems` `accessibility`
+- **Backend and data:** `Node.js` `Fastify` `Express` `GraphQL` `REST APIs` `PostgreSQL`
 - **Cloud and delivery:** `AWS` `Lambda` `Docker` `CI/CD` `GitHub Actions` `feature flags` `LaunchDarkly` `blue/green deploys` `preview environments`
 - **Observability:** `Datadog` `CloudWatch` `New Relic`
 - **Testing:** `Vitest` `Jest` `Playwright` `Testing Library` `axe` `Lighthouse`
