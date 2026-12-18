@@ -20,7 +20,7 @@ import { writeFileSync } from 'node:fs';
 
 import { type Browser, chromium } from 'playwright';
 
-/** A button a site's picture presses first, by its name, once or until it can be pressed no more. */
+/** A button pressed before a picture is taken, by its name, once or until it is disabled. */
 interface Press {
     readonly button: string;
     readonly untilDisabled?: boolean;

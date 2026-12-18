@@ -408,24 +408,63 @@ describe('the project cards', () => {
         }
     });
 
-    it('sets the name in the foreground at 20, the line in muted at 18, and each tag in muted in an outline', () => {
+    it('sets the name in the foreground at 20, the line in muted at 18, and each tag in the foreground at 18', () => {
         for (const image of projectImages) {
             const palette = theme[image.scheme];
             const project = projects.find((each) => `project-${each.name}` === image.name)!;
             expect(image.labels.map(({ text, size, color }) => ({ text, size, color }))).toEqual([
                 { text: project.title, size: 20, color: palette.fg },
                 { text: project.line, size: 18, color: palette.muted },
-                ...project.tags.map((text) => ({ text, size: 18, color: palette.muted })),
+                ...project.tags.map((text) => ({ text, size: 18, color: palette.fg })),
             ]);
+        }
+    });
+
+    it("reads the kit's plain chip from its tokens, in the face the portfolio sets chips in", () => {
+        expect(theme.pill).toEqual({
+            face: 'mono',
+            textSize: 13.6,
+            leading: 1.2,
+            paddingInline: 12,
+            paddingBlock: 4,
+            gap: 8,
+            radius: 22,
+            border: 1,
+        });
+    });
+
+    it("draws each tag in the kit's chip, scaled to its text, outlined in the line color", () => {
+        const scale = 18 / theme.pill.textSize;
+        const height = 18 * theme.pill.leading + 2 * (theme.pill.paddingBlock * scale + 1);
+        for (const image of projectImages) {
+            const palette = theme[image.scheme];
+            const project = projects.find((each) => `project-${each.name}` === image.name)!;
             const chips = [
                 ...image.svg.matchAll(
                     new RegExp(
-                        `<rect x="[\\d.]+" y="[\\d.]+" width="\\d+" height="27" rx="13\\.5" fill="none" stroke="${palette.line}"/>`,
+                        `<rect x="([\\d.]+)" y="[\\d.]+" width="([\\d.]+)" height="([\\d.]+)" rx="([\\d.]+)" fill="none" stroke="${palette.line}"/>`,
                         'g'
                     )
                 ),
-            ];
+            ]
+                .map((match) => match.slice(1).map(Number))
+                .filter(([, , chipHeight]) => Math.abs(chipHeight! - (height - 1)) < 0.1);
             expect(chips).toHaveLength(project.tags.length);
+            const tags = image.labels.slice(2);
+            chips.forEach(([x, width, chipHeight, radius], index) => {
+                // The text starts past the border and the kit's inline space, scaled.
+                expect(tags[index]!.left - (x! - 0.5)).toBeCloseTo(
+                    1 + theme.pill.paddingInline * scale,
+                    0
+                );
+                // A chip wider than it is tall is a pill, its corner half its height.
+                expect(radius).toBeCloseTo(chipHeight! / 2, 0);
+                const next = chips[index + 1];
+                if (next)
+                    expect(next[0]! - (x! + width! + 1)).toBeCloseTo(theme.pill.gap * scale, 0);
+            });
+            const last = chips.at(-1)!;
+            expect(last[0]! + last[1]!).toBeLessThanOrEqual(image.width - 12 - 16);
         }
     });
 
@@ -445,7 +484,7 @@ describe('the project cards', () => {
             );
         }
         expect(projectTitle(projects[0]!)).toBe(
-            'inventory-reservations. The last unit sells exactly once. Postgres, TypeScript. Opens its page on jasonsdevspace.com, with the live demo and the code.'
+            'inventory-reservations. The last unit sells exactly once. Node.js, PostgreSQL. Opens its page on jasonsdevspace.com, with the live demo and the code.'
         );
     });
 

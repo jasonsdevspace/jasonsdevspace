@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 import { toHex } from './color.ts';
-import { portfolioOverrides } from './portfolio-theme.ts';
+import type { Face } from './fonts.ts';
+import { portfolioOverrides, portfolioPillFace } from './portfolio-theme.ts';
 
 /*
  * The values every drawing is made from: the design kit's tokens, read from the pinned release's
@@ -22,7 +23,30 @@ export type Scheme = 'light' | 'dark';
 /** One theme's colors, each as a hex. */
 export type Palette = Readonly<Record<Role, string>>;
 
-/** What a drawing reads: a palette for each theme and the kit's weights and small corner. */
+/**
+ * The kit's plain chip, `.dk-pill` on an element that is not a link, its sizes in pixels at a root
+ * size of 16, read from the tokens its rule names.
+ */
+export interface Pill {
+    /** The face the portfolio sets chips in. */
+    readonly face: Face;
+    /** --dk-text-caption, the chip's text size. */
+    readonly textSize: number;
+    /** --dk-leading-tight, the chip's line height over its text size. */
+    readonly leading: number;
+    /** --dk-space-3, the space beside the text. */
+    readonly paddingInline: number;
+    /** --dk-space-1, the space above and below the line. */
+    readonly paddingBlock: number;
+    /** --dk-space-2, the space between two chips in a row. */
+    readonly gap: number;
+    /** min(--dk-radius-pill, --dk-target / 2), the corner. */
+    readonly radius: number;
+    /** The rule's 1px border, written in the rule rather than a token. */
+    readonly border: number;
+}
+
+/** What a drawing reads: a palette for each theme and the kit's weights, corners and chip. */
 export interface Theme {
     readonly light: Palette;
     readonly dark: Palette;
@@ -31,6 +55,7 @@ export interface Theme {
     readonly radius: number;
     /** The kit's large corner, for a card, in pixels at a root size of 16. */
     readonly radiusLarge: number;
+    readonly pill: Pill;
 }
 
 /** A token's group in the resolver: names to tokens, each with a type and a value. */
@@ -95,5 +120,15 @@ export const themeFrom = (resolver: unknown): Theme => {
         },
         radius: numberOf(base, 'radius-small'),
         radiusLarge: numberOf(base, 'radius-large'),
+        pill: {
+            face: portfolioPillFace,
+            textSize: numberOf(base, 'text-caption'),
+            leading: numberOf(base, 'leading-tight'),
+            paddingInline: numberOf(base, 'space-3'),
+            paddingBlock: numberOf(base, 'space-1'),
+            gap: numberOf(base, 'space-2'),
+            radius: Math.min(numberOf(base, 'radius-pill'), numberOf(base, 'target') / 2),
+            border: 1,
+        },
     };
 };

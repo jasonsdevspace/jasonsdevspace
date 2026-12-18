@@ -1,3 +1,4 @@
+import type { Face } from './fonts.ts';
 import type { Role, Scheme } from './tokens.ts';
 
 /*
@@ -17,3 +18,9 @@ export const portfolioOverrides: Readonly<
     accent: { light: 'oklch(45% 0.17 145)', dark: 'oklch(82% 0.2 145)' },
     'on-accent': { light: 'oklch(99% 0 0)', dark: 'oklch(14% 0 0)' },
 };
+
+/**
+ * The face the site sets the kit's chips in, as its `--dk-pill-font: var(--dk-font-mono)` names it.
+ * Without it the kit's chip takes the face around it.
+ */
+export const portfolioPillFace: Face = 'mono';

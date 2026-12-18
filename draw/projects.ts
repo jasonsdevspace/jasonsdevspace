@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 import { arrowAfter, cardGap, cardWidth, wrap } from './cards.ts';
-import { extentOf, type Setting } from './fonts.ts';
+import { lineMetricsOf, type Setting, shape } from './fonts.ts';
 import { baseStyle, type Drawn, frame, n, Writer } from './svg.ts';
 import type { Palette, Scheme, Theme } from './tokens.ts';
 
@@ -34,15 +34,13 @@ const lineStep = 27;
 /** The space from the last line's baseline to the top of the tag chips. */
 const afterLine = 18;
 
-/** A tag chip's height, and its text's baseline from the chip's top. */
-const chipHeight = 28;
-const chipBaseline = 20;
+/**
+ * A tag's text size, the line's 18 rather than the kit's caption, which would fall under 14 pixels
+ * in a 308 pixel phone column. The chip around it keeps the kit's proportions to its text.
+ */
+const tagSize = 18;
 
-/** The space beside a tag's text inside its chip, and between two chips. */
-const chipPadding = 10;
-const chipGap = 8;
-
-/** A project card: its screenshot's name, the name it shows, its line, its tags and what it opens. */
+/** A project card: its slug, the name it shows, its line, its tags and what it opens. */
 interface Project {
     /** The project's slug, which names its screenshots and its page on jasonsdevspace.com. */
     readonly name: string;
@@ -58,7 +56,7 @@ export const projects: readonly Project[] = [
         name: 'inventory-reservations',
         title: 'inventory-reservations',
         line: 'The last unit sells exactly once.',
-        tags: ['Postgres', 'TypeScript'],
+        tags: ['Node.js', 'PostgreSQL'],
         live: 'live demo',
     },
     {
@@ -72,14 +70,14 @@ export const projects: readonly Project[] = [
         name: 'design-kit',
         title: 'design-kit',
         line: 'Design system on npm, AA tested.',
-        tags: ['React', 'npm'],
+        tags: ['React', 'Vitest'],
         live: 'live site',
     },
     {
         name: 'gametabletally',
         title: 'Game Table Tally',
         line: 'Card game scores, works offline.',
-        tags: ['React', 'PWA'],
+        tags: ['React', 'Vite'],
         live: 'live app',
     },
 ];
@@ -92,15 +90,42 @@ export const projectPage = ({ name }: Project): string =>
 export const projectTitle = ({ title, line, tags, live }: Project): string =>
     `${title}. ${line} ${tags.join(', ')}. Opens its page on jasonsdevspace.com, with the ${live} and the code.`;
 
+/**
+ * The kit's chip around text set at another size, each space scaled by the text's size over the
+ * kit's caption, so it keeps the kit's proportions. The border stays one unit, a hairline at any
+ * size. The text sits in its line box as CSS centers it, by the face's ascent and descent, and the
+ * corner is held to half the height, as CSS holds a radius larger than the box.
+ */
+export const chipOf = (pill: Theme['pill'], setting: Setting) => {
+    const scale = setting.size / pill.textSize;
+    const lineBox = setting.size * pill.leading;
+    const paddingBlock = pill.paddingBlock * scale;
+    const height = lineBox + 2 * (paddingBlock + pill.border);
+    const { ascent, descent } = lineMetricsOf(setting.face, setting.weight);
+    const halfLeading = (lineBox - (ascent + descent) * setting.size) / 2;
+    return {
+        border: pill.border,
+        paddingInline: pill.paddingInline * scale,
+        paddingBlock,
+        gap: pill.gap * scale,
+        height,
+        radius: Math.min(pill.radius * scale, height / 2),
+        baseline: pill.border + paddingBlock + halfLeading + ascent * setting.size,
+    };
+};
+
 /** The four cards, each the same height, so every row lines up. */
 export const drawProjects = (theme: Theme, palette: Palette, scheme: Scheme): [string, Drawn][] => {
     const nameSetting: Setting = { face: 'sans', size: 20, weight: theme.weight.strong };
-    // The line and the tags share one setting, 14.6 pixels in a 308 pixel phone column.
+    // The line is 14.6 pixels in a 308 pixel phone column.
     const body: Setting = { face: 'sans', size: 18, weight: theme.weight.normal };
+    const tag: Setting = { face: theme.pill.face, size: tagSize, weight: theme.weight.normal };
+    const chip = chipOf(theme.pill, tag);
     const lineCount = Math.max(...projects.map((each) => wrap(each.line, shotWidth, body).length));
     const nameBaseline = padding + shotHeight + afterShot + nameRise;
     const chipTop = nameBaseline + lineStep * lineCount + afterLine;
-    const boxHeight = chipTop + chipHeight + padding;
+    // Rounded up to a whole unit, so the outline lands on whole pixels and the gap stays whole.
+    const boxHeight = Math.ceil(chipTop + chip.height + padding);
     const height = boxHeight + cardGap;
     return projects.map((project) => {
         const writer = new Writer();
@@ -134,34 +159,31 @@ export const drawProjects = (theme: Theme, palette: Palette, scheme: Scheme): [s
         ];
         let x = padding;
         for (const text of project.tags) {
-            const { left, right } = extentOf(text, 0, body);
-            const width = Math.ceil(right - left) + 2 * chipPadding;
+            const width = shape(text, tag).width + 2 * (chip.paddingInline + chip.border);
+            const inset = chip.border / 2;
             parts.push(
-                // Outlined rather than filled, so a tag reads as a label and not a button. The outline sits
-                // half a unit in, so its line falls on whole pixels.
-                `<rect x="${n(x + 0.5)}" y="${n(chipTop + 0.5)}" width="${width - 1}" height="${chipHeight - 1}" rx="${(chipHeight - 1) / 2}" fill="none" stroke="${palette.line}"/>`,
-                writer.text(text, x + chipPadding, chipTop + chipBaseline, {
-                    ...body,
-                    color: palette.muted,
+                `<rect x="${n(x + inset)}" y="${n(chipTop + inset)}" width="${n(width - chip.border)}" height="${n(chip.height - chip.border)}" rx="${n(chip.radius - inset)}" fill="none" stroke="${palette.line}"/>`,
+                writer.text(text, x + chip.border + chip.paddingInline, chipTop + chip.baseline, {
+                    ...tag,
+                    color: palette.fg,
                     layout: 'only',
                 })
             );
-            x += width + chipGap;
+            x += width + chip.gap;
         }
         const outline = `<rect x="0.5" y="0.5" width="${cardWidth - cardGap - 1}" height="${n(boxHeight - 1)}" rx="${theme.radiusLarge}" fill="none" stroke="${palette.line}"/>`;
         const title = projectTitle(project);
-        const drawnHeight = Math.ceil(height);
         return [
             `project-${project.name}`,
             {
                 title,
-                svg: frame({ width: cardWidth, height: drawnHeight }, title, baseStyle, [
+                svg: frame({ width: cardWidth, height }, title, baseStyle, [
                     writer.defs(),
                     outline,
                     ...parts,
                 ]),
                 width: cardWidth,
-                height: drawnHeight,
+                height,
                 labels: writer.labels,
             },
         ];
