@@ -3,8 +3,9 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
+import { cards, cardTitle, pills } from '../draw/cards.ts';
 import { contrast, over } from '../draw/color.ts';
-import { reachOf, shape } from '../draw/fonts.ts';
+import { inkEndOf, reachOf, shape } from '../draw/fonts.ts';
 import { drawImages, type Image } from '../draw/images.ts';
 import { infinity } from '../draw/stats.ts';
 import { readKit, themeFrom } from '../draw/tokens.ts';
@@ -59,9 +60,18 @@ const byFile = (file: string): Image => {
 };
 
 describe('the committed drawings', () => {
-    it('draws the header, stats, timeline and race in light and dark', () => {
+    it('draws the header, stats, timeline, race, help cards and pills in light and dark', () => {
         expect(images.map((image) => image.file).sort()).toEqual(
-            ['header', 'race', 'stats', 'timeline']
+            [
+                'header',
+                'race',
+                'stats',
+                'timeline',
+                'card-lead',
+                'card-build',
+                'pill-site',
+                'pill-career',
+            ]
                 .flatMap((name) => [`assets/${name}-dark.svg`, `assets/${name}-light.svg`])
                 .sort()
         );
@@ -218,12 +228,104 @@ describe('the timeline', () => {
 describe('the README', () => {
     it('shows the timeline right under the stats band, after its heading and line', () => {
         expect(readme).toMatch(
-            /srcset="assets\/stats-dark\.svg">\n<img [^\n]*>\n<\/picture><\/p>\n\n## From engineer to manager, still in the code\n\n[^\n<]+\n\n<p><picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
+            /srcset="assets\/stats-dark\.svg">\n<img [^\n]*>\n<\/picture><\/p>\n\n## From engineer to manager, still in the code\n\n(?:[^\n<]+\n)+\n<p><picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
         );
     });
 
     it('describes the timeline in one sentence under 150 characters', () => {
         expect(altProblems(altFor(readme, 'assets/timeline-light.svg'))).toEqual([]);
+    });
+});
+
+describe('the help cards and pills', () => {
+    const helpImages = images.filter((image) => /^(?:card|pill)-/.test(image.name));
+
+    it('draws both cards at one size, so they line up side by side', () => {
+        const sizes = images
+            .filter((image) => image.name.startsWith('card-'))
+            .map((image) => `${image.width} ${image.height}`);
+        expect(sizes).toHaveLength(4);
+        expect(new Set(sizes).size).toBe(1);
+    });
+
+    it('gives each card a title that holds every word drawn on it, in sentence case', () => {
+        for (const card of cards) {
+            const title = cardTitle(card);
+            expect(title).not.toContain(card.label);
+            const words = [card.label, card.text, card.link].join(' ').toLowerCase().split(/\s+/);
+            for (const word of words) expect(title.toLowerCase()).toContain(word);
+        }
+        expect(cardTitle(cards[0]!)).toBe(
+            'As an engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead.'
+        );
+    });
+
+    it('gives each pill a title that holds its text and where it goes', () => {
+        for (const pill of pills) expect(pill.title.startsWith(`${pill.text}. Opens `)).toBe(true);
+    });
+
+    it.each(helpImages.map((image) => [image.file, image] as const))(
+        'keeps every label inside the outline of %s with room on each side',
+        (_, image) => {
+            const rect = /<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/.exec(
+                image.svg
+            );
+            const [x, y, width, height] = (rect?.slice(1) ?? []).map(Number) as [
+                number,
+                number,
+                number,
+                number,
+            ];
+            expect(image.labels.length).toBeGreaterThan(0);
+            for (const label of image.labels) {
+                expect(label.left).toBeGreaterThanOrEqual(x + 12);
+                expect(label.right).toBeLessThanOrEqual(x + width - 12);
+                expect(label.top).toBeGreaterThanOrEqual(y + 8);
+                expect(label.bottom).toBeLessThanOrEqual(y + height - 8);
+            }
+        }
+    );
+
+    it("rounds each card at the kit's small corner and leaves a clear margin for the gap", () => {
+        for (const image of images.filter((each) => each.name.startsWith('card-'))) {
+            expect(image.svg).toContain(`rx="${theme.radius}"`);
+            expect(image.svg).toMatch(/<rect x="6\.5" y="6\.5"/);
+        }
+    });
+
+    it.each(helpImages.map((image) => [image.file, image] as const))(
+        'draws the glyphs of %s at exactly the sizes its labels record',
+        (_, image) => {
+            const scales = [...image.svg.matchAll(/scale\(([\d.]+)\)/g)].map((match) =>
+                Number(match[1])
+            );
+            expect(scales).toHaveLength(image.labels.length);
+            expect(scales).toEqual(image.labels.map((label) => label.size / 100));
+        }
+    );
+
+    it('sets each arrow the same distance after the last letter of its link', () => {
+        const gaps = images
+            .filter((image) => image.name.startsWith('card-'))
+            .map((image) => {
+                const link = image.labels.at(-1)!;
+                const start = Number(/<path d="M([\d.]+) /.exec(image.svg)?.[1]);
+                const setting = {
+                    face: 'sans',
+                    size: link.size,
+                    weight: theme.weight.medium,
+                } as const;
+                return Math.round((start - inkEndOf(link.text, link.left, setting)) * 10) / 10;
+            });
+        expect(gaps[0]).toBeGreaterThan(4);
+        for (const gap of gaps) expect(gap).toBeCloseTo(gaps[0]!, 0);
+    });
+
+    it('is shown in the README at the width it is drawn at', () => {
+        for (const image of helpImages.filter((each) => each.scheme === 'light'))
+            expect(readme).toMatch(
+                new RegExp(`src="assets/${image.name}-light\\.svg" width="${image.width}"`)
+            );
     });
 });
 

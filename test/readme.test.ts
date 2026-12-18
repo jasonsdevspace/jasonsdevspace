@@ -9,6 +9,7 @@ import {
     imagesFromOutside,
     imagesOverBudget,
     imagesWithoutAlt,
+    linkedPicturesOf,
     localFilesNamed,
     missingFiles,
     picturesOf,
@@ -93,6 +94,69 @@ describe('README.md', () => {
 
     it('leaves every table row unshaded', () => {
         expect(shadedRows(readme)).toEqual([]);
+    });
+});
+
+describe('the help section', () => {
+    const section = /## How I can help your team\n([\s\S]*?)\n## /.exec(readme)?.[1] ?? '';
+    const linked = linkedPicturesOf(section);
+
+    it('links each drawn card and pill to its page, in both themes, with alt text', () => {
+        expect(linked.map(({ href, dark, light }) => ({ href, dark, light }))).toEqual(
+            [
+                ['card-lead', 'https://jasonsdevspace.com/how-i-work/'],
+                ['card-build', 'https://jasonsdevspace.com/projects/'],
+                ['pill-site', 'https://jasonsdevspace.com/'],
+                ['pill-career', 'https://jasonsdevspace.com/career/'],
+            ].map(([name, href]) => ({
+                href,
+                dark: `assets/${name}-dark.svg`,
+                light: `assets/${name}-light.svg`,
+            }))
+        );
+        for (const picture of linked) expect(picture.alt).toMatch(/\. Opens .+\.$/);
+        expect(missingFiles(section, root)).toEqual([]);
+    });
+
+    it('sets the two cards in one paragraph, side by side, each link on one line', () => {
+        const cards = /<p>(<a [^\n]*card-lead[^\n]*)<\/p>/.exec(section)?.[1] ?? '';
+        expect(cards).toContain('assets/card-build-light.svg');
+        expect(cards).toMatch(/<\/a> <a /);
+    });
+
+    it('keeps the call to action as text, with the email as a link, outside any quote', () => {
+        expect(section).toContain(
+            "**Think I'd be a good addition to your team?** Email\n[jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com)."
+        );
+        expect(section).not.toMatch(/^>/m);
+    });
+
+    it('carries the years under the timeline heading as text', () => {
+        expect(readme.replace(/\s+/g, ' ')).toContain(
+            "## From engineer to manager, still in the code I've built software for more than 20 years, more than 10 of them as a tech lead, without stepping away from building."
+        );
+    });
+});
+
+describe('the linked picture check', () => {
+    it('reads a picture that is the whole of a link, on one line or across lines', () => {
+        const inner = picture(`${dark}\n${light}`);
+        expect(linkedPicturesOf(`<p><a href="https://example.com/">\n${inner}\n</a></p>`)).toEqual([
+            {
+                href: 'https://example.com/',
+                dark: 'assets/header-dark.svg',
+                light: 'assets/header-light.svg',
+                alt: 'The header',
+                width: '100%',
+            },
+        ]);
+    });
+
+    it('passes over a picture outside a link, or a link that holds more than it', () => {
+        const inner = picture(`${dark}\n${light}`);
+        expect(linkedPicturesOf(inner)).toEqual([]);
+        expect(linkedPicturesOf(`<a href="https://example.com/">More ${inner}</a>`)).toEqual([]);
+        expect(linkedPicturesOf(`\`<a href="x">${inner}</a>\``)).toEqual([]);
     });
 });
 

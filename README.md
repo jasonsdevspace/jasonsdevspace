@@ -10,7 +10,8 @@
 
 ## From engineer to manager, still in the code
 
-I've led and managed teams without stepping away from building.
+I've built software for more than 20 years, more than 10 of them as a tech lead, without stepping
+away from building.
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
@@ -19,27 +20,13 @@ I've led and managed teams without stepping away from building.
 
 ## How I can help your team
 
-### Leading a team
+<p><a href="https://jasonsdevspace.com/how-i-work/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-lead-dark.svg"><img alt="As an engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead." src="assets/card-lead-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-build-dark.svg"><img alt="As a staff software engineer: full stack, front end to database to cloud. Most recently TypeScript, PostgreSQL and AWS. Opens Projects and decisions." src="assets/card-build-light.svg" width="380"></picture></a></p>
 
-I've built software for more than 20 years, more than 10 of them as a tech lead still shipping
-production code. I lead cross-functional teams of engineers, QA and UX, and I hire and grow them. I
-run 1:1s, roadmaps and delivery, and I brought my teams onto an AI-assisted planning and review
-workflow.
+**Think I'd be a good addition to your team?** Email
+[jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air Force veteran, based in Austin,
+TX. Open to remote, or hybrid and on-site in Austin.
 
-[How I lead](https://jasonsdevspace.com/how-i-work/) · [Career
-history](https://jasonsdevspace.com/career/)
-
-### Building it myself
-
-Full stack, front end to database to cloud, in whatever the team runs. Most recently TypeScript,
-PostgreSQL and AWS.
-
-[Projects and decisions](https://jasonsdevspace.com/projects/)
-
-### Get in touch
-
-To talk about a role, email [jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air
-Force veteran, based in Austin, TX. Open to remote, or hybrid and on-site in Austin.
+<p><a href="https://jasonsdevspace.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-site-dark.svg"><img alt="jasonsdevspace.com. Opens the portfolio's home page." src="assets/pill-site-light.svg" width="174"></picture></a> <a href="https://jasonsdevspace.com/career/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-career-dark.svg"><img alt="Career history. Opens the career page on jasonsdevspace.com." src="assets/pill-career-light.svg" width="128"></picture></a></p>
 
 ## Projects
 
