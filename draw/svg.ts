@@ -85,6 +85,12 @@ export interface TextOptions extends Setting {
 const fine = (value: number): string => String(Math.round(value * 100) / 100);
 
 /**
+ * The scale that sizes a run of glyphs, written to a millionth so the text is drawn at the size its
+ * label records. Rounded to a hundredth, a size of 36.4 was drawn at 36.
+ */
+const exact = (value: number): string => String(Number(value.toFixed(6)));
+
+/**
  * Draws runs of text from glyphs it defines once an image, and keeps a record of each label. A
  * run's attributes go on an outer group, so an animated transform never replaces the one that
  * places and sizes its glyphs.
@@ -112,7 +118,7 @@ export class Writer {
                 return `<use href="#${known.id}" x="${fine(offset)}"${rise === 0 ? '' : ` y="${fine(rise)}"`}/>`;
             })
             .join('');
-        const place = `transform="translate(${at(left)} ${at(y)}) scale(${fine(setting.size / em)})"`;
+        const place = `transform="translate(${at(left)} ${at(y)}) scale(${exact(setting.size / em)})"`;
         return attributes === ''
             ? `<g fill="${fill}" ${place}>${uses}</g>`
             : `<g ${attributes} fill="${fill}"><g ${place}>${uses}</g></g>`;
