@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { cards, cardTitle, pills } from '../draw/cards.ts';
-import { contrast, over } from '../draw/color.ts';
 import { inkEndOf, reachOf, shape } from '../draw/fonts.ts';
 import { drawImages, type Image } from '../draw/images.ts';
+import { projects, projectTitle } from '../draw/projects.ts';
 import { infinity } from '../draw/stats.ts';
 import { readKit, themeFrom } from '../draw/tokens.ts';
 import {
@@ -60,17 +60,20 @@ const byFile = (file: string): Image => {
 };
 
 describe('the committed drawings', () => {
-    it('draws the header, stats, timeline, race, help cards and pills in light and dark', () => {
+    it('draws the header, stats, timeline, help cards, pills and project cards in light and dark', () => {
         expect(images.map((image) => image.file).sort()).toEqual(
             [
                 'header',
-                'race',
                 'stats',
                 'timeline',
                 'card-lead',
                 'card-build',
                 'pill-site',
                 'pill-career',
+                'project-inventory-reservations',
+                'project-shelflens',
+                'project-design-kit',
+                'project-gametabletally',
             ]
                 .flatMap((name) => [`assets/${name}-dark.svg`, `assets/${name}-light.svg`])
                 .sort()
@@ -349,6 +352,188 @@ describe('the help cards and pills', () => {
     });
 });
 
+describe('the project cards', () => {
+    const projectImages = images.filter((image) => image.name.startsWith('project-'));
+
+    /** The card's outline, the rect drawn from its top left corner. */
+    const outlineOf = (image: Image) => {
+        const match =
+            /<rect x="0\.5" y="0\.5" width="([\d.]+)" height="([\d.]+)" rx="([\d.]+)" fill="none" stroke="(#[\da-f]{6})"/.exec(
+                image.svg
+            );
+        if (!match) throw new Error(`no outline in ${image.file}`);
+        return {
+            width: Number(match[1]),
+            height: Number(match[2]),
+            radius: Number(match[3]),
+            stroke: match[4],
+        };
+    };
+
+    it("draws every card at one size, the help cards' width, so each row lines up", () => {
+        const sizes = projectImages.map((image) => `${image.width} ${image.height}`);
+        expect(sizes).toHaveLength(8);
+        expect(new Set(sizes).size).toBe(1);
+        expect(projectImages[0]?.width).toBe(byFile('assets/card-lead-light.svg').width);
+    });
+
+    it("rounds each card at the kit's large corner in the line color, the gap drawn right and under", () => {
+        for (const image of projectImages) {
+            const outline = outlineOf(image);
+            expect(outline).toEqual({
+                width: image.width - 13,
+                height: image.height - 13,
+                radius: theme.radiusLarge,
+                stroke: theme[image.scheme].line,
+            });
+        }
+    });
+
+    it("insets the screenshot 16 in, at 336 by 210, clipped to the kit's small corner", () => {
+        for (const image of projectImages) {
+            const place = 'x="16" y="16" width="336" height="210"';
+            expect(image.svg).toContain(
+                `<clipPath id="shot"><rect ${place} rx="${theme.radius}"/></clipPath>`
+            );
+            expect(image.svg).toMatch(
+                new RegExp(
+                    `<image href="data:image/webp;base64,[A-Za-z0-9+/=]+" ${place} clip-path="url\\(#shot\\)"`
+                )
+            );
+            const name = image.name.replace(/^project-/, '');
+            const shot = readFileSync(
+                new URL(`../assets/${name}-${image.scheme}.webp`, import.meta.url)
+            );
+            expect(image.svg).toContain(shot.toString('base64'));
+        }
+    });
+
+    it('sets the name in the foreground at 20, the line in muted at 18, and each tag in the foreground at 18', () => {
+        for (const image of projectImages) {
+            const palette = theme[image.scheme];
+            const project = projects.find((each) => `project-${each.name}` === image.name)!;
+            expect(image.labels.map(({ text, size, color }) => ({ text, size, color }))).toEqual([
+                { text: project.title, size: 20, color: palette.fg },
+                { text: project.line, size: 18, color: palette.muted },
+                ...project.tags.map((text) => ({ text, size: 18, color: palette.fg })),
+            ]);
+        }
+    });
+
+    it("reads the kit's plain chip from its tokens, in the face the portfolio sets chips in", () => {
+        expect(theme.pill).toEqual({
+            face: 'mono',
+            textSize: 13.6,
+            leading: 1.2,
+            paddingInline: 12,
+            paddingBlock: 4,
+            gap: 8,
+            radius: 22,
+            border: 1,
+        });
+    });
+
+    it("draws each tag in the kit's chip, scaled to its text, outlined in the line color", () => {
+        const scale = 18 / theme.pill.textSize;
+        const height = 18 * theme.pill.leading + 2 * (theme.pill.paddingBlock * scale + 1);
+        for (const image of projectImages) {
+            const palette = theme[image.scheme];
+            const project = projects.find((each) => `project-${each.name}` === image.name)!;
+            const chips = [
+                ...image.svg.matchAll(
+                    new RegExp(
+                        `<rect x="([\\d.]+)" y="[\\d.]+" width="([\\d.]+)" height="([\\d.]+)" rx="([\\d.]+)" fill="none" stroke="${palette.line}"/>`,
+                        'g'
+                    )
+                ),
+            ]
+                .map((match) => match.slice(1).map(Number))
+                .filter(([, , chipHeight]) => Math.abs(chipHeight! - (height - 1)) < 0.1);
+            expect(chips).toHaveLength(project.tags.length);
+            const tags = image.labels.slice(2);
+            chips.forEach(([x, width, chipHeight, radius], index) => {
+                // The text starts past the border and the kit's inline space, scaled.
+                expect(tags[index]!.left - (x! - 0.5)).toBeCloseTo(
+                    1 + theme.pill.paddingInline * scale,
+                    0
+                );
+                // A chip wider than it is tall is a pill, its corner half its height.
+                expect(radius).toBeCloseTo(chipHeight! / 2, 0);
+                const next = chips[index + 1];
+                if (next)
+                    expect(next[0]! - (x! + width! + 1)).toBeCloseTo(theme.pill.gap * scale, 0);
+            });
+            const last = chips.at(-1)!;
+            expect(last[0]! + last[1]!).toBeLessThanOrEqual(image.width - 12 - 16);
+        }
+    });
+
+    it('fills nothing behind a label, so each is measured on the bare ground', () => {
+        for (const image of projectImages) {
+            expect(image.svg).not.toMatch(/fill-opacity=/);
+            expect(image.svg).not.toMatch(/<rect\b[^>]*fill="#/);
+            expect(lowTextContrast(image, theme[image.scheme])).toEqual([]);
+        }
+    });
+
+    it('gives each card a title that holds every word drawn on it and where it goes', () => {
+        for (const image of projectImages) {
+            for (const label of image.labels) expect(image.title).toContain(label.text);
+            expect(image.title).toMatch(
+                / Opens its page on jasonsdevspace\.com, with the live (?:demo|site|app) and the code\.$/
+            );
+        }
+        expect(
+            projectTitle(projects.find((project) => project.name === 'inventory-reservations')!)
+        ).toBe(
+            'inventory-reservations. The last unit sells exactly once. Node.js, PostgreSQL. Opens its page on jasonsdevspace.com, with the live demo and the code.'
+        );
+    });
+
+    it.each(projectImages.map((image) => [image.file, image] as const))(
+        'keeps every label inside the outline of %s with room on each side',
+        (_, image) => {
+            const { width, height } = outlineOf(image);
+            expect(image.labels.length).toBeGreaterThan(0);
+            for (const label of image.labels) {
+                expect(label.left).toBeGreaterThanOrEqual(0.5 + 12);
+                expect(label.right).toBeLessThanOrEqual(0.5 + width - 12);
+                expect(label.top).toBeGreaterThanOrEqual(0.5 + 8);
+                expect(label.bottom).toBeLessThanOrEqual(0.5 + height - 8);
+            }
+        }
+    );
+
+    it.each(projectImages.map((image) => [image.file, image] as const))(
+        'draws the glyphs of %s at exactly the sizes its labels record',
+        (_, image) => {
+            const scales = [...image.svg.matchAll(/scale\(([\d.]+)\)/g)].map((match) =>
+                Number(match[1])
+            );
+            expect(scales).toEqual(image.labels.map((label) => label.size / 100));
+        }
+    );
+
+    it('sets each arrow after the name as far from it as the help cards set theirs, in sizes of the text', () => {
+        const gapOf = (image: Image, label: Image['labels'][number], weight: number): number => {
+            const start = Number(/<path d="M([\d.]+) /.exec(image.svg)?.[1]);
+            const setting = { face: 'sans', size: label.size, weight } as const;
+            return (start - inkEndOf(label.text, label.left, setting)) / label.size;
+        };
+        const help = byFile('assets/card-lead-light.svg');
+        const expected = gapOf(help, help.labels.at(-1)!, theme.weight.medium);
+        for (const image of projectImages)
+            expect(gapOf(image, image.labels[0]!, theme.weight.strong)).toBeCloseTo(expected, 2);
+    });
+
+    it('is shown in the README at the width it is drawn at', () => {
+        for (const image of projectImages.filter((each) => each.scheme === 'light'))
+            expect(readme).toContain(
+                `src="assets/${image.name}-light.svg" width="${image.width}">`
+            );
+    });
+});
+
 describe('the contrast check', () => {
     const palette = theme.dark;
 
@@ -422,12 +607,14 @@ describe('the label size check', () => {
     });
 
     it('reads an image with one layout at the width it is drawn at', () => {
-        const image = byFile('assets/race-light.svg');
-        const small = {
-            ...image,
-            labels: [{ ...image.labels[0]!, kind: 'meaning' as const, size: 18 }],
-        };
-        expect(smallLabels(small)).toHaveLength(1);
+        const image = byFile('assets/card-lead-light.svg');
+        const at = (size: number) =>
+            smallLabels({
+                ...image,
+                labels: [{ ...image.labels[0]!, kind: 'meaning' as const, size }],
+            });
+        expect(at(17.2)).toHaveLength(1);
+        expect(at(17.3)).toEqual([]);
     });
 
     it('passes over a wide label a phone never shows', () => {
@@ -437,11 +624,11 @@ describe('the label size check', () => {
         expect(smallLabels(header)).toEqual([]);
     });
 
-    it('tags only the end markers and step numbers as markers', () => {
+    it("tags only the timeline's end markers as markers", () => {
         const markers = images.flatMap((image) =>
             image.labels.filter((label) => label.kind === 'marker').map((label) => label.text)
         );
-        expect([...new Set(markers)].sort()).toEqual(['1', '2', '20+ years ago', '3', '4', 'now']);
+        expect([...new Set(markers)].sort()).toEqual(['20+ years ago', 'now']);
     });
 });
 
@@ -456,61 +643,6 @@ describe('the edge check', () => {
             { ...label, bottom: image.height + 1 },
         ])
             expect(labelsOutside({ ...image, labels: [moved] })).toHaveLength(1);
-    });
-});
-
-describe('the race', () => {
-    it.each(['light', 'dark'] as const)(
-        'edges each state box in a meaningful color that reads on the band in %s',
-        (scheme) => {
-            const image = byFile(`assets/race-${scheme}.svg`);
-            const palette = theme[scheme];
-            const boxes = [...image.svg.matchAll(/<rect\b[^>]*fill="none"[^>]*>/g)].map(
-                (match) => match[0]
-            );
-            expect(boxes.length).toBeGreaterThan(0);
-            for (const box of boxes) {
-                expect(box).not.toContain(`stroke="${palette.line}"`);
-                const opacity = Number(/stroke-opacity="([\d.]+)"/.exec(box)?.[1] ?? 1);
-                const stroke = /stroke="(#[\da-f]{6})"/.exec(box)?.[1] ?? '';
-                for (const ground of groundsOf[scheme]) {
-                    const band = over(palette.line, ground, 0.5);
-                    for (const behind of [ground, band])
-                        expect(
-                            contrast(over(stroke, behind, opacity), behind)
-                        ).toBeGreaterThanOrEqual(3);
-                }
-            }
-        }
-    );
-});
-
-describe('the race boxes', () => {
-    it('hold each label inside its box with room at both ends', () => {
-        const image = byFile('assets/race-light.svg');
-        const boxes = [...image.svg.matchAll(/<rect\b[^>]*fill="none"[^>]*>/g)].map((match) => {
-            const number = (name: string) =>
-                Number(new RegExp(`\\s${name}="([\\d.]+)"`).exec(match[0])?.[1]);
-            return {
-                x: number('x'),
-                y: number('y'),
-                width: number('width'),
-                height: number('height'),
-            };
-        });
-        expect(boxes.length).toBeGreaterThan(0);
-        for (const box of boxes) {
-            const inside = image.labels.filter(
-                (label) =>
-                    label.top >= box.y &&
-                    label.bottom <= box.y + box.height &&
-                    label.right > box.x &&
-                    label.left < box.x + box.width
-            );
-            expect(inside).toHaveLength(1);
-            expect(inside[0]!.left).toBeGreaterThanOrEqual(box.x + 8);
-            expect(inside[0]!.right).toBeLessThanOrEqual(box.x + box.width - 8);
-        }
     });
 });
 

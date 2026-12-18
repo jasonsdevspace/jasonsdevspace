@@ -143,6 +143,18 @@ export const shape = (text: string, setting: Setting): Shaped => {
     return { placed, width };
 };
 
+/**
+ * How far a face reaches above and below its baseline at a size of 1, its ascent and descent, from
+ * which CSS centers a line of it in its line box.
+ */
+export const lineMetricsOf = (
+    face: Face,
+    weight: number
+): { readonly ascent: number; readonly descent: number } => {
+    const font = fontAt(face, weight);
+    return { ascent: font.ascent / font.unitsPerEm, descent: -font.descent / font.unitsPerEm };
+};
+
 /** Where a run of text starts and ends across the drawing, its anchor at x. */
 export const extentOf = (
     text: string,

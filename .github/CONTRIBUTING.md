@@ -30,8 +30,8 @@ screenshot to its byte budget.
 
 ## Retaking the screenshots
 
-The pictures of ShelfLens, design-kit and Game Table Tally are screenshots of each live site in its
-light and dark theme, taken by a script and committed. CI never takes them, so they change only when
+The pictures inside the project cards are screenshots of each live site in its light and dark
+theme, taken by a script and committed. CI never takes them, so they change only when
 someone retakes them after a site changes the way it looks.
 
 ```bash
@@ -41,12 +41,12 @@ npm run screenshots
 
 The first command downloads the browser the script drives. It runs once, since installing the
 packages leaves the browser out. The second takes every picture in one run and writes them to
-`assets`. Look at each before committing, then run `npm run verify`, whose README tests hold each
-picture to its byte budget.
+`assets`. Then `npm run draw` lays each into its card. Look at each card before committing, then
+run `npm run verify`, whose README tests hold each card to its byte budget.
 
 ## Drawing the images
 
-The header card, stats band, career timeline and race are drawn by a script in `draw`, from the
+The header card, stats band, career timeline and cards are drawn by a script in `draw`, from the
 design kit's tokens with the portfolio's brand colors over them, in the portfolio's own fonts with
 every letter drawn as a path. `npm run draw` redraws every image into `assets`, and a test fails
 when a committed image is not what the script draws.
