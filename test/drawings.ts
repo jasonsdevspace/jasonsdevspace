@@ -20,7 +20,10 @@ export const groundsOf = { light: ['#ffffff'], dark: ['#0d1117', '#212830', '#01
  */
 export const phoneImageWidth = 390 - 2 * 41;
 
-/** The smallest a phone may draw a label, by what it does: meaning to read, or a marker. */
+/**
+ * The smallest a label may be drawn. On a phone it goes by what the label does: meaning to read, or
+ * a marker. A wide layout holds every label to the marker's floor.
+ */
 export const floors = { meaning: 14, marker: 12 } as const;
 
 /** Every committed image that differs from what the script draws, or is missing. */
@@ -239,6 +242,23 @@ export const smallLabels = (image: Image): string[] => {
         .map(
             ({ label, pixels }) =>
                 `"${label.text}" at ${pixels.toFixed(2)} pixels in ${image.file}, under the ${floors[label.kind]} a ${label.kind} label needs`
+        );
+};
+
+/**
+ * Every label of a wide layout drawn under 12 pixels at the narrowest width that shows it, which
+ * is the width its phone layout stops at.
+ */
+export const smallWideLabels = (image: Image): string[] => {
+    const { phoneAt } = image;
+    if (phoneAt === undefined) return [];
+    return image.labels
+        .filter((label) => label.layout === 'wide')
+        .map((label) => ({ label, pixels: (label.size * phoneAt) / image.width }))
+        .filter(({ pixels }) => pixels < floors.marker)
+        .map(
+            ({ label, pixels }) =>
+                `"${label.text}" at ${pixels.toFixed(2)} pixels in ${image.file}, under the ${floors.marker} a wide layout needs`
         );
 };
 

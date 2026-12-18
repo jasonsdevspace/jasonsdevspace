@@ -3,16 +3,20 @@ import { baseStyle, type Drawn, frame, n, phoneWidth, Writer } from './svg.ts';
 import type { Palette, Theme } from './tokens.ts';
 
 /*
- * The stats band: the years building software, the years as tech lead and the years as a computer
- * nerd, the counted figures rolling up once like a counter and the endless one fading in. Wide, the three sit side by side. On a phone
- * they stack, each with its label beside it.
+ * The stats band: the years building software, the years as a lead or manager and the years as a
+ * computer nerd, the counted figures rolling up once like a counter and the endless one fading in.
+ * Wide, the three sit side by side between two rules. On a phone they stack, each with its label
+ * beside it.
  */
 
 const width = 800;
 const height = 216;
 
-/** How far the wide layout sits down the band, centering it in the height a phone needs. */
-const wideTop = 24;
+/**
+ * How far the wide layout sits down the band, centering its figures and labels between the two
+ * rules, in the height a phone needs.
+ */
+const wideTop = 31;
 
 /** The step between rows on a phone. */
 const rowStep = 72;
@@ -34,14 +38,14 @@ const figures: Figure[] = [
     {
         value: 10,
         plus: true,
-        wide: ['years as tech lead, shipping', 'production code'],
-        phone: 'years as tech lead, shipping code',
+        wide: ['years as a lead or manager,', 'shipping production code'],
+        phone: 'years as a lead or manager',
     },
     { endless: true, wide: ['years as a computer nerd'], phone: 'years as a computer nerd' },
 ];
 
 export const statsTitle =
-    'Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and infinite years as a computer nerd';
+    'Three figures: more than 20 years building software, more than 10 years as a lead or manager, shipping production code, and infinite years as a computer nerd';
 
 const style = [
     ...baseStyle,
@@ -212,7 +216,7 @@ export const drawStats = (theme: Theme, palette: Palette): Drawn => {
     const phoneScale: Scale = { size: 44, column: 27.5, step: 56 };
     const wide = [
         '<g class="W">',
-        `<path d="M0 0.5H800M260 ${wideTop + 24}V${wideTop + 124}M540 ${wideTop + 24}V${wideTop + 124}" stroke="${palette.line}" vector-effect="non-scaling-stroke"/>`,
+        `<path d="M0 0.5H800M0 ${height - 0.5}H800M260 ${wideTop + 27}V${wideTop + 127}M540 ${wideTop + 27}V${wideTop + 127}" stroke="${palette.line}" vector-effect="non-scaling-stroke"/>`,
         ...figures.flatMap((figure, index) => {
             const x = [0, 284, 564][index] ?? 0;
             const delay = 600 + 120 * index;
@@ -233,9 +237,9 @@ export const drawStats = (theme: Theme, palette: Palette): Drawn => {
                 ),
                 `<g class="t" style="animation-delay:${delay}ms">`,
                 ...figure.wide.map((words, line) =>
-                    writer.text(words, x, wideTop + 98 + 18 * line, {
+                    writer.text(words, x, wideTop + 98 + 22 * line, {
                         face: 'sans',
-                        size: 13,
+                        size: 16,
                         weight: normal,
                         color: palette.muted,
                         layout: 'wide',

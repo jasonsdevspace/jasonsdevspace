@@ -5,17 +5,7 @@
 
 <p><picture>
 <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-<img alt="Three figures: more than 20 years building software, more than 10 years as tech lead shipping production code, and infinite years as a computer nerd" src="assets/stats-light.svg" width="100%">
-</picture></p>
-
-## From engineer to manager, still in the code
-
-I've built software for more than 20 years, more than 10 of them as a tech lead, without stepping
-away from building.
-
-<p><picture>
-<source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
-<img alt="A career drawn as a git graph, from engineer to tech lead to manager, with the code line running unbroken from 20+ years ago to now" src="assets/timeline-light.svg" width="360">
+<img alt="Three figures: more than 20 years building software, more than 10 years as a lead or manager, shipping production code, and infinite years as a computer nerd" src="assets/stats-light.svg" width="100%">
 </picture></p>
 
 ## How I can help your team
@@ -31,18 +21,35 @@ away from building.
 
 Each card opens the project's page, with its live demo, its code and the decisions behind it.
 
-<p><a href="https://jasonsdevspace.com/projects/design-kit/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-design-kit-dark.svg"><img alt="design-kit. Design system on npm, AA tested. React, Vitest. Opens its page on jasonsdevspace.com, with the live site and the code." src="assets/project-design-kit-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/gametabletally/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-gametabletally-dark.svg"><img alt="Game Table Tally. Card game scores, works offline. React, Vite. Opens its page on jasonsdevspace.com, with the live app and the code." src="assets/project-gametabletally-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/shelflens/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-shelflens-dark.svg"><img alt="ShelfLens. Product search that forgives typos. React, GraphQL. Opens its page on jasonsdevspace.com, with the live demo and the code." src="assets/project-shelflens-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/inventory-reservations/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-inventory-reservations-dark.svg"><img alt="inventory-reservations. The last unit sells exactly once. Node.js, PostgreSQL. Opens its page on jasonsdevspace.com, with the live demo and the code." src="assets/project-inventory-reservations-light.svg" width="380"></picture></a></p>
+<p><a href="https://jasonsdevspace.com/projects/design-kit/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-design-kit-dark.svg"><img alt="design-kit. Accessible design system on npm. React, Vitest. Opens its page on jasonsdevspace.com, with the live site and the code." src="assets/project-design-kit-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/gametabletally/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-gametabletally-dark.svg"><img alt="Game Table Tally. Card game scores, works offline. React, Vite. Opens its page on jasonsdevspace.com, with the live app and the code." src="assets/project-gametabletally-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/shelflens/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-shelflens-dark.svg"><img alt="ShelfLens. Product search that forgives typos. React, GraphQL. Opens its page on jasonsdevspace.com, with the live demo and the code." src="assets/project-shelflens-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/inventory-reservations/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-inventory-reservations-dark.svg"><img alt="inventory-reservations. Inventory that never oversells. Node.js, PostgreSQL. Opens its page on jasonsdevspace.com, with the live demo and the code." src="assets/project-inventory-reservations-light.svg" width="380"></picture></a></p>
+
+Straight to the code: [design-kit](https://github.com/jasonsdevspace/design-kit),
+[Game Table Tally](https://github.com/jasonsdevspace/gametabletally),
+[ShelfLens](https://github.com/jasonsdevspace/shelflens) and
+[inventory-reservations](https://github.com/jasonsdevspace/inventory-reservations).
+
+## From engineer to manager, still in the code
+
+I've built software for more than 20 years, more than 10 of them as a lead or a manager, without
+stepping away from building.
+
+<p><picture>
+<source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
+<img alt="A career drawn as a git graph: engineer, then tech lead who mentors, then manager who hires and sets roadmaps, still coding after 20+ years" src="assets/timeline-light.svg" width="360">
+</picture></p>
 
 ## What I work with
 
 `TypeScript` `React` `Node.js` `PostgreSQL` `AWS` `Docker` `Playwright`
 
 **AI coding tools:** Claude Code, Cursor, Codex, GitHub Copilot, MCP connections, sub-agents and
-agent skills
+agent skills. I build with them every day, and I brought my team onto an AI-assisted planning and
+review workflow.
 
 <details>
 <summary><strong>Full skills list</strong></summary>
 
+- **Leadership:** `hiring` `mentoring` `performance reviews` `roadmapping` `decision records` `code review` `on-call` `incident response`
 - **Languages:** `TypeScript` `JavaScript` `SQL` `Python`
 - **Front end:** `React` `React Native` `Next.js` `Vite` `Tailwind CSS` `progressive web apps (PWAs)` `design systems` `accessibility`
 - **Back end and data:** `Node.js` `Fastify` `Express` `GraphQL` `REST APIs` `PostgreSQL`
@@ -63,11 +70,15 @@ agent skills
 - **Tests, lint rules and accessibility** from the start, checked in CI.
 - **1:1s for the engineer**, not for the status report.
 
-The leadership habits, each with the moment that taught it, are on
-[How I lead](https://jasonsdevspace.com/how-i-work/).
+On one team, on-time milestones rose by about 20 percentage points, through clearer ownership,
+honest priorities and a plan the team wrote with me. The leadership habits behind it, each with the
+moment that taught it, are on [How I lead](https://jasonsdevspace.com/how-i-work/).
 
 <details>
 <summary><strong>How I run delivery</strong></summary>
+
+Work starts from an agreed scope and a written decision. QA and UX review it before it ships, and
+each retro improves the next plan.
 
 ```mermaid
 flowchart TD
@@ -82,8 +93,5 @@ flowchart TD
     L --> T[Retro]
     T -.-> P
 ```
-
-Work starts from an agreed scope and a written decision. QA and UX review it before it ships, and
-each retro improves the next plan.
 
 </details>

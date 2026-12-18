@@ -21,6 +21,7 @@ import {
     motionProblems,
     phoneImageWidth,
     smallLabels,
+    smallWideLabels,
     solidGrounds,
 } from './drawings.js';
 
@@ -116,6 +117,10 @@ describe.each(images)('$file', (image) => {
         expect(smallLabels(image)).toEqual([]);
     });
 
+    it('sets every wide label at 12 pixels or more at the narrowest width that shows it', () => {
+        expect(smallWideLabels(image)).toEqual([]);
+    });
+
     it('keeps every label inside the image', () => {
         expect(labelsOutside(image)).toEqual([]);
     });
@@ -155,6 +160,27 @@ const stemOfOne = (): number => {
         .sort((first, second) => second.length - first.length);
     return Math.abs((verticals[0]?.x ?? 0) - (verticals[1]?.x ?? 0));
 };
+
+describe('the stats band', () => {
+    it('counts the second figure as a lead or manager in both layouts', () => {
+        for (const image of images.filter((each) => each.name === 'stats')) {
+            const labels = image.labels.filter((label) =>
+                label.text.startsWith('years as a lead or manager')
+            );
+            expect(labels.map((label) => label.layout).sort()).toEqual(['phone', 'wide']);
+        }
+    });
+
+    it('centers the wide figures and labels between its two rules', () => {
+        for (const image of images.filter((each) => each.name === 'stats')) {
+            expect(image.svg).toContain(`M0 0.5H800M0 ${image.height - 0.5}H800`);
+            const wide = image.labels.filter((label) => label.layout === 'wide');
+            const above = Math.min(...wide.map((label) => label.top));
+            const below = image.height - Math.max(...wide.map((label) => label.bottom));
+            expect(Math.abs(above - below)).toBeLessThanOrEqual(4);
+        }
+    });
+});
 
 describe('the infinity sign', () => {
     it("is drawn to Inter's own measures at weight 700, so it cannot drift from the font", () => {
@@ -229,9 +255,9 @@ describe('the timeline', () => {
 });
 
 describe('the README', () => {
-    it('shows the timeline right under the stats band, after its heading and line', () => {
+    it('shows the timeline after Projects, right under its heading and line', () => {
         expect(readme).toMatch(
-            /srcset="assets\/stats-dark\.svg">\n<img [^\n]*>\n<\/picture><\/p>\n\n## From engineer to manager, still in the code\n\n(?:[^\n<]+\n)+\n<p><picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
+            /\[inventory-reservations\]\([^)]*\)\.\n\n## From engineer to manager, still in the code\n\n(?:[^\n<]+\n)+\n<p><picture>\n<source media="\(prefers-color-scheme: dark\)" srcset="assets\/timeline-dark\.svg">/
         );
     });
 
@@ -475,7 +501,7 @@ describe('the project cards', () => {
         expect(
             projectTitle(projects.find((project) => project.name === 'inventory-reservations')!)
         ).toBe(
-            'inventory-reservations. The last unit sells exactly once. Node.js, PostgreSQL. Opens its page on jasonsdevspace.com, with the live demo and the code.'
+            'inventory-reservations. Inventory that never oversells. Node.js, PostgreSQL. Opens its page on jasonsdevspace.com, with the live demo and the code.'
         );
     });
 
@@ -597,10 +623,19 @@ describe('the label size check', () => {
     });
 
     it('passes over a wide label a phone never shows', () => {
-        expect(header.labels.some((label) => label.layout === 'wide' && label.size < 12)).toBe(
-            true
-        );
-        expect(smallLabels(header)).toEqual([]);
+        const wide = { ...phoneLabel, layout: 'wide' as const, size: 11 };
+        expect(smallLabels({ ...header, labels: [wide] })).toEqual([]);
+    });
+
+    it('holds a wide label to 12 pixels where the phone layout stops', () => {
+        const at = (size: number) =>
+            smallWideLabels({
+                ...header,
+                labels: [{ ...phoneLabel, layout: 'wide' as const, size }],
+            });
+        expect(at(15.9)).toHaveLength(1);
+        expect(at(16)).toEqual([]);
+        expect(smallWideLabels({ ...header, labels: [{ ...phoneLabel, size: 11 }] })).toEqual([]);
     });
 
     it("tags only the timeline's end markers as markers", () => {
