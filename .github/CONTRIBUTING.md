@@ -46,8 +46,8 @@ run `npm run verify`, whose README tests hold each card to its byte budget.
 
 ## Drawing the images
 
-The header card, stats band, career timeline and cards are drawn by a script in `draw`, from the
-design kit's tokens with the portfolio's brand colors over them, in the portfolio's own fonts with
+The header card, stats band, career timeline and cards are drawn by a script in `draw`, from
+design-kit's tokens with the portfolio's brand colors over them, in the portfolio's own fonts with
 every letter drawn as a path. `npm run draw` redraws every image into `assets`, and a test fails
 when a committed image is not what the script draws.
 

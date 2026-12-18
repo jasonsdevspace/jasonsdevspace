@@ -69,7 +69,7 @@ const tokenGroup = (value: unknown, where: string): Group => {
 
 const valueOf = (group: Group, name: string): unknown => {
     const token = group[name];
-    if (token?.$value === undefined) throw new Error(`the kit has no token named ${name}`);
+    if (token?.$value === undefined) throw new Error(`design-kit has no token named ${name}`);
     return token.$value;
 };
 
