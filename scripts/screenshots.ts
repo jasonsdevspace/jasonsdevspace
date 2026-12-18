@@ -6,6 +6,9 @@
  *
  *   npx playwright install chromium
  *   npm run screenshots
+ *   npm run screenshots -- inventory-reservations
+ *
+ * Named sites are retaken alone, and with no name every site is.
  *
  * Each site follows the system's color scheme when the visitor has saved no theme, so the browser
  * reports light or dark and each picture starts with nothing saved. The browser sends Global
@@ -34,8 +37,11 @@ interface Site {
     readonly ready: string;
     /** The buttons pressed, in order, to bring the page to what the picture shows. */
     readonly presses?: readonly Press[];
-    /** The heading whose section the picture starts at, when it is not the top of the page. */
-    readonly top?: string;
+    /**
+     * The heading of the panel the picture is cropped to, when it shows one panel rather than the
+     * window: the panel's full width, from its top, in the shape the picture is saved in.
+     */
+    readonly panel?: string;
 }
 
 /**
@@ -58,7 +64,7 @@ const SITES: readonly Site[] = [
         storage: {},
         ready: 'main',
         presses: [{ button: 'Row lock' }, { button: 'Next step', untilDisabled: true }],
-        top: 'Two buyers, one unit',
+        panel: 'Two buyers, one unit',
     },
 ];
 
@@ -76,9 +82,6 @@ const SCHEMES = ['light', 'dark'] as const;
  * sharp on a high density screen. It keeps the window's shape, 8 by 5.
  */
 const SAVED = { width: 672, height: 420 };
-
-/** The space left above a section the picture starts at, so its edge is not cut. */
-const ABOVE_TOP = 24;
 
 /** The most times one button is pressed until it can be pressed no more. */
 const MOST_PRESSES = 20;
@@ -153,15 +156,25 @@ const capture = async (
         if (untilDisabled && (await control.isEnabled()))
             throw new Error(`${button} could still be pressed after ${MOST_PRESSES} presses`);
     }
-    if (site.top !== undefined) {
-        await page
-            .getByRole('heading', { name: site.top, exact: true })
-            .evaluate((heading, above) => {
-                (heading.parentElement ?? heading).scrollIntoView({ block: 'start' });
-                scrollBy(0, -above);
-            }, ABOVE_TOP);
-    }
-    const shot = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+    const clip =
+        site.panel === undefined
+            ? undefined
+            : await page
+                  .getByRole('heading', { name: site.panel, exact: true })
+                  .evaluate((heading, shape) => {
+                      const box = (heading.parentElement ?? heading).getBoundingClientRect();
+                      return {
+                          x: box.left + scrollX,
+                          y: box.top + scrollY,
+                          width: box.width,
+                          height: box.width * shape,
+                      };
+                  }, SAVED.height / SAVED.width);
+    const shot = await page.screenshot({
+        animations: 'disabled',
+        caret: 'hide',
+        ...(clip === undefined ? {} : { clip, fullPage: true }),
+    });
     await context.close();
     return shot;
 };
@@ -192,9 +205,15 @@ const shrunk = async (browser: Browser, shot: Buffer): Promise<Buffer> => {
     return Buffer.from(webp, 'base64');
 };
 
+/** The sites named on the command line, or every site when none is named. */
+const named = process.argv.slice(2);
+const unknown = named.filter((name) => !SITES.some((site) => site.name === name));
+if (unknown.length > 0) throw new Error(`no site named ${unknown.join(', ')}`);
+const chosen = named.length === 0 ? SITES : SITES.filter((site) => named.includes(site.name));
+
 const browser = await chromium.launch();
 try {
-    for (const site of SITES) {
+    for (const site of chosen) {
         for (const scheme of SCHEMES) {
             const path = `assets/${site.name}-${scheme}.webp`;
             writeFileSync(

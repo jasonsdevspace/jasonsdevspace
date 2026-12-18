@@ -25,14 +25,14 @@ const shotHeight = (shotWidth * 5) / 8;
 /** The space from the screenshot to the top of the name's capitals. */
 const afterShot = 20;
 
-/** How far the name's capitals rise above its baseline, Inter's cap height at 22. */
-const nameRise = 16;
+/** How far the name's capitals rise above its baseline, Inter's cap height at 20. */
+const nameRise = 15;
 
 /** The step between the name and each line under it, 18 times the kit's body leading of 1.5. */
 const lineStep = 27;
 
 /** The space from the last line's baseline to the top of the tag chips. */
-const afterLine = 14;
+const afterLine = 18;
 
 /** A tag chip's height, and its text's baseline from the chip's top. */
 const chipHeight = 28;
@@ -41,9 +41,6 @@ const chipBaseline = 20;
 /** The space beside a tag's text inside its chip, and between two chips. */
 const chipPadding = 10;
 const chipGap = 8;
-
-/** How strongly a chip is filled in the line color, light enough that its muted text reads. */
-const chipFill = 0.6;
 
 /** A project card: its screenshot's name, the name it shows, its line, its tags and what it opens. */
 interface Project {
@@ -97,7 +94,7 @@ export const projectTitle = ({ title, line, tags, live }: Project): string =>
 
 /** The four cards, each the same height, so every row lines up. */
 export const drawProjects = (theme: Theme, palette: Palette, scheme: Scheme): [string, Drawn][] => {
-    const nameSetting: Setting = { face: 'sans', size: 22, weight: theme.weight.strong };
+    const nameSetting: Setting = { face: 'sans', size: 20, weight: theme.weight.strong };
     // The line and the tags share one setting, 14.6 pixels in a 308 pixel phone column.
     const body: Setting = { face: 'sans', size: 18, weight: theme.weight.normal };
     const lineCount = Math.max(...projects.map((each) => wrap(each.line, shotWidth, body).length));
@@ -140,7 +137,9 @@ export const drawProjects = (theme: Theme, palette: Palette, scheme: Scheme): [s
             const { left, right } = extentOf(text, 0, body);
             const width = Math.ceil(right - left) + 2 * chipPadding;
             parts.push(
-                `<rect x="${n(x)}" y="${n(chipTop)}" width="${width}" height="${chipHeight}" rx="${chipHeight / 2}" fill="${palette.line}" fill-opacity="${chipFill}"/>`,
+                // Outlined rather than filled, so a tag reads as a label and not a button. The outline sits
+                // half a unit in, so its line falls on whole pixels.
+                `<rect x="${n(x + 0.5)}" y="${n(chipTop + 0.5)}" width="${width - 1}" height="${chipHeight - 1}" rx="${(chipHeight - 1) / 2}" fill="none" stroke="${palette.line}"/>`,
                 writer.text(text, x + chipPadding, chipTop + chipBaseline, {
                     ...body,
                     color: palette.muted,

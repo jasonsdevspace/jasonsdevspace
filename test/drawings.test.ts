@@ -408,24 +408,32 @@ describe('the project cards', () => {
         }
     });
 
-    it('sets the name in the foreground at 22, the line in muted at 18, and each tag in muted on a chip', () => {
+    it('sets the name in the foreground at 20, the line in muted at 18, and each tag in muted in an outline', () => {
         for (const image of projectImages) {
             const palette = theme[image.scheme];
             const project = projects.find((each) => `project-${each.name}` === image.name)!;
             expect(image.labels.map(({ text, size, color }) => ({ text, size, color }))).toEqual([
-                { text: project.title, size: 22, color: palette.fg },
+                { text: project.title, size: 20, color: palette.fg },
                 { text: project.line, size: 18, color: palette.muted },
                 ...project.tags.map((text) => ({ text, size: 18, color: palette.muted })),
             ]);
             const chips = [
                 ...image.svg.matchAll(
                     new RegExp(
-                        `<rect [^>]*rx="14" fill="${palette.line}" fill-opacity="0.6"/>`,
+                        `<rect x="[\\d.]+" y="[\\d.]+" width="\\d+" height="27" rx="13\\.5" fill="none" stroke="${palette.line}"/>`,
                         'g'
                     )
                 ),
             ];
             expect(chips).toHaveLength(project.tags.length);
+        }
+    });
+
+    it('fills nothing behind a label, so each is measured on the bare ground', () => {
+        for (const image of projectImages) {
+            expect(image.svg).not.toMatch(/fill-opacity=/);
+            expect(image.svg).not.toMatch(/<rect\b[^>]*fill="#/);
+            expect(lowTextContrast(image, theme[image.scheme])).toEqual([]);
         }
     });
 
