@@ -43,14 +43,12 @@ agent skills
 <details>
 <summary><strong>Full skills list</strong></summary>
 
-- **Languages:** TypeScript, JavaScript, SQL, Python
-- **Front end:** React, React Native, Next.js, Vite, Tailwind CSS, progressive web apps (PWAs),
-  design systems, accessibility
-- **Back end and data:** Node.js, Fastify, Express, GraphQL, REST APIs, PostgreSQL
-- **Cloud and delivery:** AWS, Lambda, Docker, CI/CD, GitHub Actions, feature flags, LaunchDarkly,
-  blue/green deploys, preview environments
-- **Observability:** Datadog, CloudWatch, New Relic
-- **Testing:** Vitest, Jest, Playwright, Testing Library, axe, Lighthouse
+- **Languages:** `TypeScript` `JavaScript` `SQL` `Python`
+- **Front end:** `React` `React Native` `Next.js` `Vite` `Tailwind CSS` `progressive web apps (PWAs)` `design systems` `accessibility`
+- **Back end and data:** `Node.js` `Fastify` `Express` `GraphQL` `REST APIs` `PostgreSQL`
+- **Cloud and delivery:** `AWS` `Lambda` `Docker` `CI/CD` `GitHub Actions` `feature flags` `LaunchDarkly` `blue/green deploys` `preview environments`
+- **Observability:** `Datadog` `CloudWatch` `New Relic`
+- **Testing:** `Vitest` `Jest` `Playwright` `Testing Library` `axe` `Lighthouse`
 - **LLM development:** prompt design, tool calling, structured outputs, evals, handling model
   failures, agents with human approval, embedding-based search, product matching, helping build an
   MCP server, and AI review of pull requests in GitHub Actions
