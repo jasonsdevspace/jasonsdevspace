@@ -49,7 +49,7 @@ const withKitColor = (scheme: 'light' | 'dark', role: string, hex: string): unkn
         };
     };
     const token = copy.modifiers.theme.contexts[scheme]?.[0]?.dk[role];
-    if (!token) throw new Error(`the kit has no ${role}`);
+    if (!token) throw new Error(`design-kit has no ${role}`);
     token.$value.hex = hex;
     return copy;
 };
