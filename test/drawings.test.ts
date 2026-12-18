@@ -314,17 +314,6 @@ describe('the help cards and pills', () => {
         }
     });
 
-    it.each(helpImages.map((image) => [image.file, image] as const))(
-        'draws the glyphs of %s at exactly the sizes its labels record',
-        (_, image) => {
-            const scales = [...image.svg.matchAll(/scale\(([\d.]+)\)/g)].map((match) =>
-                Number(match[1])
-            );
-            expect(scales).toHaveLength(image.labels.length);
-            expect(scales).toEqual(image.labels.map((label) => label.size / 100));
-        }
-    );
-
     it('sets each arrow the same distance after the last letter of its link', () => {
         const gaps = images
             .filter((image) => image.name.startsWith('card-'))
@@ -504,16 +493,6 @@ describe('the project cards', () => {
         }
     );
 
-    it.each(projectImages.map((image) => [image.file, image] as const))(
-        'draws the glyphs of %s at exactly the sizes its labels record',
-        (_, image) => {
-            const scales = [...image.svg.matchAll(/scale\(([\d.]+)\)/g)].map((match) =>
-                Number(match[1])
-            );
-            expect(scales).toEqual(image.labels.map((label) => label.size / 100));
-        }
-    );
-
     it('sets each arrow after the name as far from it as the help cards set theirs, in sizes of the text', () => {
         const gapOf = (image: Image, label: Image['labels'][number], weight: number): number => {
             const start = Number(/<path d="M([\d.]+) /.exec(image.svg)?.[1]);
@@ -677,4 +656,24 @@ describe('the README checks', () => {
         expect(altProblems(undefined)).toEqual(['no alt text']);
         expect(altProblems('A timeline from 20+ years ago to now')).toEqual([]);
     });
+});
+
+describe('every image', () => {
+    it.each(images.map((image) => [image.file, image] as const))(
+        'draws every run of glyphs in %s at exactly the size its label records',
+        (_, image) => {
+            // Each run of glyphs is placed by a translate and sized by a scale.
+            const scales = [
+                ...image.svg.matchAll(/translate\([^)]*\) scale\(([\d.]+)\)"><use/g),
+            ].map((match) => Number(match[1]));
+            const sizes = image.labels.map((label) => label.size / 100);
+            if (image.name === 'stats') {
+                // The stats band also draws its numbers' count-up frames, which are not labels,
+                // so each run there is drawn at a size one of its labels records.
+                expect(new Set(scales)).toEqual(new Set(sizes));
+            } else {
+                expect(scales).toEqual(sizes);
+            }
+        }
+    );
 });
