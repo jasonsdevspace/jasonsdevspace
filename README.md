@@ -23,8 +23,7 @@ away from building.
 <p><a href="https://jasonsdevspace.com/how-i-work/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-lead-dark.svg"><img alt="As an engineering leader: cross-functional teams of engineers, QA and UX. Hiring, 1:1s, roadmaps and delivery. Opens How I lead." src="assets/card-lead-light.svg" width="380"></picture></a> <a href="https://jasonsdevspace.com/projects/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-build-dark.svg"><img alt="As a staff software engineer: full stack, front end to database to cloud. Most recently TypeScript, PostgreSQL and AWS. Opens Projects and decisions." src="assets/card-build-light.svg" width="380"></picture></a></p>
 
 **Think I'd be a good addition to your team?** Email
-[jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com). U.S. Air Force veteran, based in Austin,
-TX. Open to remote, or hybrid and on-site in Austin.
+[jasonsdevspace@gmail.com](mailto:jasonsdevspace@gmail.com).
 
 <p><a href="https://jasonsdevspace.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-site-dark.svg"><img alt="jasonsdevspace.com. Opens the portfolio's home page." src="assets/pill-site-light.svg" width="174" height="44"></picture></a> <a href="https://jasonsdevspace.com/career/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pill-career-dark.svg"><img alt="Career history. Opens the career page on jasonsdevspace.com." src="assets/pill-career-light.svg" width="128" height="44"></picture></a></p>
 
