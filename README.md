@@ -52,8 +52,8 @@ review workflow.
 - **Leadership:** `hiring` `mentoring` `performance reviews` `roadmapping` `decision records` `code review` `on-call` `incident response`
 - **Languages:** `TypeScript` `JavaScript` `SQL` `Python`
 - **Frontend:** `React` `React Native` `Next.js` `Vite` `Tailwind CSS` `progressive web apps (PWAs)` `design systems` `accessibility`
-- **Backend and data:** `Node.js` `Fastify` `Express` `GraphQL` `REST APIs` `PostgreSQL`
-- **Cloud and delivery:** `AWS` `Lambda` `Docker` `CI/CD` `GitHub Actions` `feature flags` `LaunchDarkly` `blue/green deploys` `preview environments`
+- **Backend and data:** `Node.js` `Fastify` `Express` `GraphQL` `REST APIs` `PostgreSQL` `Redis`
+- **Cloud and delivery:** `AWS` `Lambda` `Docker` `Kubernetes` `CI/CD` `GitHub Actions` `feature flags` `LaunchDarkly` `blue/green deploys` `preview environments`
 - **Observability:** `Datadog` `CloudWatch` `New Relic`
 - **Testing:** `Vitest` `Jest` `Playwright` `Testing Library` `axe` `Lighthouse`
 - **LLM development:** prompt design, tool calling, structured outputs, evals, handling model
