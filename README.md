@@ -70,6 +70,9 @@ review workflow.
 - **Tests, lint rules and accessibility** from the start, checked in CI.
 - **1:1s for the engineer**, not for the status report.
 
+Read [How my projects ship](https://jasonsdevspace.com/projects/shipping/) for what a change has to
+pass before it goes live.
+
 On one team, on-time milestones rose by about 20 percentage points, through clearer ownership,
 honest priorities and a plan the team wrote with me. The leadership habits behind it, each with the
 moment that taught it, are on [How I lead](https://jasonsdevspace.com/how-i-work/).
