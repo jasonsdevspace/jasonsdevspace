@@ -28,7 +28,7 @@
         "@fontsource-variable/jetbrains-mono": "5.3.1",
         "@jasonsdevspace/config": "0.2.1",
         "@jasonsdevspace/design-kit": "0.9.22",
-        "@jasonsdevspace/prose-check": "0.4.0",
+        "@jasonsdevspace/prose-check": "0.4.1",
         "@jasonsdevspace/repo-check": "0.8.0",
         "@types/fontkit": "2.0.9",
         "@types/node": "24.19.4",
